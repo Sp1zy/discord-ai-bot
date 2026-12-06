@@ -429,6 +429,43 @@
     .cta { padding: 44px 24px; border-radius: 22px; }
     .foot { grid-template-columns: 1fr 1fr; }
   }
+  /* ===== Scroll reveal (all screens) ===== */
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ===== Phone: swipe rows instead of long stacks ===== */
+  .dots { display: none; }
+  @media (max-width: 720px) {
+    .swipe {
+      display: flex !important; gap: 12px;
+      overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding: 0 24px;
+      margin: 0 -24px; padding: 6px 24px 10px;
+      scrollbar-width: none;
+    }
+    .swipe::-webkit-scrollbar { display: none; }
+    .swipe > * { flex: 0 0 84%; scroll-snap-align: start; }
+    .say-grid.swipe > * { flex-basis: 78%; }
+    .tags.swipe { flex-wrap: nowrap; }
+    .tags.swipe > * { flex: 0 0 auto; }
+    .plans.swipe { padding-top: 16px; }
+    .dots { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+    .dots button {
+      width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px;
+      background: var(--border-2); cursor: pointer; transition: width .25s, background-color .25s;
+    }
+    .dots button[aria-current="true"] { width: 22px; background: var(--accent); }
+    .tags-title .swipe-hint { display: inline-flex; }
+
+    /* Less text on small screens */
+    .sec-head { margin-bottom: 24px; }
+    .sec-head .lead { font-size: 16.5px; }
+    .aud blockquote, .plan .small, .card .meta { display: none; }
+    .tags-title { margin: 32px 0 10px; }
+    .plan.premium .ribbon { position: static; align-self: flex-start; margin-bottom: 14px; }
+  }
+  .swipe-hint { display: none; align-items: center; gap: 6px; font-size: 13.5px; color: var(--dim); margin-top: 10px; }
+
   @media (max-width: 350px) {
     .brand-name { display: none; }
   }
@@ -547,7 +584,7 @@
       <h2>If you can say it, <span class="accent">it can do it.</span></h2>
       <p class="lead">Write like you talk to a friend. The bot <strong>understands</strong>, shows you the plan, and sets it up.</p>
     </div>
-    <div class="say-grid">
+    <div class="say-grid swipe">
       <div class="say"><span class="em">🛡️</span><div><small>Moderation</small>“Delete scam links and warn the sender.”</div></div>
       <div class="say"><span class="em">🚨</span><div><small>Security</small>“Lock all channels if we get raided.”</div></div>
       <div class="say"><span class="em">🙋</span><div><small>Support</small>“Answer questions using our rules post.”</div></div>
@@ -566,7 +603,7 @@
       <h2>One bot instead of five.</h2>
       <p class="lead">Smart AI where it helps. Fast classic tools for everything else.</p>
     </div>
-    <div class="features">
+    <div class="features swipe">
       <article class="card glow wide">
         <div class="ic">🛡️</div>
         <h3>AI moderation</h3>
@@ -607,8 +644,8 @@
       </article>
     </div>
 
-    <p class="tags-title">Also included, free for everyone:</p>
-    <div class="tags">
+    <p class="tags-title">Also included, free for everyone: <span class="swipe-hint" style="margin:0 0 0 4px">swipe →</span></p>
+    <div class="tags swipe">
       <span class="tag-chip">👋 Welcome messages</span>
       <span class="tag-chip">🏷️ Auto roles</span>
       <span class="tag-chip">🎭 Reaction roles</span>
@@ -632,7 +669,7 @@
       <span class="eyebrow">How it works</span>
       <h2>Ready in about <span class="accent">one minute.</span></h2>
     </div>
-    <div class="steps">
+    <div class="steps swipe">
       <article class="card step">
         <div class="num">1</div>
         <h3>Add the bot</h3>
@@ -660,7 +697,7 @@
       <span class="eyebrow">Why it's different</span>
       <h2>Classic bots follow rules. <span class="accent">This one understands.</span></h2>
     </div>
-    <div class="compare">
+    <div class="compare swipe">
       <div class="card old">
         <h3>⚙️ Classic bots</h3>
         <ul>
@@ -692,7 +729,7 @@
       <span class="eyebrow">For every server</span>
       <h2>Small friend group or <span class="accent">big community.</span></h2>
     </div>
-    <div class="two">
+    <div class="two swipe">
       <article class="card glow aud">
         <div class="ic">🏠</div>
         <h3>Small servers</h3>
@@ -728,7 +765,7 @@
       <p class="lead">No subscription. No hidden fees. Buy AI credits only if you need more.</p>
     </div>
 
-    <div class="plans">
+    <div class="plans swipe">
       <article class="card plan">
         <div class="name">Free</div>
         <div class="for">For every server</div>
@@ -907,6 +944,37 @@
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
     let saved = null; try { saved = localStorage.getItem("theme"); } catch (_) {}
     if (!saved) { root.dataset.theme = e.matches ? "light" : "dark"; syncLabel(); }
+  });
+
+  // Scroll reveal: sections fade in as you scroll to them
+  (function () {
+    const els = document.querySelectorAll(".sec-head, .swipe, .say-grid, .credits, .fineprint, .faq details, .cta, #how .card");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    els.forEach(el => el.classList.add("reveal"));
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // Swipe rows (phone): dots under each row show where you are
+  document.querySelectorAll(".swipe:not(.tags)").forEach(row => {
+    const items = [...row.children];
+    const dots = document.createElement("div");
+    dots.className = "dots";
+    dots.innerHTML = items.map((_, i) => `<button type="button" aria-label="Show item ${i + 1} of ${items.length}"></button>`).join("");
+    row.after(dots);
+    const btns = [...dots.children];
+    const update = () => {
+      const step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 1;
+      const atEnd = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4;
+      const i = atEnd ? items.length - 1 : Math.min(items.length - 1, Math.round(row.scrollLeft / step));
+      btns.forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+    };
+    btns.forEach((b, i) => b.addEventListener("click", () =>
+      row.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: "smooth" })));
+    row.addEventListener("scroll", update, { passive: true });
+    update();
   });
 
   // Chat demo: messages appear one by one, with "typing…" before bot replies
