@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hermes Bot — The all-in-one AI Discord bot</title>
 <meta name="description" content="Set up your Discord server by talking to it. AI moderation, support answers, fun chat and all the classic tools. Free forever, Premium $4.99 once.">
-<meta name="theme-color" content="#0b0b12" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Hermes Bot — The all-in-one AI Discord bot">
 <meta property="og:description" content="Just tell your bot what you want. Free forever. Premium $4.99 once, no subscription.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%236d5dfc'/%3E%3Cpath d='M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H25l-7 5v-5h-4a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z' fill='white'/%3E%3Ccircle cx='19.5' cy='23' r='2.4' fill='%236d5dfc'/%3E%3Ccircle cx='28.5' cy='23' r='2.4' fill='%236d5dfc'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23d6a646'/%3E%3Cg fill='%231a1405'%3E%3Cpath d='M19 13h17a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-7l-6 5v-5h-4a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z'/%3E%3Cpath d='M13 16c-4-.5-7-2.5-9-5.5 3.5 0 6.5 1 9 3zM13 20.5c-4.5 0-8-1.5-10.5-4 3.5-.5 7.5 0 10.5 1.5zM13 25c-4 .5-7-.5-9-2.5 3-.5 6.5-.5 9 .5z'/%3E%3C/g%3E%3Ccircle cx='24' cy='22.5' r='2.2' fill='%23d6a646'/%3E%3Ccircle cx='31.5' cy='22.5' r='2.2' fill='%23d6a646'/%3E%3C/svg%3E">
 
 <!-- Set the theme before the page draws (no flash of the wrong theme) -->
 <script>
@@ -23,59 +23,64 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:wght@600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   /* ================= THEME ================= */
+  /* Hermes palette: night sky + gold (dark), marble + gold (light) */
   :root, [data-theme="dark"] {
-    --bg: #0b0b12;
-    --bg-2: #10101a;
-    --surface: #13131e;
-    --surface-2: #1a1a28;
-    --border: rgba(255,255,255,.08);
-    --border-2: rgba(255,255,255,.14);
-    --text: #f4f4fb;
-    --muted: #a6a6bd;
-    --dim: #73738c;
-    --accent: #7c6cff;
-    --accent-strong: #6d5dfc;
-    --accent-text: #a99fff;
-    --accent-soft: rgba(124,108,255,.14);
-    --accent-line: rgba(124,108,255,.45);
+    --bg: #0b0e17;
+    --bg-2: #0f1320;
+    --surface: #121726;
+    --surface-2: #182034;
+    --border: rgba(232,200,140,.10);
+    --border-2: rgba(232,200,140,.18);
+    --text: #f5f1e8;
+    --muted: #b3ad9f;
+    --dim: #827c6f;
+    --accent: #d6a646;
+    --accent-strong: #d6a646;
+    --accent-text: #e9c070;
+    --accent-soft: rgba(214,166,70,.12);
+    --accent-line: rgba(214,166,70,.42);
+    --on-accent: #1a1405;
     --ok: #3ecf8e;
-    --dots: rgba(255,255,255,.10);
-    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 20px 50px rgba(0,0,0,.35);
-    --chat-bg: #0f0f18;
-    --nav-bg: rgba(11,11,18,.78);
+    --dots: rgba(232,200,140,.10);
+    --shadow: 0 1px 0 rgba(255,240,210,.04) inset, 0 20px 50px rgba(0,0,0,.35);
+    --chat-bg: #0e1220;
+    --nav-bg: rgba(11,14,23,.8);
     color-scheme: dark;
   }
   [data-theme="light"] {
-    --bg: #f6f6fb;
-    --bg-2: #eeeef7;
-    --surface: #ffffff;
-    --surface-2: #f2f2f9;
-    --border: rgba(20,20,50,.09);
-    --border-2: rgba(20,20,50,.15);
-    --text: #14141f;
-    --muted: #55556b;
-    --dim: #7a7a90;
-    --accent: #5b4af0;
-    --accent-strong: #5b4af0;
-    --accent-text: #4b3bd6;
-    --accent-soft: rgba(91,74,240,.09);
-    --accent-line: rgba(91,74,240,.35);
+    --bg: #f7f4ec;
+    --bg-2: #efe9dc;
+    --surface: #fffdf8;
+    --surface-2: #f4efe4;
+    --border: rgba(60,45,20,.10);
+    --border-2: rgba(60,45,20,.18);
+    --text: #1c1a16;
+    --muted: #5e5749;
+    --dim: #847c6b;
+    --accent: #b07d24;
+    --accent-strong: #c9952f;
+    --accent-text: #8f6214;
+    --accent-soft: rgba(176,125,36,.10);
+    --accent-line: rgba(176,125,36,.38);
+    --on-accent: #1a1405;
     --ok: #13985c;
-    --dots: rgba(20,20,60,.10);
-    --shadow: 0 1px 2px rgba(20,20,50,.05), 0 16px 40px rgba(20,20,60,.07);
-    --chat-bg: #fbfbfe;
-    --nav-bg: rgba(246,246,251,.82);
+    --dots: rgba(60,45,20,.10);
+    --shadow: 0 1px 2px rgba(60,45,20,.06), 0 16px 40px rgba(60,45,20,.08);
+    --chat-bg: #fffdf9;
+    --nav-bg: rgba(247,244,236,.85);
     color-scheme: light;
   }
 
   :root {
     --radius: 20px;
     --max: 1140px;
-    --font-head: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-brand: "Cinzel", Georgia, serif;
+    --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 15H24M3 15V2H18V11H8V6H13' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
     --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
@@ -96,9 +101,15 @@
   .accent { color: var(--accent-text); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  h1, h2, h3 { font-family: var(--font-head); letter-spacing: -0.025em; line-height: 1.08; }
-  h2 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; margin-bottom: 14px; text-wrap: balance; }
-  h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+  h1, h2 { font-family: var(--font-head); letter-spacing: -0.01em; line-height: 1.04; }
+  h2 { font-size: clamp(36px, 4.8vw, 54px); font-weight: 700; margin-bottom: 14px; text-wrap: balance; }
+  h3 { font-family: var(--font-body); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+
+  /* Greek key (meander) divider */
+  .meander { height: 16px; margin: 0 auto; max-width: var(--max); opacity: .5;
+    background: var(--accent);
+    -webkit-mask: var(--meander) repeat-x left center / 24px 16px; mask: var(--meander) repeat-x left center / 24px 16px; }
+  .meander-wrap { padding: 0 24px; }
   .lead { color: var(--muted); font-size: 18px; max-width: 620px; }
   .eyebrow {
     display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
@@ -121,7 +132,7 @@
   .btn svg { width: 18px; height: 18px; flex: none; }
   .btn-sm { min-height: 38px; padding: 0 14px; font-size: 14.5px; border-radius: 10px; }
   .btn-lg { min-height: 52px; padding: 0 26px; font-size: 16.5px; border-radius: 14px; }
-  .btn-primary { background: var(--accent-strong); color: #fff; box-shadow: 0 8px 24px -8px var(--accent); }
+  .btn-primary { background: var(--accent-strong); color: var(--on-accent); box-shadow: 0 8px 24px -8px var(--accent); }
   .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 30px -8px var(--accent); }
   .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-2); }
   .btn-ghost:hover { border-color: var(--accent-line); transform: translateY(-1px); }
@@ -142,11 +153,12 @@
     border-bottom: 1px solid var(--border);
   }
   .topbar .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-brand); font-weight: 700; font-size: 19px; letter-spacing: .02em; white-space: nowrap; }
+  @media (max-width: 720px) { .topbar .brand { font-size: 16px; gap: 8px; } }
   .logo-tile {
     width: 34px; height: 34px; border-radius: 10px; flex: none;
     display: grid; place-items: center;
-    background: var(--accent-strong); color: #fff;
+    background: var(--accent-strong); color: var(--on-accent);
     box-shadow: 0 6px 18px -6px var(--accent);
   }
   .logo-tile svg { width: 22px; height: 22px; }
@@ -174,11 +186,8 @@
     background: radial-gradient(closest-side, var(--accent-soft), transparent 75%);
   }
   .hero::after {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background-image: radial-gradient(var(--dots) 1px, transparent 1.4px);
-    background-size: 22px 22px;
-    -webkit-mask: radial-gradient(60% 70% at 75% 40%, #000, transparent 75%);
-    mask: radial-gradient(60% 70% at 75% 40%, #000, transparent 75%);
+    content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; left: -220px; top: -160px;
+    background: radial-gradient(closest-side, var(--accent-soft), transparent 75%);
   }
   .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
   .pill {
@@ -187,8 +196,8 @@
     border-radius: 999px; border: 1px solid var(--accent-line); background: var(--accent-soft);
     font-size: 14px; font-weight: 500; color: var(--text);
   }
-  .pill .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-strong); color: #fff; font-size: 11px; }
-  .hero h1 { font-size: clamp(42px, 5.6vw, 68px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 22px; text-wrap: balance; }
+  .pill .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-strong); color: var(--on-accent); font-size: 11px; }
+  .hero h1 { font-size: clamp(46px, 6.2vw, 78px); font-weight: 700; letter-spacing: -0.015em; line-height: 1; margin-bottom: 22px; text-wrap: balance; }
   .hero .sub { font-size: clamp(18px, 1.8vw, 20px); color: var(--muted); max-width: 520px; margin-bottom: 32px; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
   .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; font-size: 15px; color: var(--muted); }
@@ -210,11 +219,11 @@
   .chat-body { padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 18px; min-height: 410px; }
   .msg { display: grid; grid-template-columns: 38px 1fr; gap: 12px; }
   .msg .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: var(--surface-2); border: 1px solid var(--border); }
-  .msg .av.bot { background: var(--accent-strong); border-color: transparent; color: #fff; }
+  .msg .av.bot { background: var(--accent-strong); border-color: transparent; color: var(--on-accent); }
   .msg .av.bot svg { width: 22px; height: 22px; }
   .msg .who { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
   .msg .who time { font-size: 12px; font-weight: 400; color: var(--dim); }
-  .msg .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--accent-strong); color: #fff; letter-spacing: .03em; }
+  .msg .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--accent-strong); color: var(--on-accent); letter-spacing: .03em; }
   .msg p { font-size: 15px; color: var(--muted); margin-top: 1px; }
   .done { display: grid; gap: 5px; margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); border-left: 3px solid var(--accent); font-size: 14.5px; }
   .done span::before { content: "✓  "; color: var(--ok); font-weight: 700; white-space: pre; }
@@ -254,11 +263,9 @@
     background: radial-gradient(closest-side, var(--accent-soft), transparent);
   }
   .card.glow::after {
-    content: ""; position: absolute; z-index: -1; inset: 0;
-    background-image: radial-gradient(var(--dots) 1px, transparent 1.4px);
-    background-size: 16px 16px;
-    -webkit-mask: radial-gradient(45% 55% at 100% 0%, #000, transparent);
-    mask: radial-gradient(45% 55% at 100% 0%, #000, transparent);
+    content: ""; position: absolute; z-index: -1; left: 10%; right: 10%; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: .7;
   }
   .ic {
     width: 46px; height: 46px; border-radius: 13px; margin-bottom: 20px;
@@ -270,7 +277,7 @@
   .badge-prem {
     position: absolute; top: 24px; right: 24px;
     font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-    padding: 4px 9px; border-radius: 7px; background: var(--accent-strong); color: #fff;
+    padding: 4px 9px; border-radius: 7px; background: var(--accent-strong); color: var(--on-accent);
   }
 
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -288,9 +295,9 @@
   /* ================= HOW IT WORKS ================= */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
   .step .num {
-    font-family: var(--font-head); font-size: 15px; font-weight: 800;
+    font-family: var(--font-brand); font-size: 15px; font-weight: 700;
     width: 36px; height: 36px; border-radius: 10px; margin-bottom: 18px;
-    display: grid; place-items: center; background: var(--accent-strong); color: #fff;
+    display: grid; place-items: center; background: var(--accent-strong); color: var(--on-accent);
   }
   .step code {
     display: block; margin-top: 14px; padding: 10px 12px; border-radius: 10px;
@@ -325,10 +332,10 @@
   /* ================= PRICING ================= */
   .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
   .plan { display: flex; flex-direction: column; padding: 34px; }
-  .plan .name { font-family: var(--font-head); font-size: 22px; font-weight: 700; }
+  .plan .name { font-family: var(--font-head); font-size: 30px; font-weight: 700; line-height: 1.1; }
   .plan .for { color: var(--dim); font-size: 15px; margin-bottom: 18px; }
   .plan .price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-  .plan .amount { font-family: var(--font-head); font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .plan .amount { font-family: var(--font-body); font-size: 52px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
   .plan .per { color: var(--muted); font-size: 16px; font-weight: 500; }
   .plan .small { color: var(--dim); font-size: 14.5px; margin-bottom: 24px; }
   .plan .ticks { padding-top: 22px; border-top: 1px solid var(--border); flex: 1; align-content: start; }
@@ -347,14 +354,14 @@
     padding: 20px 14px; border-radius: 16px;
     background: var(--surface-2); border: 1px solid var(--border);
   }
-  .pack .n { font-family: var(--font-head); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .pack .n { font-family: var(--font-body); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
   .pack .l { font-size: 13.5px; color: var(--dim); margin-bottom: 10px; }
   .pack .p { font-weight: 700; font-size: 18px; }
   .pack.best { border-color: var(--accent); background: var(--accent-soft); }
   .pack .flag {
     position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
     font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
-    padding: 2px 9px; border-radius: 999px; background: var(--accent-strong); color: #fff;
+    padding: 2px 9px; border-radius: 999px; background: var(--accent-strong); color: var(--on-accent);
   }
   .fineprint { margin-top: 18px; color: var(--dim); font-size: 14px; text-align: center; }
 
@@ -380,21 +387,20 @@
   .cta {
     position: relative; overflow: hidden; isolation: isolate;
     border-radius: 28px; padding: 72px 48px;
-    background: var(--accent-strong); color: #fff;
+    background: linear-gradient(135deg, #e2b75a, #c38e2c); color: var(--on-accent);
     display: grid; grid-template-columns: 1.3fr auto; gap: 32px; align-items: center;
   }
   .cta::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background-image: radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.5px);
-    background-size: 20px 20px;
-    -webkit-mask: radial-gradient(60% 90% at 100% 50%, #000, transparent);
-    mask: radial-gradient(60% 90% at 100% 50%, #000, transparent);
+    top: auto; height: 16px; bottom: 22px; opacity: .25;
+    background: var(--on-accent);
+    -webkit-mask: var(--meander) repeat-x left center / 24px 16px; mask: var(--meander) repeat-x left center / 24px 16px;
   }
-  .cta h2 { color: #fff; margin-bottom: 10px; }
-  .cta p { color: rgba(255,255,255,.85); font-size: 18px; }
-  .cta .btn-white { background: #fff; color: #1c1640; }
+  .cta h2 { color: var(--on-accent); margin-bottom: 10px; }
+  .cta p { color: rgba(26,20,5,.78); font-size: 18px; }
+  .cta .btn-white { background: var(--on-accent); color: #f3dca5; }
   .cta .btn-white:hover { transform: translateY(-1px); }
-  .cta .btn-white .soon { background: rgba(28,22,64,.1); }
+  .cta .btn-white .soon { background: rgba(243,220,165,.15); }
 
   footer { margin-top: 100px; border-top: 1px solid var(--border); padding: 48px 0 40px; }
   .foot { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; }
@@ -484,9 +490,10 @@
 <!-- Icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 48 48">
-    <path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H25l-7 5v-5h-4a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="currentColor"/>
-    <circle cx="19.5" cy="23" r="2.4" fill="var(--accent-strong)"/>
-    <circle cx="28.5" cy="23" r="2.4" fill="var(--accent-strong)"/>
+    <path d="M19 13h17a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-7l-6 5v-5h-4a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z" fill="currentColor"/>
+    <path d="M13 16c-4-.5-7-2.5-9-5.5 3.5 0 6.5 1 9 3zM13 20.5c-4.5 0-8-1.5-10.5-4 3.5-.5 7.5 0 10.5 1.5zM13 25c-4 .5-7-.5-9-2.5 3-.5 6.5-.5 9 .5z" fill="currentColor"/>
+    <circle cx="24" cy="22.5" r="2.2" fill="var(--accent-strong)"/>
+    <circle cx="31.5" cy="22.5" r="2.2" fill="var(--accent-strong)"/>
   </symbol>
   <symbol id="discord" viewBox="0 0 24 24">
     <path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/>
@@ -526,8 +533,8 @@
   <div class="wrap hero-grid">
     <div>
       <div class="pill"><span class="dot">✦</span>Early access · launching soon</div>
-      <h1>Your whole Discord server. <span class="accent">One sentence</span> to set it up.</h1>
-      <p class="sub">The all-in-one AI bot for <strong>moderation, support and fun</strong>. No dashboards. No commands to learn. Just tell it what you want.</p>
+      <h1>Your server's <span class="accent">messenger</span>. One sentence to set it up.</h1>
+      <p class="sub">Named after Hermes, the <strong>fast messenger of the Greek gods</strong>. One AI bot for <strong>moderation, support and fun</strong>. No dashboards. Just tell it what you want.</p>
       <div class="ctas">
         <a class="btn btn-primary btn-lg" data-invite href="#faq"><svg><use href="#discord"/></svg>Add to Discord</a>
         <a class="btn btn-ghost btn-lg" href="#features">See features<svg><use href="#arrow"/></svg></a>
@@ -579,6 +586,8 @@
     </div>
   </div>
 </section>
+
+<div class="meander-wrap" aria-hidden="true" style="margin-top:56px"><div class="meander"></div></div>
 
 <!-- ================= JUST SAY IT ================= -->
 <section id="say">
