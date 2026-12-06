@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hermes Bot — The all-in-one AI Discord bot</title>
+<title>Sigh — The all-in-one AI Discord bot</title>
 <meta name="description" content="Set up your Discord server by talking to it. AI moderation, support answers, fun chat and all the classic tools. Free forever, Premium $4.99 once.">
-<meta name="theme-color" content="#0b0e17" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="Hermes Bot — The all-in-one AI Discord bot">
+<meta name="theme-color" content="#0c1113" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f6f5" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Sigh — The all-in-one AI Discord bot">
 <meta property="og:description" content="Just tell your bot what you want. Free forever. Premium $4.99 once, no subscription.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23d6a646'/%3E%3Cg fill='%231a1405'%3E%3Cpath d='M19 13h17a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-7l-6 5v-5h-4a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z'/%3E%3Cpath d='M13 16c-4-.5-7-2.5-9-5.5 3.5 0 6.5 1 9 3zM13 20.5c-4.5 0-8-1.5-10.5-4 3.5-.5 7.5 0 10.5 1.5zM13 25c-4 .5-7-.5-9-2.5 3-.5 6.5-.5 9 .5z'/%3E%3C/g%3E%3Ccircle cx='24' cy='22.5' r='2.2' fill='%23d6a646'/%3E%3Ccircle cx='31.5' cy='22.5' r='2.2' fill='%23d6a646'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%237fdcc8'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='%23062520'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%237fdcc8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <!-- Set the theme before the page draws (no flash of the wrong theme) -->
 <script>
@@ -23,64 +23,64 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:wght@600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   /* ================= THEME ================= */
-  /* Hermes palette: night sky + gold (dark), marble + gold (light) */
+  /* Sigh palette: calm "exhale" mint on deep slate (dark) / soft fog (light) */
   :root, [data-theme="dark"] {
-    --bg: #0b0e17;
-    --bg-2: #0f1320;
-    --surface: #121726;
-    --surface-2: #182034;
-    --border: rgba(232,200,140,.10);
-    --border-2: rgba(232,200,140,.18);
-    --text: #f5f1e8;
-    --muted: #b3ad9f;
-    --dim: #827c6f;
-    --accent: #d6a646;
-    --accent-strong: #d6a646;
-    --accent-text: #e9c070;
-    --accent-soft: rgba(214,166,70,.12);
-    --accent-line: rgba(214,166,70,.42);
-    --on-accent: #1a1405;
+    --bg: #0c1113;
+    --bg-2: #10171a;
+    --surface: #131b1e;
+    --surface-2: #1a2428;
+    --border: rgba(190,235,225,.09);
+    --border-2: rgba(190,235,225,.16);
+    --text: #eef5f3;
+    --muted: #a3b4b0;
+    --dim: #74857f;
+    --accent: #7fdcc8;
+    --accent-strong: #7fdcc8;
+    --accent-text: #93e6d4;
+    --accent-soft: rgba(127,220,200,.12);
+    --accent-line: rgba(127,220,200,.40);
+    --on-accent: #062520;
     --ok: #3ecf8e;
-    --dots: rgba(232,200,140,.10);
-    --shadow: 0 1px 0 rgba(255,240,210,.04) inset, 0 20px 50px rgba(0,0,0,.35);
-    --chat-bg: #0e1220;
-    --nav-bg: rgba(11,14,23,.8);
+    --dots: rgba(190,235,225,.10);
+    --shadow: 0 1px 0 rgba(220,255,248,.04) inset, 0 20px 50px rgba(0,0,0,.35);
+    --chat-bg: #0f1618;
+    --nav-bg: rgba(12,17,19,.8);
     color-scheme: dark;
   }
   [data-theme="light"] {
-    --bg: #f7f4ec;
-    --bg-2: #efe9dc;
-    --surface: #fffdf8;
-    --surface-2: #f4efe4;
-    --border: rgba(60,45,20,.10);
-    --border-2: rgba(60,45,20,.18);
-    --text: #1c1a16;
-    --muted: #5e5749;
-    --dim: #847c6b;
-    --accent: #b07d24;
-    --accent-strong: #c9952f;
-    --accent-text: #8f6214;
-    --accent-soft: rgba(176,125,36,.10);
-    --accent-line: rgba(176,125,36,.38);
-    --on-accent: #1a1405;
+    --bg: #f2f6f5;
+    --bg-2: #e8efed;
+    --surface: #ffffff;
+    --surface-2: #eef4f2;
+    --border: rgba(15,50,45,.10);
+    --border-2: rgba(15,50,45,.17);
+    --text: #12201d;
+    --muted: #4d5f5a;
+    --dim: #71827d;
+    --accent: #1c8c7c;
+    --accent-strong: #5ccbb6;
+    --accent-text: #146e62;
+    --accent-soft: rgba(28,140,124,.10);
+    --accent-line: rgba(28,140,124,.35);
+    --on-accent: #062520;
     --ok: #13985c;
-    --dots: rgba(60,45,20,.10);
-    --shadow: 0 1px 2px rgba(60,45,20,.06), 0 16px 40px rgba(60,45,20,.08);
-    --chat-bg: #fffdf9;
-    --nav-bg: rgba(247,244,236,.85);
+    --dots: rgba(15,50,45,.10);
+    --shadow: 0 1px 2px rgba(15,50,45,.05), 0 16px 40px rgba(15,50,45,.07);
+    --chat-bg: #fbfdfc;
+    --nav-bg: rgba(242,246,245,.85);
     color-scheme: light;
   }
 
   :root {
     --radius: 20px;
     --max: 1140px;
-    --font-head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-    --font-brand: "Cinzel", Georgia, serif;
-    --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 15H24M3 15V2H18V11H8V6H13' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+    --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-brand: "Fraunces", Georgia, serif;
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpath d='M0 8Q8 1 16 8T32 8' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
     --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
@@ -101,15 +101,16 @@
   .accent { color: var(--accent-text); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  h1, h2 { font-family: var(--font-head); letter-spacing: -0.01em; line-height: 1.04; }
-  h2 { font-size: clamp(36px, 4.8vw, 54px); font-weight: 700; margin-bottom: 14px; text-wrap: balance; }
+  h1, h2 { font-family: var(--font-head); letter-spacing: -0.025em; line-height: 1.04; }
+  h1 .accent, h2 .accent { font-style: italic; }
+  h2 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; margin-bottom: 14px; text-wrap: balance; }
   h3 { font-family: var(--font-body); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
 
-  /* Greek key (meander) divider */
-  .meander { height: 16px; margin: 0 auto; max-width: var(--max); opacity: .5;
+  /* Soft "breath" wave divider */
+  .wave { height: 16px; margin: 0 auto; max-width: var(--max); opacity: .5;
     background: var(--accent);
-    -webkit-mask: var(--meander) repeat-x left center / 24px 16px; mask: var(--meander) repeat-x left center / 24px 16px; }
-  .meander-wrap { padding: 0 24px; }
+    -webkit-mask: var(--wave) repeat-x left center / 32px 16px; mask: var(--wave) repeat-x left center / 32px 16px; }
+  .wave-wrap { padding: 0 24px; }
   .lead { color: var(--muted); font-size: 18px; max-width: 620px; }
   .eyebrow {
     display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
@@ -153,8 +154,8 @@
     border-bottom: 1px solid var(--border);
   }
   .topbar .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-brand); font-weight: 700; font-size: 19px; letter-spacing: .02em; white-space: nowrap; }
-  @media (max-width: 720px) { .topbar .brand { font-size: 16px; gap: 8px; } }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-brand); font-style: italic; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; text-transform: lowercase; white-space: nowrap; }
+  @media (max-width: 720px) { .topbar .brand { font-size: 21px; gap: 8px; } }
   .logo-tile {
     width: 34px; height: 34px; border-radius: 10px; flex: none;
     display: grid; place-items: center;
@@ -197,7 +198,7 @@
     font-size: 14px; font-weight: 500; color: var(--text);
   }
   .pill .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-strong); color: var(--on-accent); font-size: 11px; }
-  .hero h1 { font-size: clamp(46px, 6.2vw, 78px); font-weight: 700; letter-spacing: -0.015em; line-height: 1; margin-bottom: 22px; text-wrap: balance; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 70px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; margin-bottom: 22px; text-wrap: balance; }
   .hero .sub { font-size: clamp(18px, 1.8vw, 20px); color: var(--muted); max-width: 520px; margin-bottom: 32px; }
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
   .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; font-size: 15px; color: var(--muted); }
@@ -332,7 +333,7 @@
   /* ================= PRICING ================= */
   .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
   .plan { display: flex; flex-direction: column; padding: 34px; }
-  .plan .name { font-family: var(--font-head); font-size: 30px; font-weight: 700; line-height: 1.1; }
+  .plan .name { font-family: var(--font-head); font-size: 26px; font-weight: 700; line-height: 1.1; }
   .plan .for { color: var(--dim); font-size: 15px; margin-bottom: 18px; }
   .plan .price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
   .plan .amount { font-family: var(--font-body); font-size: 52px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
@@ -387,20 +388,20 @@
   .cta {
     position: relative; overflow: hidden; isolation: isolate;
     border-radius: 28px; padding: 72px 48px;
-    background: linear-gradient(135deg, #e2b75a, #c38e2c); color: var(--on-accent);
+    background: linear-gradient(135deg, #9ae8d6, #5cc3ae); color: var(--on-accent);
     display: grid; grid-template-columns: 1.3fr auto; gap: 32px; align-items: center;
   }
   .cta::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
     top: auto; height: 16px; bottom: 22px; opacity: .25;
     background: var(--on-accent);
-    -webkit-mask: var(--meander) repeat-x left center / 24px 16px; mask: var(--meander) repeat-x left center / 24px 16px;
+    -webkit-mask: var(--wave) repeat-x left center / 32px 16px; mask: var(--wave) repeat-x left center / 32px 16px;
   }
   .cta h2 { color: var(--on-accent); margin-bottom: 10px; }
-  .cta p { color: rgba(26,20,5,.78); font-size: 18px; }
-  .cta .btn-white { background: var(--on-accent); color: #f3dca5; }
+  .cta p { color: rgba(6,37,32,.78); font-size: 18px; }
+  .cta .btn-white { background: var(--on-accent); color: #c9f3ea; }
   .cta .btn-white:hover { transform: translateY(-1px); }
-  .cta .btn-white .soon { background: rgba(243,220,165,.15); }
+  .cta .btn-white .soon { background: rgba(201,243,234,.15); }
 
   footer { margin-top: 100px; border-top: 1px solid var(--border); padding: 48px 0 40px; }
   .foot { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; }
@@ -490,10 +491,10 @@
 <!-- Icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 48 48">
-    <path d="M19 13h17a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-7l-6 5v-5h-4a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z" fill="currentColor"/>
-    <path d="M13 16c-4-.5-7-2.5-9-5.5 3.5 0 6.5 1 9 3zM13 20.5c-4.5 0-8-1.5-10.5-4 3.5-.5 7.5 0 10.5 1.5zM13 25c-4 .5-7-.5-9-2.5 3-.5 6.5-.5 9 .5z" fill="currentColor"/>
-    <circle cx="24" cy="22.5" r="2.2" fill="var(--accent-strong)"/>
-    <circle cx="31.5" cy="22.5" r="2.2" fill="var(--accent-strong)"/>
+    <!-- chat bubble with relaxed, closed eyes and a little breath: "sigh" -->
+    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
+    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent-strong)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M41.5 10q2.2-2 4.5 0M42.5 5q1.8-1.6 3.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".8"/>
   </symbol>
   <symbol id="discord" viewBox="0 0 24 24">
     <path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/>
@@ -508,7 +509,7 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Back to top">
       <span class="logo-tile"><svg><use href="#logo"/></svg></span>
-      <span class="brand-name" data-bot-name>Hermes Bot</span>
+      <span class="brand-name" data-bot-name>Sigh</span>
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#features">Features</a>
@@ -532,9 +533,9 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="pill"><span class="dot">✦</span>Early access · launching soon</div>
-      <h1>Your server's <span class="accent">messenger</span>. One sentence to set it up.</h1>
-      <p class="sub">Named after Hermes, the <strong>fast messenger of the Greek gods</strong>. One AI bot for <strong>moderation, support and fun</strong>. No dashboards. Just tell it what you want.</p>
+      <div class="pill"><span class="dot">~</span>Early access · launching soon</div>
+      <h1>Take a breath. <span class="accent">Sigh</span> runs your server.</h1>
+      <p class="sub">The all-in-one AI bot for <strong>moderation, support and fun</strong>. No dashboards. No commands to learn. Just tell it what you want, and relax.</p>
       <div class="ctas">
         <a class="btn btn-primary btn-lg" data-invite href="#faq"><svg><use href="#discord"/></svg>Add to Discord</a>
         <a class="btn btn-ghost btn-lg" href="#features">See features<svg><use href="#arrow"/></svg></a>
@@ -559,7 +560,7 @@
         <div class="msg">
           <div class="av bot"><svg><use href="#logo"/></svg></div>
           <div>
-            <div class="who"><span data-bot-name>Hermes Bot</span> <span class="tag">BOT</span></div>
+            <div class="who"><span data-bot-name>Sigh</span> <span class="tag">BOT</span></div>
             <p>Done! Here is what I set up:</p>
             <div class="done">
               <span>Scam link filter is <strong>on</strong></span>
@@ -578,7 +579,7 @@
         <div class="msg">
           <div class="av bot"><svg><use href="#logo"/></svg></div>
           <div>
-            <div class="who"><span data-bot-name>Hermes Bot</span> <span class="tag">BOT</span></div>
+            <div class="who"><span data-bot-name>Sigh</span> <span class="tag">BOT</span></div>
             <div class="done"><span>Updated: <strong>Active</strong> after 50 messages</span></div>
           </div>
         </div>
@@ -587,7 +588,7 @@
   </div>
 </section>
 
-<div class="meander-wrap" aria-hidden="true" style="margin-top:56px"><div class="meander"></div></div>
+<div class="wave-wrap" aria-hidden="true" style="margin-top:56px"><div class="wave"></div></div>
 
 <!-- ================= JUST SAY IT ================= -->
 <section id="say">
@@ -692,7 +693,7 @@
         <div class="num">2</div>
         <h3>Tell it what you want</h3>
         <p>Mention the bot and write in normal English.</p>
-        <code>@<span data-bot-name>Hermes Bot</span> welcome new people and give them the Member role</code>
+        <code>@<span data-bot-name>Sigh</span> welcome new people and give them the Member role</code>
       </article>
       <article class="card step">
         <div class="num">3</div>
@@ -722,7 +723,7 @@
         </ul>
       </div>
       <div class="card glow new">
-        <h3><span class="logo-tile" style="width:28px;height:28px;border-radius:8px"><svg style="width:18px;height:18px"><use href="#logo"/></svg></span><span data-bot-name>Hermes Bot</span></h3>
+        <h3><span class="logo-tile" style="width:28px;height:28px;border-radius:8px"><svg style="width:18px;height:18px"><use href="#logo"/></svg></span><span data-bot-name>Sigh</span></h3>
         <ul>
           <li><span><b>Just talk to it</b>Set up everything in one sentence.</span></li>
           <li><span><b>Understands meaning</b>Catches scams even when they are reworded.</span></li>
@@ -886,7 +887,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top"><span class="logo-tile"><svg><use href="#logo"/></svg></span><span data-bot-name>Hermes Bot</span></a>
+        <a class="brand" href="#top"><span class="logo-tile"><svg><use href="#logo"/></svg></span><span data-bot-name>Sigh</span></a>
         <p>The all-in-one AI Discord bot for moderation, support and fun.</p>
       </div>
       <div>
@@ -903,7 +904,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year">2026</span> <span data-bot-name>Hermes Bot</span></span>
+      <span>© <span id="year">2026</span> <span data-bot-name>Sigh</span></span>
       <span>Not affiliated with Discord Inc.</span>
     </div>
   </div>
@@ -912,7 +913,7 @@
 <script>
   /* ===== SITE SETTINGS — change these in one place ===== */
   const SITE = {
-    botName: "Hermes Bot",
+    botName: "Sigh",
     clientId: "",          // Discord application ID → turns on the "Add to Discord" buttons
     permissions: "8",      // invite permissions (narrow this down before launch)
     supportUrl: "",        // support server invite link
