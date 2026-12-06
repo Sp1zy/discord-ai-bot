@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Bot — The all-in-one AI Discord bot</title>
+<meta name="description" content="Set up your Discord server by talking to it. AI moderation, support answers, fun chat and all the classic tools. Free forever, Premium $4.99 once.">
+<meta name="theme-color" content="#0b0b12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6fb" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Hermes Bot — The all-in-one AI Discord bot">
+<meta property="og:description" content="Just tell your bot what you want. Free forever. Premium $4.99 once, no subscription.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%236d5dfc'/%3E%3Cpath d='M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H25l-7 5v-5h-4a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z' fill='white'/%3E%3Ccircle cx='19.5' cy='23' r='2.4' fill='%236d5dfc'/%3E%3Ccircle cx='28.5' cy='23' r='2.4' fill='%236d5dfc'/%3E%3C/svg%3E">
+
+<!-- Set the theme before the page draws (no flash of the wrong theme) -->
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ================= THEME ================= */
+  :root, [data-theme="dark"] {
+    --bg: #0b0b12;
+    --bg-2: #10101a;
+    --surface: #13131e;
+    --surface-2: #1a1a28;
+    --border: rgba(255,255,255,.08);
+    --border-2: rgba(255,255,255,.14);
+    --text: #f4f4fb;
+    --muted: #a6a6bd;
+    --dim: #73738c;
+    --accent: #7c6cff;
+    --accent-strong: #6d5dfc;
+    --accent-text: #a99fff;
+    --accent-soft: rgba(124,108,255,.14);
+    --accent-line: rgba(124,108,255,.45);
+    --ok: #3ecf8e;
+    --dots: rgba(255,255,255,.10);
+    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 20px 50px rgba(0,0,0,.35);
+    --chat-bg: #0f0f18;
+    --nav-bg: rgba(11,11,18,.78);
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #f6f6fb;
+    --bg-2: #eeeef7;
+    --surface: #ffffff;
+    --surface-2: #f2f2f9;
+    --border: rgba(20,20,50,.09);
+    --border-2: rgba(20,20,50,.15);
+    --text: #14141f;
+    --muted: #55556b;
+    --dim: #7a7a90;
+    --accent: #5b4af0;
+    --accent-strong: #5b4af0;
+    --accent-text: #4b3bd6;
+    --accent-soft: rgba(91,74,240,.09);
+    --accent-line: rgba(91,74,240,.35);
+    --ok: #13985c;
+    --dots: rgba(20,20,60,.10);
+    --shadow: 0 1px 2px rgba(20,20,50,.05), 0 16px 40px rgba(20,20,60,.07);
+    --chat-bg: #fbfbfe;
+    --nav-bg: rgba(246,246,251,.82);
+    color-scheme: light;
+  }
+
+  :root {
+    --radius: 20px;
+    --max: 1140px;
+    --font-head: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  strong { font-weight: 600; color: var(--text); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .accent { color: var(--accent-text); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  h1, h2, h3 { font-family: var(--font-head); letter-spacing: -0.025em; line-height: 1.08; }
+  h2 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; margin-bottom: 14px; text-wrap: balance; }
+  h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 620px; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent-text); margin-bottom: 14px;
+  }
+  section { padding: 104px 0 0; }
+  .sec-head { margin-bottom: 44px; }
+  .sec-head.center { text-align: center; }
+  .sec-head.center .lead { margin: 0 auto; }
+
+  /* ================= BUTTONS ================= */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 46px; padding: 0 22px;
+    border-radius: 12px; border: 1px solid transparent;
+    font-family: var(--font-body); font-weight: 600; font-size: 15.5px;
+    cursor: pointer; white-space: nowrap;
+    transition: transform .15s ease, background-color .2s, border-color .2s, box-shadow .2s;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-sm { min-height: 38px; padding: 0 14px; font-size: 14.5px; border-radius: 10px; }
+  .btn-lg { min-height: 52px; padding: 0 26px; font-size: 16.5px; border-radius: 14px; }
+  .btn-primary { background: var(--accent-strong); color: #fff; box-shadow: 0 8px 24px -8px var(--accent); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 30px -8px var(--accent); }
+  .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border-2); }
+  .btn-ghost:hover { border-color: var(--accent-line); transform: translateY(-1px); }
+  .btn.is-soon { cursor: default; }
+  .btn.is-soon:hover { transform: none; }
+  .btn .soon {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.2);
+  }
+  .btn-ghost .soon { background: var(--accent-soft); color: var(--accent-text); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+  /* ================= NAV ================= */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+  .logo-tile {
+    width: 34px; height: 34px; border-radius: 10px; flex: none;
+    display: grid; place-items: center;
+    background: var(--accent-strong); color: #fff;
+    box-shadow: 0 6px 18px -6px var(--accent);
+  }
+  .logo-tile svg { width: 22px; height: 22px; }
+  .nav-links { display: flex; gap: 4px; margin-right: auto; }
+  .nav-links a { font-size: 15px; font-weight: 500; color: var(--muted); padding: 8px 12px; border-radius: 9px; transition: color .2s, background-color .2s; }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .theme-btn {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--border-2); color: var(--text);
+    cursor: pointer; transition: border-color .2s;
+  }
+  .theme-btn:hover { border-color: var(--accent-line); }
+  .theme-btn svg { width: 19px; height: 19px; }
+  [data-theme="dark"] .icon-sun { display: block; }
+  [data-theme="dark"] .icon-moon { display: none; }
+  [data-theme="light"] .icon-sun { display: none; }
+  [data-theme="light"] .icon-moon { display: block; }
+
+  /* ================= HERO ================= */
+  .hero { position: relative; padding: 72px 0 24px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -10% -10% auto auto; width: 70%; height: 120%; z-index: -1;
+    background: radial-gradient(closest-side, var(--accent-soft), transparent 75%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image: radial-gradient(var(--dots) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    -webkit-mask: radial-gradient(60% 70% at 75% 40%, #000, transparent 75%);
+    mask: radial-gradient(60% 70% at 75% 40%, #000, transparent 75%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px 6px 8px; margin-bottom: 26px;
+    border-radius: 999px; border: 1px solid var(--accent-line); background: var(--accent-soft);
+    font-size: 14px; font-weight: 500; color: var(--text);
+  }
+  .pill .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-strong); color: #fff; font-size: 11px; }
+  .hero h1 { font-size: clamp(42px, 5.6vw, 68px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 22px; text-wrap: balance; }
+  .hero .sub { font-size: clamp(18px, 1.8vw, 20px); color: var(--muted); max-width: 520px; margin-bottom: 32px; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; font-size: 15px; color: var(--muted); }
+  .trust li { display: flex; align-items: center; gap: 8px; }
+  .trust li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+
+  /* ================= CHAT DEMO ================= */
+  .chat {
+    background: var(--chat-bg);
+    border: 1px solid var(--border-2);
+    border-radius: 22px;
+    box-shadow: var(--shadow), 0 40px 80px -40px var(--accent);
+    overflow: hidden;
+  }
+  .chat-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 14.5px; font-weight: 600; }
+  .chat-top .hash { color: var(--dim); font-size: 20px; font-weight: 400; line-height: 1; }
+  .chat-top .live { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--dim); display: flex; align-items: center; gap: 6px; }
+  .chat-top .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .chat-body { padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 18px; min-height: 410px; }
+  .msg { display: grid; grid-template-columns: 38px 1fr; gap: 12px; }
+  .msg .av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; background: var(--surface-2); border: 1px solid var(--border); }
+  .msg .av.bot { background: var(--accent-strong); border-color: transparent; color: #fff; }
+  .msg .av.bot svg { width: 22px; height: 22px; }
+  .msg .who { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+  .msg .who time { font-size: 12px; font-weight: 400; color: var(--dim); }
+  .msg .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--accent-strong); color: #fff; letter-spacing: .03em; }
+  .msg p { font-size: 15px; color: var(--muted); margin-top: 1px; }
+  .done { display: grid; gap: 5px; margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); border-left: 3px solid var(--accent); font-size: 14.5px; }
+  .done span::before { content: "✓  "; color: var(--ok); font-weight: 700; white-space: pre; }
+  .typing { display: inline-flex; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); margin-top: 4px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .js .chat-body .msg { opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+  .js .chat-body .msg.show { opacity: 1; transform: none; }
+
+  /* ================= SAY IT GRID ================= */
+  .say-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .say {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 16px 18px; border-radius: 16px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 15.5px; color: var(--text);
+  }
+  .say .em { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); font-size: 17px; }
+  .say small { display: block; color: var(--dim); font-size: 12.5px; margin-bottom: 1px; }
+
+  /* ================= CARDS ================= */
+  .card {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+  .card.glow::before {
+    content: ""; position: absolute; z-index: -1; width: 260px; height: 260px; right: -90px; top: -110px;
+    background: radial-gradient(closest-side, var(--accent-soft), transparent);
+  }
+  .card.glow::after {
+    content: ""; position: absolute; z-index: -1; inset: 0;
+    background-image: radial-gradient(var(--dots) 1px, transparent 1.4px);
+    background-size: 16px 16px;
+    -webkit-mask: radial-gradient(45% 55% at 100% 0%, #000, transparent);
+    mask: radial-gradient(45% 55% at 100% 0%, #000, transparent);
+  }
+  .ic {
+    width: 46px; height: 46px; border-radius: 13px; margin-bottom: 20px;
+    display: grid; place-items: center; font-size: 22px;
+    background: var(--accent-soft); border: 1px solid var(--accent-line);
+  }
+  .card h3 { margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 16px; }
+  .badge-prem {
+    position: absolute; top: 24px; right: 24px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 7px; background: var(--accent-strong); color: #fff;
+  }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .features .wide { grid-column: span 2; }
+
+  .tags-title { margin: 44px 0 16px; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 14px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 15px; font-weight: 500;
+  }
+
+  /* ================= HOW IT WORKS ================= */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step .num {
+    font-family: var(--font-head); font-size: 15px; font-weight: 800;
+    width: 36px; height: 36px; border-radius: 10px; margin-bottom: 18px;
+    display: grid; place-items: center; background: var(--accent-strong); color: #fff;
+  }
+  .step code {
+    display: block; margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13.5px; color: var(--text);
+    white-space: normal;
+  }
+
+  /* ================= COMPARE ================= */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .compare .card { padding: 30px; }
+  .compare .old { background: var(--bg-2); box-shadow: none; }
+  .compare .new { border-color: var(--accent-line); }
+  .compare h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .compare ul { list-style: none; display: grid; gap: 14px; }
+  .compare li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; font-size: 16px; color: var(--muted); }
+  .compare li b { display: block; color: var(--text); font-weight: 600; }
+  .compare .old li::before { content: "✕"; color: var(--dim); font-weight: 700; }
+  .compare .new li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+
+  /* ================= AUDIENCE ================= */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .aud .meta { color: var(--dim); font-size: 14.5px; margin: -2px 0 16px; }
+  .aud blockquote {
+    margin-bottom: 18px; padding: 12px 16px; border-radius: 12px;
+    background: var(--surface-2); color: var(--muted); font-style: italic; font-size: 16px;
+  }
+  .ticks { list-style: none; display: grid; gap: 11px; }
+  .ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 16px; color: var(--muted); }
+  .ticks li::before { content: "✓"; color: var(--accent-text); font-weight: 800; }
+
+  /* ================= PRICING ================= */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; padding: 34px; }
+  .plan .name { font-family: var(--font-head); font-size: 22px; font-weight: 700; }
+  .plan .for { color: var(--dim); font-size: 15px; margin-bottom: 18px; }
+  .plan .price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .plan .amount { font-family: var(--font-head); font-size: 56px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .plan .per { color: var(--muted); font-size: 16px; font-weight: 500; }
+  .plan .small { color: var(--dim); font-size: 14.5px; margin-bottom: 24px; }
+  .plan .ticks { padding-top: 22px; border-top: 1px solid var(--border); flex: 1; align-content: start; }
+  .plan .btn { margin-top: 28px; width: 100%; }
+  .plan.premium { border: 2px solid var(--accent); }
+  .plan.premium .ribbon {
+    position: absolute; top: 26px; right: 26px;
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-line);
+  }
+
+  .credits { margin-top: 16px; display: grid; grid-template-columns: 1.15fr 2fr; gap: 28px; align-items: center; }
+  .credits .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pack {
+    position: relative; text-align: center;
+    padding: 20px 14px; border-radius: 16px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .pack .n { font-family: var(--font-head); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .pack .l { font-size: 13.5px; color: var(--dim); margin-bottom: 10px; }
+  .pack .p { font-weight: 700; font-size: 18px; }
+  .pack.best { border-color: var(--accent); background: var(--accent-soft); }
+  .pack .flag {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+    padding: 2px 9px; border-radius: 999px; background: var(--accent-strong); color: #fff;
+  }
+  .fineprint { margin-top: 18px; color: var(--dim); font-size: 14px; text-align: center; }
+
+  /* ================= FAQ ================= */
+  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .faq details[open] { border-color: var(--accent-line); }
+  .faq summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 22px; font-weight: 600; font-size: 17px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; flex: none; width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center; font-size: 20px; font-weight: 400;
+    background: var(--surface-2); color: var(--muted); transition: transform .2s;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); color: var(--accent-text); }
+  .faq .a { padding: 0 22px 20px; color: var(--muted); font-size: 16px; }
+
+  /* ================= CTA + FOOTER ================= */
+  .cta {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: 28px; padding: 72px 48px;
+    background: var(--accent-strong); color: #fff;
+    display: grid; grid-template-columns: 1.3fr auto; gap: 32px; align-items: center;
+  }
+  .cta::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background-image: radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.5px);
+    background-size: 20px 20px;
+    -webkit-mask: radial-gradient(60% 90% at 100% 50%, #000, transparent);
+    mask: radial-gradient(60% 90% at 100% 50%, #000, transparent);
+  }
+  .cta h2 { color: #fff; margin-bottom: 10px; }
+  .cta p { color: rgba(255,255,255,.85); font-size: 18px; }
+  .cta .btn-white { background: #fff; color: #1c1640; }
+  .cta .btn-white:hover { transform: translateY(-1px); }
+  .cta .btn-white .soon { background: rgba(28,22,64,.1); }
+
+  footer { margin-top: 100px; border-top: 1px solid var(--border); padding: 48px 0 40px; }
+  .foot { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; }
+  .foot p { color: var(--muted); font-size: 15px; max-width: 320px; margin-top: 12px; }
+  .foot h4 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .foot ul { list-style: none; display: grid; gap: 9px; }
+  .foot ul a, .foot ul span { color: var(--muted); font-size: 15px; transition: color .2s; }
+  .foot ul a:hover { color: var(--accent-text); }
+  .foot ul span { color: var(--dim); }
+  .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--dim); font-size: 14px; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .topbar .wrap { justify-content: space-between; }
+    .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+    .say-grid { grid-template-columns: 1fr 1fr; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .credits { grid-template-columns: 1fr; }
+    .cta { grid-template-columns: 1fr; padding: 56px 32px; }
+    .foot { grid-template-columns: 1fr 1fr 1fr; }
+    .foot > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    section { padding-top: 80px; }
+    .hero { padding-top: 48px; }
+    .nav-actions .btn-label-long { display: none; }
+    .say-grid, .features, .steps, .compare, .two, .plans { grid-template-columns: 1fr; }
+    .features .wide { grid-column: auto; }
+    .credits .packs { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .pack { padding: 18px 8px; }
+    .pack .n { font-size: 22px; }
+    .card, .plan { padding: 24px; }
+    .chat-body { min-height: 0; }
+    .cta { padding: 44px 24px; border-radius: 22px; }
+    .foot { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 350px) {
+    .brand-name { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H25l-7 5v-5h-4a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="currentColor"/>
+    <circle cx="19.5" cy="23" r="2.4" fill="var(--accent-strong)"/>
+    <circle cx="28.5" cy="23" r="2.4" fill="var(--accent-strong)"/>
+  </symbol>
+  <symbol id="discord" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ================= NAV ================= -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="logo-tile"><svg><use href="#logo"/></svg></span>
+      <span class="brand-name" data-bot-name>Hermes Bot</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to light mode">
+        <svg class="icon-sun"><use href="#sun"/></svg>
+        <svg class="icon-moon"><use href="#moon"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" data-invite href="#faq"><svg><use href="#discord"/></svg><span class="btn-label-long">Add to Discord</span><span class="btn-label-short" hidden>Add</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill"><span class="dot">✦</span>Early access · launching soon</div>
+      <h1>Your whole Discord server. <span class="accent">One sentence</span> to set it up.</h1>
+      <p class="sub">The all-in-one AI bot for <strong>moderation, support and fun</strong>. No dashboards. No commands to learn. Just tell it what you want.</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg" data-invite href="#faq"><svg><use href="#discord"/></svg>Add to Discord</a>
+        <a class="btn btn-ghost btn-lg" href="#features">See features<svg><use href="#arrow"/></svg></a>
+      </div>
+      <ul class="trust">
+        <li>Free forever</li>
+        <li>Premium $4.99 once</li>
+        <li>No subscription</li>
+      </ul>
+    </div>
+
+    <div class="chat" aria-label="Example: an admin sets up the server by chatting with the bot">
+      <div class="chat-top"><span class="hash">#</span>admin-chat<span class="live">example</span></div>
+      <div class="chat-body" id="demo">
+        <div class="msg">
+          <div class="av">🧑</div>
+          <div>
+            <div class="who">Sara <time>Today 18:02</time></div>
+            <p>Delete scam links, welcome new people in #general, and give the “Active” role to people who chat a lot.</p>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="av bot"><svg><use href="#logo"/></svg></div>
+          <div>
+            <div class="who"><span data-bot-name>Hermes Bot</span> <span class="tag">BOT</span></div>
+            <p>Done! Here is what I set up:</p>
+            <div class="done">
+              <span>Scam link filter is <strong>on</strong></span>
+              <span>Welcome message in <strong>#general</strong></span>
+              <span><strong>Active</strong> role after 100 messages</span>
+            </div>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="av">🧑</div>
+          <div>
+            <div class="who">Sara <time>Today 18:03</time></div>
+            <p>Perfect. Make it 50 messages instead.</p>
+          </div>
+        </div>
+        <div class="msg">
+          <div class="av bot"><svg><use href="#logo"/></svg></div>
+          <div>
+            <div class="who"><span data-bot-name>Hermes Bot</span> <span class="tag">BOT</span></div>
+            <div class="done"><span>Updated: <strong>Active</strong> after 50 messages</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JUST SAY IT ================= -->
+<section id="say">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Just say it</span>
+      <h2>If you can say it, <span class="accent">it can do it.</span></h2>
+      <p class="lead">Write like you talk to a friend. The bot <strong>understands</strong>, shows you the plan, and sets it up.</p>
+    </div>
+    <div class="say-grid">
+      <div class="say"><span class="em">🛡️</span><div><small>Moderation</small>“Delete scam links and warn the sender.”</div></div>
+      <div class="say"><span class="em">🚨</span><div><small>Security</small>“Lock all channels if we get raided.”</div></div>
+      <div class="say"><span class="em">🙋</span><div><small>Support</small>“Answer questions using our rules post.”</div></div>
+      <div class="say"><span class="em">🎁</span><div><small>Events</small>“Start a giveaway on Friday at 8pm.”</div></div>
+      <div class="say"><span class="em">🐢</span><div><small>Channels</small>“Turn on slow mode in #memes when it gets busy.”</div></div>
+      <div class="say"><span class="em">😄</span><div><small>Personality</small>“Be funny, but never rude.”</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Features</span>
+      <h2>One bot instead of five.</h2>
+      <p class="lead">Smart AI where it helps. Fast classic tools for everything else.</p>
+    </div>
+    <div class="features">
+      <article class="card glow wide">
+        <div class="ic">🛡️</div>
+        <h3>AI moderation</h3>
+        <p>It <strong>understands meaning</strong>, not only keywords. It catches scams and toxic messages, even when they are reworded. Your mods only check the hard cases.</p>
+      </article>
+      <article class="card glow">
+        <div class="ic">💬</div>
+        <h3>Plain-English setup</h3>
+        <p>No dashboard and no commands to remember. Just ask.</p>
+      </article>
+      <article class="card glow">
+        <div class="ic">🙋</div>
+        <h3>Support answers</h3>
+        <p>Answers member questions from your rules and pinned posts, <strong>24/7</strong>.</p>
+      </article>
+      <article class="card glow">
+        <div class="ic">🎉</div>
+        <h3>Fun &amp; chat</h3>
+        <p>Real conversations and mini-games. A bot people <strong>want</strong> to talk to.</p>
+      </article>
+      <article class="card glow">
+        <span class="badge-prem">Premium</span>
+        <div class="ic">🎨</div>
+        <h3>Your own brand</h3>
+        <p>Custom bot name, avatar and personality in your server.</p>
+      </article>
+      <article class="card glow wide">
+        <span class="badge-prem">Premium</span>
+        <div class="ic">📊</div>
+        <h3>Weekly summaries &amp; advanced logs</h3>
+        <p>Every week: <strong>what happened, who helped, and what to fix.</strong> Plus detailed logs, so your staff always knows what's going on.</p>
+      </article>
+      <article class="card glow">
+        <span class="badge-prem">Premium</span>
+        <div class="ic">📚</div>
+        <h3>Answers from your docs</h3>
+        <p>Add your own guides and FAQ. The bot learns them and answers from them.</p>
+      </article>
+    </div>
+
+    <p class="tags-title">Also included, free for everyone:</p>
+    <div class="tags">
+      <span class="tag-chip">👋 Welcome messages</span>
+      <span class="tag-chip">🏷️ Auto roles</span>
+      <span class="tag-chip">🎭 Reaction roles</span>
+      <span class="tag-chip">⭐ Levels &amp; XP</span>
+      <span class="tag-chip">🎫 Tickets</span>
+      <span class="tag-chip">🎁 Giveaways</span>
+      <span class="tag-chip">🗳️ Polls</span>
+      <span class="tag-chip">⏰ Reminders</span>
+      <span class="tag-chip">📌 Starboard</span>
+      <span class="tag-chip">🔗 Spam &amp; link filter</span>
+      <span class="tag-chip">📜 Basic logs</span>
+      <span class="tag-chip">🌍 Translation</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Ready in about <span class="accent">one minute.</span></h2>
+    </div>
+    <div class="steps">
+      <article class="card step">
+        <div class="num">1</div>
+        <h3>Add the bot</h3>
+        <p>Click <strong>Add to Discord</strong> and pick your server.</p>
+      </article>
+      <article class="card step">
+        <div class="num">2</div>
+        <h3>Tell it what you want</h3>
+        <p>Mention the bot and write in normal English.</p>
+        <code>@<span data-bot-name>Hermes Bot</span> welcome new people and give them the Member role</code>
+      </article>
+      <article class="card step">
+        <div class="num">3</div>
+        <h3>Check and confirm</h3>
+        <p>The bot shows you the plan. <strong>Nothing big happens without your OK.</strong></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why it's different</span>
+      <h2>Classic bots follow rules. <span class="accent">This one understands.</span></h2>
+    </div>
+    <div class="compare">
+      <div class="card old">
+        <h3>⚙️ Classic bots</h3>
+        <ul>
+          <li><span><b>Long dashboards</b>Many menus and settings to learn.</span></li>
+          <li><span><b>Keyword filters</b>Miss reworded scams, block innocent messages.</span></li>
+          <li><span><b>Exact commands</b>Members must know the right command.</span></li>
+          <li><span><b>Pre-written replies</b>The same answer every time.</span></li>
+          <li><span><b>Monthly fees</b>The best parts cost money every month.</span></li>
+        </ul>
+      </div>
+      <div class="card glow new">
+        <h3><span class="logo-tile" style="width:28px;height:28px;border-radius:8px"><svg style="width:18px;height:18px"><use href="#logo"/></svg></span><span data-bot-name>Hermes Bot</span></h3>
+        <ul>
+          <li><span><b>Just talk to it</b>Set up everything in one sentence.</span></li>
+          <li><span><b>Understands meaning</b>Catches scams even when they are reworded.</span></li>
+          <li><span><b>Answers real questions</b>Members ask in their own words.</span></li>
+          <li><span><b>Real conversations</b>A personality you choose.</span></li>
+          <li><span><b>Pay once</b>Premium is $4.99 one time. No subscription.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHO IT'S FOR ================= -->
+<section id="servers">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">For every server</span>
+      <h2>Small friend group or <span class="accent">big community.</span></h2>
+    </div>
+    <div class="two">
+      <article class="card glow aud">
+        <div class="ic">🏠</div>
+        <h3>Small servers</h3>
+        <div class="meta">Friend groups · 5–200 members</div>
+        <blockquote>“We just want a cool bot. Nobody wants to read a setup guide.”</blockquote>
+        <ul class="ticks">
+          <li><span><strong>Works in one minute.</strong> Add it and say hi.</span></li>
+          <li><span><strong>Games, jokes and chat</strong> that feel alive.</span></li>
+          <li><span><strong>Free</strong> for everything a small server needs.</span></li>
+        </ul>
+      </article>
+      <article class="card glow aud">
+        <div class="ic">🏟️</div>
+        <h3>Big servers</h3>
+        <div class="meta">Communities · 1,000+ members</div>
+        <blockquote>“Our mods are tired. The same 10 questions come every day.”</blockquote>
+        <ul class="ticks">
+          <li><span><strong>AI moderation around the clock.</strong> Mods only check hard cases.</span></li>
+          <li><span><strong>Auto-answers common questions</strong> so support stays calm.</span></li>
+          <li><span><strong>Weekly summaries</strong> for your staff team.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Pricing</span>
+      <h2>Free forever. <span class="accent">Pay once</span> for more.</h2>
+      <p class="lead">No subscription. No hidden fees. Buy AI credits only if you need more.</p>
+    </div>
+
+    <div class="plans">
+      <article class="card plan">
+        <div class="name">Free</div>
+        <div class="for">For every server</div>
+        <div class="price"><span class="amount">$0</span><span class="per">forever</span></div>
+        <div class="small">No card needed.</div>
+        <ul class="ticks">
+          <li><span>All classic tools: welcome, roles, levels, tickets, polls and more</span></li>
+          <li><span>Plain-English setup</span></li>
+          <li><span>AI moderation</span></li>
+          <li><span><strong>Free AI replies every day</strong> (up to 30 per server)</span></li>
+          <li><span>Support answers from your rules post</span></li>
+        </ul>
+        <a class="btn btn-ghost" data-invite href="#faq"><svg><use href="#discord"/></svg>Add for free</a>
+      </article>
+
+      <article class="card glow plan premium">
+        <span class="ribbon">Pay once · keep forever</span>
+        <div class="name">Premium</div>
+        <div class="for">For one server, for life</div>
+        <div class="price"><span class="amount">$4.99</span><span class="per">one time</span></div>
+        <div class="small">No subscription. All future premium features included.</div>
+        <ul class="ticks">
+          <li><span><strong>Everything in Free</strong></span></li>
+          <li><span><strong>1,000 AI credits</strong> included</span></li>
+          <li><span>Custom bot name, avatar &amp; personality</span></li>
+          <li><span>Answers from your own docs</span></li>
+          <li><span>Weekly summaries &amp; advanced logs</span></li>
+        </ul>
+        <a class="btn btn-primary" data-buy="premium" href="#faq">Get Premium</a>
+      </article>
+    </div>
+
+    <div class="card credits">
+      <div>
+        <span class="eyebrow">AI credits</span>
+        <h3>Need more AI? Top up.</h3>
+        <p style="margin-top:8px">When the free daily AI replies run out, credits keep the AI going. <strong>Credits never expire.</strong> Classic tools always work, with or without credits.</p>
+      </div>
+      <div class="packs">
+        <div class="pack"><div class="n">500</div><div class="l">credits</div><div class="p">$1.99</div></div>
+        <div class="pack best"><span class="flag">Popular</span><div class="n">1,500</div><div class="l">credits</div><div class="p">$4.99</div></div>
+        <div class="pack"><span class="flag">Best value</span><div class="n">5,000</div><div class="l">credits</div><div class="p">$12.99</div></div>
+      </div>
+    </div>
+    <p class="fineprint">1 credit = 1 normal AI reply. Bigger jobs (like a full server setup) can use a few credits. Prices in USD; VAT may be added at checkout.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions? <span class="accent">Answers.</span></h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>When can I add the bot to my server?</summary>
+        <div class="a">We are in <strong>early access</strong> right now. The <strong>Add to Discord</strong> button will work as soon as we launch. Come back soon!</div>
+      </details>
+      <details>
+        <summary>Is it really free?</summary>
+        <div class="a">Yes. All classic tools are free forever, and every server gets <strong>free AI replies every day</strong>. You only pay if you want Premium or more AI credits.</div>
+      </details>
+      <details>
+        <summary>Is Premium a subscription?</summary>
+        <div class="a">No. Premium is <strong>$4.99 one time</strong> for one server. You keep it forever, including future premium features.</div>
+      </details>
+      <details>
+        <summary>What are AI credits?</summary>
+        <div class="a">AI replies cost us real money, so the free AI has a daily limit. <strong>1 credit = 1 normal AI reply.</strong> Premium includes 1,000 credits, and you can buy more any time. Credits never expire.</div>
+      </details>
+      <details>
+        <summary>What happens when the free AI runs out?</summary>
+        <div class="a">The AI takes a break until the next day, unless your server has credits. <strong>Everything else keeps working</strong>: moderation filters, roles, welcome messages, levels and all other classic tools. On very busy days, free AI may pause earlier.</div>
+      </details>
+      <details>
+        <summary>Can the AI ban people by itself?</summary>
+        <div class="a">No. For big actions like bans, kicks or deleting channels, the bot <strong>asks a moderator first</strong>.</div>
+      </details>
+      <details>
+        <summary>What happens to our messages?</summary>
+        <div class="a">Messages that need the AI are sent to our AI provider to create a reply. We store as little as possible and never sell your data. The full details will be in our Privacy Policy before launch.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Stop stacking bots.</h2>
+        <p>One smart bot for moderation, support and fun. Free to start.</p>
+      </div>
+      <a class="btn btn-white btn-lg" data-invite href="#faq"><svg><use href="#discord"/></svg>Add to Discord</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><span class="logo-tile"><svg><use href="#logo"/></svg></span><span data-bot-name>Hermes Bot</span></a>
+        <p>The all-in-one AI Discord bot for moderation, support and fun.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li></ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul><li><a href="#faq">FAQ</a></li><li><a data-support href="#faq">Support server</a></li></ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul><li><span>Terms (coming soon)</span></li><li><span>Privacy (coming soon)</span></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> <span data-bot-name>Hermes Bot</span></span>
+      <span>Not affiliated with Discord Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ===== SITE SETTINGS — change these in one place ===== */
+  const SITE = {
+    botName: "Hermes Bot",
+    clientId: "",          // Discord application ID → turns on the "Add to Discord" buttons
+    permissions: "8",      // invite permissions (narrow this down before launch)
+    supportUrl: "",        // support server invite link
+    premiumUrl: "",        // checkout link for Premium (Lemon Squeezy / Paddle / Stripe)
+  };
+
+  document.documentElement.classList.add("js");
+
+  // Bot name everywhere
+  document.querySelectorAll("[data-bot-name]").forEach(el => el.textContent = SITE.botName);
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Add to Discord buttons: real invite link once clientId is set, otherwise "soon"
+  document.querySelectorAll("[data-invite]").forEach(a => {
+    if (SITE.clientId) {
+      a.href = `https://discord.com/oauth2/authorize?client_id=${SITE.clientId}&permissions=${SITE.permissions}&scope=bot+applications.commands`;
+      a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.classList.add("is-soon");
+      a.title = "Launching soon";
+      a.insertAdjacentHTML("beforeend", '<span class="soon">Soon</span>');
+    }
+  });
+  document.querySelectorAll("[data-buy]").forEach(a => {
+    if (SITE.premiumUrl) { a.href = SITE.premiumUrl; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.classList.add("is-soon"); a.insertAdjacentHTML("beforeend", '<span class="soon">Soon</span>'); }
+  });
+  document.querySelectorAll("[data-support]").forEach(a => {
+    if (SITE.supportUrl) { a.href = SITE.supportUrl; a.target = "_blank"; a.rel = "noopener"; }
+  });
+
+  // Theme toggle
+  const root = document.documentElement, themeBtn = document.getElementById("themeBtn");
+  const syncLabel = () => themeBtn.setAttribute("aria-label",
+    root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  syncLabel();
+  themeBtn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    syncLabel();
+  });
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
+    let saved = null; try { saved = localStorage.getItem("theme"); } catch (_) {}
+    if (!saved) { root.dataset.theme = e.matches ? "light" : "dark"; syncLabel(); }
+  });
+
+  // Chat demo: messages appear one by one, with "typing…" before bot replies
+  (function () {
+    const msgs = [...document.querySelectorAll("#demo .msg")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { msgs.forEach(m => m.classList.add("show")); return; }
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const typing = () => {
+      const t = document.createElement("div");
+      t.className = "msg show";
+      t.innerHTML = '<div class="av bot"><svg><use href="#logo"/></svg></div><div><span class="typing" aria-label="typing"><i></i><i></i><i></i></span></div>';
+      return t;
+    };
+    async function play() {
+      while (true) {
+        msgs.forEach(m => m.classList.remove("show"));
+        await wait(500);
+        for (const m of msgs) {
+          const isBot = m.querySelector(".av.bot");
+          if (isBot) {
+            const t = typing(); m.before(t);
+            await wait(1100); t.remove();
+          }
+          m.classList.add("show");
+          await wait(isBot ? 1600 : 900);
+        }
+        await wait(5000);
+      }
+    }
+    // Start when the chat is visible
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); play(); }
+    });
+    io.observe(document.getElementById("demo"));
+  })();
+</script>
+</body>
+</html>
