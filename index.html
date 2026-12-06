@@ -80,7 +80,6 @@
     --max: 1140px;
     --font-head: "Fraunces", Georgia, "Times New Roman", serif;
     --font-brand: "Fraunces", Georgia, serif;
-    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpath d='M0 8Q8 1 16 8T32 8' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
     --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
@@ -106,11 +105,6 @@
   h2 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 700; margin-bottom: 14px; text-wrap: balance; }
   h3 { font-family: var(--font-body); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
 
-  /* Soft "breath" wave divider */
-  .wave { height: 16px; margin: 0 auto; max-width: var(--max); opacity: .5;
-    background: var(--accent);
-    -webkit-mask: var(--wave) repeat-x left center / 32px 16px; mask: var(--wave) repeat-x left center / 32px 16px; }
-  .wave-wrap { padding: 0 24px; }
   .lead { color: var(--muted); font-size: 18px; max-width: 620px; }
   .eyebrow {
     display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
@@ -181,7 +175,8 @@
   [data-theme="light"] .icon-moon { display: block; }
 
   /* ================= HERO ================= */
-  .hero { position: relative; padding: 72px 0 24px; overflow: hidden; }
+  .hero { position: relative; padding: 72px 0 80px; overflow: hidden; }
+  @media (max-width: 720px) { .hero { padding-bottom: 56px; } }
   .hero::before {
     content: ""; position: absolute; inset: -10% -10% auto auto; width: 70%; height: 120%; z-index: -1;
     background: radial-gradient(closest-side, var(--accent-soft), transparent 75%);
@@ -391,12 +386,6 @@
     background: linear-gradient(135deg, #9ae8d6, #5cc3ae); color: var(--on-accent);
     display: grid; grid-template-columns: 1.3fr auto; gap: 32px; align-items: center;
   }
-  .cta::before {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    top: auto; height: 16px; bottom: 22px; opacity: .25;
-    background: var(--on-accent);
-    -webkit-mask: var(--wave) repeat-x left center / 32px 16px; mask: var(--wave) repeat-x left center / 32px 16px;
-  }
   .cta h2 { color: var(--on-accent); margin-bottom: 10px; }
   .cta p { color: rgba(6,37,32,.78); font-size: 18px; }
   .cta .btn-white { background: var(--on-accent); color: #c9f3ea; }
@@ -587,8 +576,6 @@
     </div>
   </div>
 </section>
-
-<div class="wave-wrap" aria-hidden="true" style="margin-top:56px"><div class="wave"></div></div>
 
 <!-- ================= JUST SAY IT ================= -->
 <section id="say">
