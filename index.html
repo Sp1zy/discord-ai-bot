@@ -222,6 +222,10 @@
   .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); animation: blink 1.2s infinite; }
   .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
   @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .msg { position: relative; }
+  .msg > .typing { display: none; position: absolute; left: 50px; top: 0; margin: 0; }
+  .msg.is-typing > .typing { display: inline-flex; }
+  .msg.is-typing > div:not(.av) { visibility: hidden; }
   .js .chat-body .msg { opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
   .js .chat-body .msg.show { opacity: 1; transform: none; }
 
@@ -983,12 +987,10 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { msgs.forEach(m => m.classList.add("show")); return; }
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const typing = () => {
-      const t = document.createElement("div");
-      t.className = "msg show";
-      t.innerHTML = '<div class="av bot"><svg><use href="#logo"/></svg></div><div><span class="typing" aria-label="typing"><i></i><i></i><i></i></span></div>';
-      return t;
-    };
+    // Each bot message gets its own "typing…" dots, shown in the message's
+    // already-reserved space, so the chat never changes height.
+    msgs.filter(m => m.querySelector(".av.bot")).forEach(m =>
+      m.insertAdjacentHTML("beforeend", '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>'));
     async function play() {
       while (true) {
         msgs.forEach(m => m.classList.remove("show"));
@@ -996,8 +998,9 @@
         for (const m of msgs) {
           const isBot = m.querySelector(".av.bot");
           if (isBot) {
-            const t = typing(); m.before(t);
-            await wait(1100); t.remove();
+            m.classList.add("show", "is-typing");
+            await wait(1100);
+            m.classList.remove("is-typing");
           }
           m.classList.add("show");
           await wait(isBot ? 1600 : 900);
