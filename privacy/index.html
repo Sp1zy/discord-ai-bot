@@ -52,7 +52,7 @@
     <h2>The short version</h2>
     <ul>
       <li>Sigh stores <strong>server settings</strong>, <strong>layout backups</strong>, <strong>moderation records</strong> (warnings, bans, etc.) and a small <strong>AI usage log</strong>. That's it.</li>
-      <li>We <strong>do not save your chat messages</strong>. The spam filter only remembers about the last minute, in memory.</li>
+      <li>We <strong>do not save your chat messages</strong> to disk. Two short-lived exceptions live <strong>only in memory</strong>: the spam filter (about a minute) and <strong>snipe</strong>, which keeps recently <em>deleted</em> messages for up to <strong>3 hours</strong>.</li>
       <li>Text you send to Sigh's AI features goes to <strong>Google Gemini</strong> to get an answer.</li>
       <li>We <strong>never sell</strong> your data and never use it for ads.</li>
       <li>Remove Sigh from your server and its data is <strong>deleted after 30 days</strong>. Want it sooner? Just ask.</li>
@@ -93,6 +93,8 @@
     </table>
     <h3>Messages in your server</h3>
     <p>To filter spam and links, Sigh <strong>reads</strong> new messages as they arrive. It checks them and forgets them. For spam detection it keeps the last few messages of each user <strong>in memory for about a minute</strong>. Nothing is written to disk.</p>
+    <h3>Deleted messages (snipe)</h3>
+    <p>When a message is deleted, Sigh keeps a copy <strong>in memory only</strong> so members can see it with <code>/snipe</code>: the text, the author, file names (not the files) and when it was sent and deleted. At most the <strong>25 newest</strong> per channel, for up to <strong>3 hours</strong>. It's gone sooner if the bot restarts or a moderator uses <code>/clearsnipe</code>. Messages removed by Sigh's own filters, <code>/purge</code> or <code>/cleanup</code> are never kept. If you delete something private, a moderator can clear it with <code>/clearsnipe</code>.</p>
     <h3>This website</h3>
     <p>The site has <strong>no cookies, no analytics and no trackers</strong>. It only saves your light/dark choice in your own browser. The site is hosted on <strong>GitHub Pages</strong> and loads fonts from <strong>Google Fonts</strong>, so those services see your IP address when you visit.</p>
   </section>
@@ -100,7 +102,7 @@
   <section id="dont">
     <h2>3. What we don't collect</h2>
     <ul>
-      <li>No saved chat history.</li>
+      <li>No saved chat history (nothing written to disk).</li>
       <li>No email addresses, passwords or Discord login tokens.</li>
       <li>No direct messages, voice or images.</li>
       <li>No card numbers. When paid plans launch, payments are handled by a payment provider. We only get a receipt (what was bought, for which server).</li>
@@ -150,6 +152,7 @@
         <tr><td>Settings and backups</td><td>While Sigh is in your server. Deleted <strong>30 days after Sigh is removed</strong> (so a mistake can be fixed by adding it back).</td></tr>
         <tr><td>AI usage log</td><td><strong>90 days</strong>, then deleted automatically.</td></tr>
         <tr><td>Spam-filter memory</td><td>About <strong>a minute</strong>, in memory only.</td></tr>
+        <tr><td>Deleted messages (snipe)</td><td>Up to <strong>3 hours</strong>, in memory only (newest 25 per channel).</td></tr>
         <tr><td>Payment receipts</td><td>As long as Swedish bookkeeping law requires (usually 7 years).</td></tr>
       </tbody>
     </table>
