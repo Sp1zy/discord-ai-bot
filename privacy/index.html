@@ -87,6 +87,7 @@
         <tr><td>Server settings</td><td>Server ID, welcome channel and message, auto-roles, filter on/off.</td><td>When an admin changes a setting.</td></tr>
         <tr><td>Layout backups</td><td>Server ID and name, plus the names, positions, colours and permissions of its roles and channels. <strong>No messages and no member list.</strong></td><td>Before every <code>/layout build</code> and <code>/layout undo</code>, so changes can be undone.</td></tr>
         <tr><td>Moderation records</td><td>When a moderator uses a command like <code>/warn</code>, <code>/timeout</code>, <code>/kick</code> or <code>/ban</code>: the server ID, the member's user ID and username, the moderator's user ID, the action, the reason they typed, the duration and the time. For <code>/hardban</code> we also keep a "ban again if they rejoin" entry.</td><td>Each time a moderation command is used. Lets the server's staff see a member's history.</td></tr>
+        <tr><td>Message counts</td><td>Only in servers that use <strong>activity roles</strong> ("a role after 100 messages"): server ID, user ID, <strong>how many</strong> messages were counted and when the last one was. Never the messages themselves.</td><td>When a member sends a message (max one counted per 10 seconds).</td></tr>
         <tr><td>AI usage log</td><td>Server ID, the Discord user ID of who used the feature, which feature, how many tokens, and the time.</td><td>Each time an AI feature is used. Needed for fair daily limits and costs.</td></tr>
         <tr><td>Technical logs</td><td>Server name, ID and member count when Sigh joins or leaves a server; error messages.</td><td>Kept short-term to fix problems.</td></tr>
       </tbody>
@@ -128,6 +129,7 @@
       <li>Google may keep requests for a limited time to detect abuse. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
       <li>Google may process data outside the EU. Google uses the EU <strong>Standard Contractual Clauses</strong> for this.</li>
     </ul>
+    <p>Admins can also <strong>talk to Sigh</strong> by mentioning it (@Sigh) or using <code>/sigh</code>. That text, Sigh's current settings and the names of the server's channels and roles are sent to Gemini. So follow-ups like "make it 50 instead" work, Sigh remembers the <strong>last few messages of that conversation in memory for 20 minutes</strong>. Nothing is written to disk. Messages from members who aren't admins are never sent to the AI.</p>
     <p><strong>Tip:</strong> don't put passwords or private personal details into AI requests.</p>
   </section>
 
@@ -152,6 +154,8 @@
         <tr><td>Settings and backups</td><td>While Sigh is in your server. Deleted <strong>30 days after Sigh is removed</strong> (so a mistake can be fixed by adding it back).</td></tr>
         <tr><td>AI usage log</td><td><strong>90 days</strong>, then deleted automatically.</td></tr>
         <tr><td>Spam-filter memory</td><td>About <strong>a minute</strong>, in memory only.</td></tr>
+        <tr><td>Message counts</td><td>While the server uses activity roles. Deleted when the last activity role is removed, or 30 days after Sigh is removed.</td></tr>
+        <tr><td>Talk-to-Sigh conversation</td><td><strong>20 minutes</strong>, in memory only.</td></tr>
         <tr><td>Deleted messages (snipe)</td><td>Up to <strong>3 hours</strong>, in memory only (newest 25 per channel).</td></tr>
         <tr><td>Payment receipts</td><td>As long as Swedish bookkeeping law requires (usually 7 years).</td></tr>
       </tbody>
