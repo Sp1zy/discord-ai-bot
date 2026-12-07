@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Sigh</title>
+<meta name="description" content="What data the Sigh Discord bot keeps, why, for how long, and your rights.">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Geist:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legal.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
+    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo-tile"><svg><use href="#logo"/></svg></span>Sigh</a>
+    <div class="top-actions">
+      <a class="back" href="../">← <span>Back to site</span></a>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch theme">
+        <svg class="icon-sun"><use href="#sun"/></svg><svg class="icon-moon"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="page">
+    <h1>Privacy <em>Policy</em></h1>
+    <p class="updated">Last updated: 7 December 2026</p>
+  </header>
+
+  <div class="summary">
+    <h2>The short version</h2>
+    <ul>
+      <li>Sigh stores <strong>server settings</strong>, <strong>layout backups</strong> and a small <strong>AI usage log</strong>. That's it.</li>
+      <li>We <strong>do not save your chat messages</strong>. The spam filter only remembers about the last minute, in memory.</li>
+      <li>Text you send to Sigh's AI features goes to <strong>Google Gemini</strong> to get an answer.</li>
+      <li>We <strong>never sell</strong> your data and never use it for ads.</li>
+      <li>Remove Sigh from your server and its data is <strong>deleted after 30 days</strong>. Want it sooner? Just ask.</li>
+    </ul>
+  </div>
+
+  <ul class="toc">
+    <li><a href="#who">Who we are</a></li>
+    <li><a href="#collect">What we collect</a></li>
+    <li><a href="#dont">What we don't collect</a></li>
+    <li><a href="#why">Why we use it</a></li>
+    <li><a href="#ai">AI and Google</a></li>
+    <li><a href="#share">Who else sees it</a></li>
+    <li><a href="#keep">How long we keep it</a></li>
+    <li><a href="#rights">Your rights</a></li>
+    <li><a href="#kids">Children</a></li>
+    <li><a href="#changes">Changes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <section id="who">
+    <h2>1. Who we are</h2>
+    <p>Sigh is a Discord bot and this website. It is run by <strong>Christian Stråhle</strong>, Sweden ("we", "us"). We are the <strong>data controller</strong> for the data described here.</p>
+    <p>Questions about your data? Email <a href="mailto:strahlechristian@gmail.com">strahlechristian@gmail.com</a> or ask in the <a href="https://discord.gg/8qfASepmZp">Sigh HQ Discord server</a>.</p>
+  </section>
+
+  <section id="collect">
+    <h2>2. What we collect</h2>
+    <table>
+      <thead><tr><th>Data</th><th>What it is</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Server settings</td><td>Server ID, welcome channel and message, auto-roles, filter on/off.</td><td>When an admin changes a setting.</td></tr>
+        <tr><td>Layout backups</td><td>Server ID and name, plus the names, positions, colours and permissions of its roles and channels. <strong>No messages and no member list.</strong></td><td>Before every <code>/layout build</code> and <code>/layout undo</code>, so changes can be undone.</td></tr>
+        <tr><td>AI usage log</td><td>Server ID, the Discord user ID of who used the feature, which feature, how many tokens, and the time.</td><td>Each time an AI feature is used. Needed for fair daily limits and costs.</td></tr>
+        <tr><td>Technical logs</td><td>Server name, ID and member count when Sigh joins or leaves a server; error messages.</td><td>Kept short-term to fix problems.</td></tr>
+      </tbody>
+    </table>
+    <h3>Messages in your server</h3>
+    <p>To filter spam and links, Sigh <strong>reads</strong> new messages as they arrive. It checks them and forgets them. For spam detection it keeps the last few messages of each user <strong>in memory for about a minute</strong>. Nothing is written to disk.</p>
+    <h3>This website</h3>
+    <p>The site has <strong>no cookies, no analytics and no trackers</strong>. It only saves your light/dark choice in your own browser. The site is hosted on <strong>GitHub Pages</strong> and loads fonts from <strong>Google Fonts</strong>, so those services see your IP address when you visit.</p>
+  </section>
+
+  <section id="dont">
+    <h2>3. What we don't collect</h2>
+    <ul>
+      <li>No saved chat history.</li>
+      <li>No email addresses, passwords or Discord login tokens.</li>
+      <li>No direct messages, voice or images.</li>
+      <li>No card numbers. When paid plans launch, payments are handled by a payment provider. We only get a receipt (what was bought, for which server).</li>
+    </ul>
+  </section>
+
+  <section id="why">
+    <h2>4. Why we use it</h2>
+    <ul>
+      <li><strong>To run the bot</strong> you added (your settings, backups, filters). Legal basis: <em>contract</em>, GDPR Art. 6(1)(b).</li>
+      <li><strong>To keep it safe, fair and affordable</strong> (AI limits, abuse prevention, fixing bugs). Legal basis: <em>legitimate interest</em>, Art. 6(1)(f).</li>
+      <li><strong>Payments and bookkeeping</strong>, when paid plans launch. Legal basis: <em>legal obligation</em>, Art. 6(1)(c).</li>
+    </ul>
+    <p>We do <strong>not</strong> use your data for ads, profiling or selling, and we do not train AI models on it.</p>
+  </section>
+
+  <section id="ai">
+    <h2>5. AI and Google</h2>
+    <p>When an admin uses an AI feature (for example <code>/layout build</code>), Sigh sends the request text and needed server details (like channel and role names) to <strong>Google's Gemini API</strong>, then shows the answer.</p>
+    <ul>
+      <li>We use Google's <strong>paid</strong> API. Under Google's terms for paid services, Google <strong>does not use this data to train its models</strong>.</li>
+      <li>Google may keep requests for a limited time to detect abuse. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+      <li>Google may process data outside the EU. Google uses the EU <strong>Standard Contractual Clauses</strong> for this.</li>
+    </ul>
+    <p><strong>Tip:</strong> don't put passwords or private personal details into AI requests.</p>
+  </section>
+
+  <section id="share">
+    <h2>6. Who else sees it</h2>
+    <ul>
+      <li><strong>Discord</strong>. Sigh runs inside Discord. Discord's own <a href="https://discord.com/privacy">privacy policy</a> applies to everything on Discord.</li>
+      <li><strong>Google</strong> (Gemini API, Google Fonts), as described above.</li>
+      <li><strong>GitHub</strong> (hosts this website).</li>
+      <li><strong>A payment provider</strong>, when paid plans launch. We'll name it here before the first sale.</li>
+      <li>Authorities, only if the law requires it.</li>
+    </ul>
+    <p>We never sell or rent data to anyone.</p>
+  </section>
+
+  <section id="keep">
+    <h2>7. How long we keep it</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Kept for</th></tr></thead>
+      <tbody>
+        <tr><td>Settings and backups</td><td>While Sigh is in your server. Deleted <strong>30 days after Sigh is removed</strong> (so a mistake can be fixed by adding it back).</td></tr>
+        <tr><td>AI usage log</td><td><strong>90 days</strong>, then deleted automatically.</td></tr>
+        <tr><td>Spam-filter memory</td><td>About <strong>a minute</strong>, in memory only.</td></tr>
+        <tr><td>Payment receipts</td><td>As long as Swedish bookkeeping law requires (usually 7 years).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="rights">
+    <h2>8. Your rights</h2>
+    <p>Under the GDPR you can ask us to:</p>
+    <ul>
+      <li><strong>See</strong> the data we have about you or your server.</li>
+      <li><strong>Fix</strong> wrong data.</li>
+      <li><strong>Delete</strong> it.</li>
+      <li><strong>Get a copy</strong> of it.</li>
+      <li><strong>Stop</strong> or limit how we use it, or <strong>object</strong> to it.</li>
+    </ul>
+    <p>Email <a href="mailto:strahlechristian@gmail.com">strahlechristian@gmail.com</a> or ask in the <a href="https://discord.gg/8qfASepmZp">Sigh HQ Discord server</a>. Include your Discord user ID or server ID. We answer within <strong>30 days</strong>. Server admins can also simply remove Sigh from the server.</p>
+    <p>Not happy with our answer? You can complain to the Swedish data protection authority, <a href="https://www.imy.se/en/">IMY</a>, or the authority in your own country.</p>
+  </section>
+
+  <section id="kids">
+    <h2>9. Children</h2>
+    <p>Sigh is for people who are old enough to use Discord: at least <strong>13</strong>, or older if your country requires it. We don't knowingly collect data from younger children.</p>
+  </section>
+
+  <section id="changes">
+    <h2>10. Changes</h2>
+    <p>If we change this policy, we update the date at the top. Big changes are also announced in the <a href="https://discord.gg/8qfASepmZp">Sigh HQ Discord server</a>.</p>
+  </section>
+
+  <section id="contact">
+    <h2>11. Contact</h2>
+    <p>Christian Stråhle, Sweden · <a href="mailto:strahlechristian@gmail.com">strahlechristian@gmail.com</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sigh · Not affiliated with Discord Inc.</span>
+    <nav>
+      <a href="../">Home</a>
+      <a href="../terms/">Terms</a>
+      <a href="../privacy/" aria-current="page">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+</script>
+</body>
+</html>

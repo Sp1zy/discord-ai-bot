@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — Sigh</title>
+<meta name="description" content="The rules for using the Sigh Discord bot: free and Premium features, AI, payments, refunds.">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Geist:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legal.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
+    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo-tile"><svg><use href="#logo"/></svg></span>Sigh</a>
+    <div class="top-actions">
+      <a class="back" href="../">← <span>Back to site</span></a>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch theme">
+        <svg class="icon-sun"><use href="#sun"/></svg><svg class="icon-moon"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="page">
+    <h1>Terms of <em>Service</em></h1>
+    <p class="updated">Last updated: 7 December 2026</p>
+  </header>
+
+  <div class="summary">
+    <h2>The short version</h2>
+    <ul>
+      <li>Sigh is <strong>free to use</strong>. Premium is a <strong>one-time payment per server</strong>, no subscription.</li>
+      <li><strong>Follow Discord's rules</strong> and don't use Sigh to harm people.</li>
+      <li><strong>Admins are in charge</strong> of what Sigh does in their server. Always check AI suggestions before you confirm them.</li>
+      <li>We work hard to keep Sigh running, but we <strong>can't promise it never breaks</strong>.</li>
+    </ul>
+  </div>
+
+  <ul class="toc">
+    <li><a href="#agree">Agreeing</a></li>
+    <li><a href="#service">What Sigh is</a></li>
+    <li><a href="#rules">Your rules</a></li>
+    <li><a href="#admins">Admins and AI</a></li>
+    <li><a href="#paid">Premium and credits</a></li>
+    <li><a href="#refunds">Refunds</a></li>
+    <li><a href="#changes-service">Changes to Sigh</a></li>
+    <li><a href="#end">Stopping</a></li>
+    <li><a href="#warranty">No guarantees</a></li>
+    <li><a href="#liability">Liability</a></li>
+    <li><a href="#law">Law</a></li>
+    <li><a href="#changes">Changes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <section id="agree">
+    <h2>1. Agreeing to these terms</h2>
+    <p>Sigh is a Discord bot run by <strong>Christian Stråhle</strong>, Sweden ("we", "us"). By adding Sigh to a server or using it, you agree to these terms and to our <a href="../privacy/">Privacy Policy</a>. If you don't agree, please don't use Sigh.</p>
+    <p>You must be old enough to use Discord: at least <strong>13</strong>, or older if your country requires it.</p>
+  </section>
+
+  <section id="service">
+    <h2>2. What Sigh is</h2>
+    <p>Sigh helps run Discord servers: welcome messages, auto-roles, spam and link filters, and AI tools that plan and build server layouts from plain-English requests. Some features are free, some are part of <strong>Premium</strong> or use <strong>AI credits</strong>.</p>
+    <p>Sigh is an independent project. It is <strong>not made by or affiliated with Discord Inc.</strong></p>
+  </section>
+
+  <section id="rules">
+    <h2>3. Your rules</h2>
+    <p>Follow <a href="https://discord.com/terms">Discord's Terms of Service</a> and <a href="https://discord.com/guidelines">Community Guidelines</a>. Don't use Sigh to:</p>
+    <ul>
+      <li>harass, threaten or spam people, or break the law;</li>
+      <li>create illegal, hateful or sexual content involving minors;</li>
+      <li>try to break, overload or reverse-engineer Sigh, or get around its limits (for example by adding it to many servers to collect free AI use);</li>
+      <li>pretend to be Sigh or its team.</li>
+    </ul>
+    <p>If someone breaks these rules, we can limit Sigh or remove it from their server.</p>
+  </section>
+
+  <section id="admins">
+    <h2>4. Admins and AI</h2>
+    <ul>
+      <li><strong>Server admins are responsible</strong> for how Sigh is set up and used in their server, and for telling members about it where needed.</li>
+      <li>AI can make mistakes. Sigh <strong>always shows a preview</strong> before it changes your server. <strong>Check it before you confirm.</strong></li>
+      <li>Big changes are backed up and can usually be reversed with <code>/layout undo</code>. Undo brings back deleted channels, but <strong>not the messages that were in them</strong>, because Discord deletes those for good.</li>
+      <li>Fair-use limits apply to AI features (for example a number of free AI uses per server per day).</li>
+    </ul>
+  </section>
+
+  <section id="paid">
+    <h2>5. Premium and credits</h2>
+    <ul>
+      <li><strong>Premium</strong> is a <strong>one-time payment per server</strong>. It unlocks premium features for that server for as long as Sigh runs. It is not a subscription.</li>
+      <li><strong>AI credits</strong> are used up when you use AI features beyond the free daily amount. Credits have <strong>no cash value</strong>, can't be exchanged for money and can't be moved to another person.</li>
+      <li>Prices are shown before you pay. Payments are handled by a payment provider, and its terms also apply.</li>
+      <li>"Lifetime" means the lifetime of Sigh. If Sigh ever shuts down, see section 8.</li>
+    </ul>
+  </section>
+
+  <section id="refunds">
+    <h2>6. Refunds</h2>
+    <p>In the EU you normally have a <strong>14-day right to cancel</strong> online purchases. For digital content that starts right away, you agree when you buy that delivery starts immediately, and you <strong>lose the right to cancel</strong> once Premium is turned on or credits are used.</p>
+    <p>Still unhappy, or something didn't work? Contact us within <strong>14 days</strong> and we'll find a fair solution. Unused credits can be refunded in that time. This doesn't limit any rights you have by law.</p>
+  </section>
+
+  <section id="changes-service">
+    <h2>7. Changes to Sigh</h2>
+    <p>Sigh is new and will change. We may add, change or remove features. We won't take away a paid feature you bought without offering something fair in return (like a similar feature, credits or a refund).</p>
+  </section>
+
+  <section id="end">
+    <h2>8. Stopping</h2>
+    <ul>
+      <li>You can stop any time: just <strong>remove Sigh from your server</strong>. Its data is deleted 30 days later (see the <a href="../privacy/#keep">Privacy Policy</a>).</li>
+      <li>We may suspend Sigh for a server that breaks these terms.</li>
+      <li>If we ever shut Sigh down, we'll announce it <strong>at least 30 days before</strong> in the <a href="https://discord.gg/8qfASepmZp">Sigh HQ Discord server</a>.</li>
+    </ul>
+  </section>
+
+  <section id="warranty">
+    <h2>9. No guarantees</h2>
+    <p>Sigh is provided <strong>"as is"</strong>. We do our best, but we can't promise it is always online, error-free, or that the AI is always right. Discord or Google can also change things that affect Sigh.</p>
+  </section>
+
+  <section id="liability">
+    <h2>10. Liability</h2>
+    <p>As far as the law allows, we are not responsible for indirect losses, such as lost messages, members or income. Our total responsibility to you is limited to <strong>what you paid us in the last 12 months</strong>. Nothing here limits responsibility that can't be limited by law, for example for gross negligence, or your rights as a consumer.</p>
+  </section>
+
+  <section id="law">
+    <h2>11. Law</h2>
+    <p><strong>Swedish law</strong> applies. If you're a consumer in another EU country, you keep the protection of your own country's mandatory consumer laws. Let's try to solve problems by talking first. EU consumers can also use the <a href="https://www.arn.se/consumer/">Swedish National Board for Consumer Disputes (ARN)</a>.</p>
+  </section>
+
+  <section id="changes">
+    <h2>12. Changes to these terms</h2>
+    <p>We may update these terms. The date at the top shows the latest version, and big changes are announced in the <a href="https://discord.gg/8qfASepmZp">Sigh HQ Discord server</a>. If you keep using Sigh after a change, you accept the new terms.</p>
+  </section>
+
+  <section id="contact">
+    <h2>13. Contact</h2>
+    <p>Christian Stråhle, Sweden · <a href="mailto:strahlechristian@gmail.com">strahlechristian@gmail.com</a> · <a href="https://discord.gg/8qfASepmZp">Sigh HQ Discord server</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sigh · Not affiliated with Discord Inc.</span>
+    <nav>
+      <a href="../">Home</a>
+      <a href="../terms/" aria-current="page">Terms</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+</script>
+</body>
+</html>
