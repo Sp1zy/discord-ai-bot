@@ -189,7 +189,10 @@
     content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; left: -220px; top: -160px;
     background: radial-gradient(closest-side, var(--accent-soft), transparent 75%);
   }
-  .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
+  .hero-center { max-width: 860px; text-align: center; }
+  #tour { padding-top: 24px; }
+  .hero-center .sub { margin-left: auto; margin-right: auto; }
+  .hero-center .ctas, .hero-center .trust { justify-content: center; }
   .pill {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 6px 14px 6px 8px; margin-bottom: 26px;
@@ -453,7 +456,6 @@
   .puff.talk .puff-say { opacity: 1; transform: none; }
   .puff:focus-visible { outline-offset: -8px; }
   /* where he sits */
-  .puff-hero { right: 72px; }
   .puff-features { right: calc((100% - 32px) / 6 - 56px); }
   .puff-faq { left: 48px; --pw: 104px; }
   .puff-wait { right: 56px; }
@@ -646,7 +648,6 @@
   @media (max-width: 980px) {
     .nav-links { display: none; }
     .topbar .wrap { justify-content: space-between; }
-    .hero-grid { grid-template-columns: 1fr; gap: 44px; }
     .say-grid { grid-template-columns: 1fr 1fr; }
     .features { grid-template-columns: 1fr 1fr; }
     .credits { grid-template-columns: 1fr; }
@@ -762,11 +763,11 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-center">
     <div>
       <a class="pill" href="#waitlist"><span class="dot">~</span>Early access · join the list</a>
       <h1>Take a breath. <span class="accent">Sigh</span> runs your server.</h1>
-      <p class="sub">The all-in-one AI bot for <strong>moderation, support and fun</strong>. No dashboards. No commands to learn. Just tell it what you want, and relax.</p>
+      <p class="sub">The all-in-one AI bot for <strong>moderation, server setup and community tools</strong>. No dashboards. No commands to learn. Just tell it what you want, and relax.</p>
       <div class="ctas">
         <a class="btn btn-primary btn-lg" data-invite href="#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
         <a class="btn btn-ghost btn-lg" href="#tour">Watch the tour<svg><use href="#arrow"/></svg></a>
@@ -777,55 +778,13 @@
         <li>No subscription</li>
       </ul>
     </div>
-
-    <div class="puff-host">
-    <button class="puff puff-hero" type="button" data-puff="sigh"></button>
-    <div class="chat" aria-label="Example: an admin sets up the server by chatting with the bot">
-      <div class="chat-top"><span class="hash">#</span>admin-chat<span class="live">example</span></div>
-      <div class="chat-body" id="demo">
-        <div class="msg">
-          <div class="av">🧑</div>
-          <div>
-            <div class="who">Sara <time>Today 18:02</time></div>
-            <p>Delete scam links, welcome new people in #general, and give the “Active” role to people who chat a lot.</p>
-          </div>
-        </div>
-        <div class="msg">
-          <div class="av bot"><svg><use href="#logo"/></svg></div>
-          <div>
-            <div class="who"><span data-bot-name>Sigh</span> <span class="tag">BOT</span></div>
-            <p>Done! Here is what I set up:</p>
-            <div class="done">
-              <span>Scam link filter is <strong>on</strong></span>
-              <span>Welcome message in <strong>#general</strong></span>
-              <span><strong>Active</strong> role after 100 messages</span>
-            </div>
-          </div>
-        </div>
-        <div class="msg">
-          <div class="av">🧑</div>
-          <div>
-            <div class="who">Sara <time>Today 18:03</time></div>
-            <p>Perfect. Make it 50 messages instead.</p>
-          </div>
-        </div>
-        <div class="msg">
-          <div class="av bot"><svg><use href="#logo"/></svg></div>
-          <div>
-            <div class="who"><span data-bot-name>Sigh</span> <span class="tag">BOT</span></div>
-            <div class="done"><span>Updated: <strong>Active</strong> after 50 messages</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div><!-- /.puff-host -->
   </div>
 </section>
 
 <!-- ================= TOUR: animated walkthrough of real commands ================= -->
 <section id="tour">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head center">
       <span class="eyebrow">See it work</span>
       <h2>Watch <span data-bot-name>Sigh</span> <span class="accent">run a server.</span></h2>
       <p class="lead">A short tour of real commands. Click a step, or just sit back and watch.</p>
@@ -1430,39 +1389,6 @@
     update();
   });
 
-  // Chat demo: messages appear one by one, with "typing…" before bot replies
-  (function () {
-    const msgs = [...document.querySelectorAll("#demo .msg")];
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { msgs.forEach(m => m.classList.add("show")); return; }
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    // Each bot message gets its own "typing…" dots, shown in the message's
-    // already-reserved space, so the chat never changes height.
-    msgs.filter(m => m.querySelector(".av.bot")).forEach(m =>
-      m.insertAdjacentHTML("beforeend", '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>'));
-    async function play() {
-      while (true) {
-        msgs.forEach(m => m.classList.remove("show"));
-        await wait(500);
-        for (const m of msgs) {
-          const isBot = m.querySelector(".av.bot");
-          if (isBot) {
-            m.classList.add("show", "is-typing");
-            await wait(1100);
-            m.classList.remove("is-typing");
-          }
-          m.classList.add("show");
-          await wait(isBot ? 1600 : 900);
-        }
-        await wait(5000);
-      }
-    }
-    // Start when the chat is visible
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { io.disconnect(); play(); }
-    });
-    io.observe(document.getElementById("demo"));
-  })();
   // ===== Tour: an animated walkthrough of real commands in a Discord look-alike =====
   // One chapter per tab (CHAPTERS below). Every chapter is a little script: type in the box, post messages,
   // move the fake mouse, click buttons. Wording follows what the bot really replies.
