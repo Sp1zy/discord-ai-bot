@@ -84,7 +84,7 @@
     <table>
       <thead><tr><th>Data</th><th>What it is</th><th>When</th></tr></thead>
       <tbody>
-        <tr><td>Server settings</td><td>Server ID, welcome channel and message, auto-roles, filter on/off.</td><td>When an admin changes a setting.</td></tr>
+        <tr><td>Server settings</td><td>Server ID, welcome channel and message, auto-roles, filter on/off, the list of blocked words (also saved in Discord's own AutoMod).</td><td>When an admin changes a setting.</td></tr>
         <tr><td>Layout backups</td><td>Server ID and name, plus the names, positions, colours and permissions of its roles and channels. <strong>No messages and no member list.</strong></td><td>Before every <code>/layout build</code> and <code>/layout undo</code>, so changes can be undone.</td></tr>
         <tr><td>Moderation records</td><td>When a moderator uses a command like <code>/warn</code>, <code>/timeout</code>, <code>/kick</code> or <code>/ban</code>: the server ID, the member's user ID and username, the moderator's user ID, the action, the reason they typed, the duration and the time. For <code>/hardban</code> we also keep a "ban again if they rejoin" entry.</td><td>Each time a moderation command is used. Lets the server's staff see a member's history.</td></tr>
         <tr><td>Message counts</td><td>Only in servers that use <strong>activity roles</strong> ("a role after 100 messages"): server ID, user ID, <strong>how many</strong> messages were counted and when the last one was. Never the messages themselves.</td><td>When a member sends a message (max one counted per 10 seconds).</td></tr>
