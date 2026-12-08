@@ -51,8 +51,8 @@
   <div class="summary">
     <h2>The short version</h2>
     <ul>
-      <li>Sigh stores <strong>server settings</strong>, <strong>layout backups</strong>, <strong>moderation records</strong> (warnings, bans, etc.) and a small <strong>AI usage log</strong>. That's it.</li>
-      <li>We <strong>do not save your chat messages</strong> to disk. Two short-lived exceptions live <strong>only in memory</strong>: the spam filter (about a minute) and <strong>snipe</strong>, which keeps recently <em>deleted</em> messages for up to <strong>3 hours</strong>.</li>
+      <li>Sigh stores <strong>server settings</strong>, <strong>layout backups</strong>, <strong>moderation records</strong> (warnings, bans, etc.), data for tools like <strong>giveaways, tickets and reminders</strong>, and a small <strong>AI usage log</strong>. That's it.</li>
+      <li>We <strong>do not save your chat messages</strong> to disk (only the text of <code>/remind</code> reminders, until they're sent). Two short-lived exceptions live <strong>only in memory</strong>: the spam filter (about a minute) and <strong>snipe</strong>, which keeps recently <em>deleted</em> messages for up to <strong>3 hours</strong>.</li>
       <li>Text you send to Sigh's AI features goes to <strong>Google Gemini</strong> to get an answer.</li>
       <li>We <strong>never sell</strong> your data and never use it for ads.</li>
       <li>Remove Sigh from your server and its data is <strong>deleted after 30 days</strong>. Want it sooner? Just ask.</li>
@@ -88,6 +88,8 @@
         <tr><td>Layout backups</td><td>Server ID and name, plus the names, positions, colours and permissions of its roles and channels. <strong>No messages and no member list.</strong></td><td>Before every <code>/layout build</code> and <code>/layout undo</code>, so changes can be undone.</td></tr>
         <tr><td>Moderation records</td><td>When a moderator uses a command like <code>/warn</code>, <code>/timeout</code>, <code>/kick</code> or <code>/ban</code>: the server ID, the member's user ID and username, the moderator's user ID, the action, the reason they typed, the duration and the time. For <code>/hardban</code> we also keep a "ban again if they rejoin" entry.</td><td>Each time a moderation command is used. Lets the server's staff see a member's history.</td></tr>
         <tr><td>Message counts</td><td>Server ID, user ID, <strong>how many</strong> messages a member sent (all messages, and a second number that counts at most one per 10 seconds for activity roles), when counting started and when the last counted message was. Used for <code>/messages</code>, <code>/leaderboard</code> and activity roles. Never the messages themselves.</td><td>When a member sends a message in a server with Sigh.</td></tr>
+        <tr><td>Community tools</td><td><strong>Giveaways:</strong> the prize and description the admin typed, host, end time, winners, and the user IDs of people who entered. <strong>Tickets:</strong> ticket settings (staff role, category, log channel) and, for open tickets only, the channel ID, who opened it and who claimed it. <strong>Starboard:</strong> settings plus message IDs and star counts (never the message text). <strong>Logs:</strong> which channel and which events. <strong>Lockdown:</strong> raid protection on/off and, during a lockdown, each locked channel's previous @everyone permissions, the moderator and the reason.</td><td>When someone uses <code>/giveaway</code>, <code>/ticket</code>, <code>/starboard</code>, <code>/logs</code> or <code>/lockdown</code> (or asks @Sigh for it).</td></tr>
+        <tr><td>Reminders</td><td>Server, channel and user ID, <strong>the reminder text you typed</strong>, and when it's due. This is the only feature that saves text you write, because it has to post it later.</td><td>When you use <code>/remind me</code>.</td></tr>
         <tr><td>AI usage log</td><td>Server ID, the Discord user ID of who used the feature, which feature, how many tokens, and the time.</td><td>Each time an AI feature is used. Needed for fair daily limits and costs.</td></tr>
         <tr><td>Technical logs</td><td>Server name, ID and member count when Sigh joins or leaves a server; error messages.</td><td>Kept short-term to fix problems.</td></tr>
       </tbody>
@@ -96,6 +98,8 @@
     <p>To filter spam and links, Sigh <strong>reads</strong> new messages as they arrive. It checks them and forgets them. For spam detection it keeps the last few messages of each user <strong>in memory for about a minute</strong>. Nothing is written to disk.</p>
     <h3>Deleted messages (snipe)</h3>
     <p>When a message is deleted, Sigh keeps a copy <strong>in memory only</strong> so members can see it with <code>/snipe</code>: the text, the author, file names (not the files) and when it was sent and deleted. At most the <strong>25 newest</strong> per channel, for up to <strong>3 hours</strong>. It's gone sooner if the bot restarts or a moderator uses <code>/clearsnipe</code>. Messages removed by Sigh's own filters, <code>/purge</code> or <code>/cleanup</code> are never kept. If you delete something private, a moderator can clear it with <code>/clearsnipe</code>.</p>
+    <h3>Logs, tickets and polls</h3>
+    <p>If a server turns on <code>/logs</code>, Sigh posts deleted and edited messages, joins, leaves and role changes <strong>into that server's own log channel</strong>. It doesn't save them. When a ticket is closed, Sigh builds a text transcript <strong>in memory</strong> and posts it as a file in the server's log channel (only if one is set), then forgets it. Polls are Discord's own polls; Sigh stores nothing for them. For raid protection Sigh counts joins <strong>in memory for under a minute</strong> (times only, no user IDs).</p>
     <h3>This website</h3>
     <p>The site has <strong>no cookies, no analytics and no trackers</strong>. It only saves your light/dark choice in your own browser. The site is hosted on <strong>GitHub Pages</strong> and loads fonts from <strong>Google Fonts</strong>, so those services see your IP address when you visit.</p>
   </section>
@@ -130,6 +134,7 @@
       <li>Google may keep requests for a limited time to detect abuse. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
       <li>Google may process data outside the EU. Google uses the EU <strong>Standard Contractual Clauses</strong> for this.</li>
     </ul>
+    <p><strong>Translate</strong> (right-click a message → Apps → Translate, or <code>/translate</code>) sends the text you chose (up to 2,000 characters) to Gemini and shows the translation only to you. Sigh doesn't save the text.</p>
     <p>Admins can also <strong>talk to Sigh</strong> by mentioning it (@Sigh) or using <code>/sigh</code>. That text, Sigh's current settings and the names of the server's channels and roles are sent to Gemini. So follow-ups like "make it 50 instead" work, Sigh remembers the <strong>last few messages of that conversation in memory for 20 minutes</strong>. Nothing is written to disk. Messages from members who aren't admins are never sent to the AI.</p>
     <p><strong>Tip:</strong> don't put passwords or private personal details into AI requests.</p>
   </section>
@@ -156,6 +161,9 @@
         <tr><td>AI usage log</td><td><strong>90 days</strong>, then deleted automatically.</td></tr>
         <tr><td>Spam-filter memory</td><td>About <strong>a minute</strong>, in memory only.</td></tr>
         <tr><td>Message counts</td><td>While Sigh is in the server. Deleted 30 days after Sigh is removed.</td></tr>
+        <tr><td>Reminders</td><td>Deleted <strong>as soon as the reminder is sent or cancelled</strong> (at most 365 days).</td></tr>
+        <tr><td>Giveaways</td><td>Entries: deleted <strong>7 days after the giveaway ends</strong> (so a winner can be re-rolled). The giveaway itself: 30 days after it ends. A cancelled giveaway is deleted at once.</td></tr>
+        <tr><td>Tickets, starboard, logs, lockdown</td><td>Open-ticket rows: until the ticket is closed. Lockdown rows: until the lockdown ends. Settings: until turned off. Everything: deleted 30 days after Sigh is removed.</td></tr>
         <tr><td>Talk-to-Sigh conversation</td><td><strong>20 minutes</strong>, in memory only.</td></tr>
         <tr><td>Deleted messages (snipe)</td><td>Up to <strong>3 hours</strong>, in memory only (newest 25 per channel).</td></tr>
         <tr><td>Payment receipts</td><td>As long as Swedish bookkeeping law requires (usually 7 years).</td></tr>
