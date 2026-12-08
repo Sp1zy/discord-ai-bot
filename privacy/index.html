@@ -91,6 +91,7 @@
         <tr><td>Community tools</td><td><strong>Giveaways:</strong> the prize and description the admin typed, host, end time, winners, and the user IDs of people who entered. <strong>Tickets:</strong> ticket settings (staff role, category, log channel) and, for open tickets only, the channel ID, who opened it and who claimed it. <strong>Starboard:</strong> settings plus message IDs and star counts (never the message text). <strong>Logs:</strong> which channel and which events. <strong>Lockdown:</strong> raid protection on/off and, during a lockdown, each locked channel's previous permissions for @everyone and member roles, the moderator and the reason.</td><td>When someone uses <code>/giveaway</code>, <code>/ticket</code>, <code>/starboard</code>, <code>/logs</code> or <code>/lockdown</code> (or asks @Sigh for it).</td></tr>
         <tr><td>Reminders</td><td>Server, channel and user ID, <strong>the reminder text you typed</strong>, and when it's due. This is the only feature that saves text you write, because it has to post it later.</td><td>When you use <code>/remind me</code>.</td></tr>
         <tr><td>AI usage log</td><td>Server ID, the Discord user ID of who used the feature, which feature, how many tokens, and the time.</td><td>Each time an AI feature is used. Needed for fair daily limits and costs.</td></tr>
+        <tr><td>Feedback</td><td>What you write in <code>/feedback</code>, your username and user ID, and the server's name, ID and member count. It's posted in a private staff channel in the Sigh HQ Discord server, <strong>not</strong> saved in Sigh's database.</td><td>Only when you send feedback.</td></tr>
         <tr><td>Technical logs</td><td>Server name, ID and member count when Sigh joins or leaves a server; error messages.</td><td>Kept short-term to fix problems.</td></tr>
       </tbody>
     </table>
@@ -99,7 +100,7 @@
     <h3>Deleted messages (snipe)</h3>
     <p>When a message is deleted, Sigh keeps a copy <strong>in memory only</strong> so members can see it with <code>/snipe</code>: the text, the author, file names (not the files) and when it was sent and deleted. At most the <strong>25 newest</strong> per channel, for up to <strong>3 hours</strong>. It's gone sooner if the bot restarts or a moderator uses <code>/clearsnipe</code>. Messages removed by Sigh's own filters, <code>/purge</code> or <code>/cleanup</code> are never kept. If you delete something private, a moderator can clear it with <code>/clearsnipe</code>.</p>
     <h3>Logs, tickets and polls</h3>
-    <p>If a server turns on <code>/logs</code>, Sigh posts deleted and edited messages, joins, leaves and role changes <strong>into that server's own log channel</strong>. It doesn't save them. When a ticket is closed, Sigh builds a text transcript <strong>in memory</strong> and posts it as a file in the server's log channel (only if one is set), then forgets it. Polls are Discord's own polls; Sigh stores nothing for them. For raid protection Sigh counts joins <strong>in memory for under a minute</strong> (times only, no user IDs).</p>
+    <p>If a server turns on <code>/logs</code>, Sigh posts deleted and edited messages, joins, leaves and role changes <strong>into that server's own log channel</strong>. It doesn't save them. When a ticket is closed, Sigh builds a text transcript <strong>in memory</strong> and posts it as a file in the server's log channel (only if one is set), then forgets it. Polls are Discord's own polls; Sigh stores nothing for them. <code>/checkup</code> looks at the server's settings, roles, channel permissions and who has admin roles <strong>in memory only</strong>: the report and its Undo are forgotten after 30 minutes or a restart. For raid protection Sigh counts joins <strong>in memory for under a minute</strong> (times only, no user IDs).</p>
     <h3>This website</h3>
     <p>The site has <strong>no cookies, no analytics and no trackers</strong>. It only saves your light/dark choice in your own browser. The site is hosted on <strong>GitHub Pages</strong> and loads fonts from <strong>Google Fonts</strong>, so those services see your IP address when you visit.</p>
   </section>
@@ -121,6 +122,7 @@
       <li><strong>To keep it safe, fair and affordable</strong> (AI limits, abuse prevention, fixing bugs). Legal basis: <em>legitimate interest</em>, Art. 6(1)(f).</li>
       <li><strong>Message counts</strong>, so members can see their own count and rank and servers can reward active members with roles. Only numbers are stored. Legal basis: <em>legitimate interest</em>, Art. 6(1)(f).</li>
       <li><strong>Moderation records</strong>, so a server's staff can keep their community safe and see past actions. Legal basis: <em>legitimate interest</em>, Art. 6(1)(f). The server's own staff decide what to record and what reason to write.</li>
+      <li><strong>Feedback</strong>, so we can fix bugs and build what people ask for. Legal basis: <em>legitimate interest</em>, Art. 6(1)(f).</li>
       <li><strong>Payments and bookkeeping</strong>, when paid plans launch. Legal basis: <em>legal obligation</em>, Art. 6(1)(c).</li>
     </ul>
     <p>We do <strong>not</strong> use your data for ads, profiling or selling, and we do not train AI models on it.</p>
@@ -166,6 +168,7 @@
         <tr><td>Tickets, starboard, logs, lockdown</td><td>Open-ticket rows: until the ticket is closed. Lockdown rows: until the lockdown ends. Settings: until turned off. Everything: deleted 30 days after Sigh is removed.</td></tr>
         <tr><td>Talk-to-Sigh conversation</td><td><strong>20 minutes</strong>, in memory only.</td></tr>
         <tr><td>Deleted messages (snipe)</td><td>Up to <strong>3 hours</strong>, in memory only (newest 25 per channel).</td></tr>
+        <tr><td>Feedback</td><td><strong>12 months</strong>, then deleted automatically. Ask us any time to delete it sooner.</td></tr>
         <tr><td>Payment receipts</td><td>As long as Swedish bookkeeping law requires (usually 7 years).</td></tr>
       </tbody>
     </table>
