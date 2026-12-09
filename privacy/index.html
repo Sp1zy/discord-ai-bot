@@ -92,7 +92,7 @@
         <tr><td>Reminders</td><td>Server, channel and user ID, <strong>the reminder text you typed</strong>, and when it's due. This is the only feature that saves text you write, because it has to post it later.</td><td>When you use <code>/remind me</code>.</td></tr>
         <tr><td>AI usage log</td><td>Server ID, the Discord user ID of who used the feature, which feature, how many tokens, and the time.</td><td>Each time an AI feature is used. Needed for fair daily limits and costs.</td></tr>
         <tr><td>Feedback</td><td>What you write in <code>/feedback</code>, your username and user ID, and the server's name, ID and member count. It's posted in a private staff channel in the Sigh HQ Discord server, <strong>not</strong> saved in Sigh's database.</td><td>Only when you send feedback.</td></tr>
-        <tr><td>Technical logs</td><td>Server name, ID and member count when Sigh joins or leaves a server; error messages.</td><td>Kept short-term to fix problems.</td></tr>
+        <tr><td>Technical logs</td><td>Server name, ID and member count when Sigh joins or leaves a server; error messages. Unexpected errors (a crashed command, a bug) are also posted to a private staff channel in the Sigh HQ Discord server, <strong>not</strong> saved in Sigh's database.</td><td>Kept short-term to fix problems.</td></tr>
       </tbody>
     </table>
     <h3>Messages in your server</h3>
@@ -171,6 +171,7 @@
         <tr><td>Talk-to-Sigh conversation</td><td><strong>20 minutes</strong>, in memory only.</td></tr>
         <tr><td>Deleted messages (snipe)</td><td>Up to <strong>3 hours</strong>, in memory only (newest 25 per channel).</td></tr>
         <tr><td>Feedback</td><td><strong>12 months</strong>, then deleted automatically. Ask us any time to delete it sooner.</td></tr>
+        <tr><td>Error reports</td><td><strong>90 days</strong>, then deleted automatically.</td></tr>
         <tr><td>Payment receipts</td><td>As long as Swedish bookkeeping law requires (usually 7 years).</td></tr>
       </tbody>
     </table>
