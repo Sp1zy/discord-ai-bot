@@ -1587,7 +1587,12 @@
           await sleep(1500, tok);
           const ban = slash("ban", { user: "@fr33-nitro", reason: "scam links" });
           await type(tok, ban.raw, `<span class="dm-cmd">/ban</span><span class="dm-opt">user</span> ${men("fr33-nitro")} <span class="dm-opt">reason</span> scam links`);
-          post(U.sigh, emb("", [`🔨 <b>Banned</b> ${men("fr33-nitro")}`, "<b>Reason:</b> scam links"], "<small>Case #14 · by Mia</small>"), used(U.mia, "ban"));
+          const banConfirm = post(U.sigh, emb("🔨 Ban fr33-nitro?", ["<b>Reason:</b> scam links"], "", "red") +
+            btns([["🔨 Ban them", "red"], ["Cancel"]]) + '<div class="dm-only">👁 Only you can see this</div>', used(U.mia, "ban"));
+          await sleep(900, tok);
+          await click(tok, banConfirm.querySelector(".dm-btn.red"));
+          hideCursor();
+          post(U.sigh, emb("", [`🔨 <b>Banned</b> ${men("fr33-nitro")}`, "<b>Reason:</b> scam links"], "<small>Case #14 · by Mia</small>"));
           mem.querySelector('[data-u="fr33-nitro"]')?.remove();
           await sleep(1900, tok);
           const nuke = slash("nuke");
