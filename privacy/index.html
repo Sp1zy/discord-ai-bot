@@ -93,6 +93,7 @@
         <tr><td>AFK status</td><td>Server ID, user ID, <strong>the reason you typed</strong> (optional) and when you went AFK. Nothing else: how many times you were mentioned and the jump links shown in the "welcome back" message are kept in memory only, never saved.</td><td>When you use <code>/afk</code>, until your next message (or <code>/afk</code> again).</td></tr>
         <tr><td>Bot totals</td><td>Per day: how many servers Sigh is in, their total member count and how many commands were used. <strong>No server or user IDs.</strong> The server and member totals are shown on this website. Servers with <strong>100+ members</strong> may also be shown there with their public name, icon and member count; email us to be left out.</td><td>Every hour, and when a command is used.</td></tr>
         <tr><td>Removed servers</td><td>When a server removes Sigh: its server ID, name and member count, so the team can see why servers leave.</td><td>When Sigh is removed from a server.</td></tr>
+        <tr><td>Member joins/leaves (<code>/serverinfo</code>)</td><td>Server ID and, per day, <strong>how many members joined and how many left</strong> — numbers only, <strong>never a user ID</strong>. Used to show the server's last-7-days growth.</td><td>Every time a member joins or leaves a server with Sigh.</td></tr>
         <tr><td>AI usage log</td><td>Server ID, the Discord user ID of who used the feature, which feature, how many tokens, and the time.</td><td>Each time an AI feature is used. Needed for fair daily limits and costs.</td></tr>
         <tr><td>Feedback</td><td>What you write in <code>/feedback</code>, your username and user ID, and the server's name, ID and member count. It's posted in a private staff channel in the Sigh HQ Discord server, <strong>not</strong> saved in Sigh's database.</td><td>Only when you send feedback.</td></tr>
         <tr><td>Technical logs</td><td>Server name, ID and member count when Sigh joins or leaves a server; error messages. Unexpected errors (a crashed command, a bug) are also posted to a private staff channel in the Sigh HQ Discord server, <strong>not</strong> saved in Sigh's database.</td><td>Kept short-term to fix problems.</td></tr>
@@ -169,6 +170,7 @@
         <tr><td>Spam-filter memory</td><td>About <strong>a minute</strong>, in memory only.</td></tr>
         <tr><td>Message counts</td><td>While Sigh is in the server. Deleted 30 days after Sigh is removed.</td></tr>
         <tr><td>Removed servers</td><td><strong>30 days</strong>, then deleted with the rest of that server's data.</td></tr>
+        <tr><td>Member joins/leaves (<code>/serverinfo</code>)</td><td>While Sigh is in the server. Deleted 30 days after Sigh is removed.</td></tr>
         <tr><td>Bot totals</td><td>Kept (they contain no personal data).</td></tr>
         <tr><td>Reminders</td><td>Deleted <strong>as soon as the reminder is sent or cancelled</strong> (at most 365 days).</td></tr>
         <tr><td>AFK status</td><td>Deleted <strong>the moment you send your next message</strong> (or earlier if you run <code>/afk</code> again). Mention counts/links are memory only and never written to disk.</td></tr>
