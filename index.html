@@ -218,6 +218,9 @@
   .showcase-track { display: flex; gap: 44px; width: max-content; padding: 4px 0; animation: showcase var(--showcase-dur, 40s) linear infinite; }
   .showcase:hover .showcase-track { animation-play-state: paused; }
   @keyframes showcase { to { transform: translateX(calc(-50% - 22px)); } }
+  .showcase-note { text-align: center; margin-top: 18px; font-size: 14px; color: var(--dim); }
+  .showcase-note a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-2); text-underline-offset: 3px; }
+  .showcase-note a:hover { color: var(--text); text-decoration-color: currentColor; }
   .srv { display: flex; align-items: center; gap: 14px; flex: none; }
   .srv-icon {
     width: 52px; height: 52px; border-radius: 50%; flex: none; object-fit: cover;
@@ -812,6 +815,7 @@
   </div>
   <!-- Filled from stats.json; stays hidden until enough servers qualify (see SHOWCASE_MIN_SERVERS below) -->
   <div class="showcase" hidden aria-label="Servers using Sigh"><div class="showcase-track"></div></div>
+  <p class="showcase-note" hidden>100+ members? <a data-invite href="#waitlist">Add Sigh</a> and your server joins the list.</p>
 </section>
 
 <!-- ================= TOUR: animated walkthrough of real commands ================= -->
@@ -1257,6 +1261,7 @@
       track.innerHTML = row + `<div style="display:contents" aria-hidden="true">${row}</div>`;
       track.style.setProperty("--showcase-dur", `${Math.max(30, (row.split('class="srv"').length - 1) * 5)}s`);
       box.hidden = false;
+      document.querySelector(".showcase-note").hidden = false;
     }).catch(() => {});
   })();
 
