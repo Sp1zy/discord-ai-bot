@@ -207,25 +207,34 @@
   .trust li { display: flex; align-items: center; gap: 8px; }
   .trust li::before { content: "✓"; color: var(--ok); font-weight: 700; }
 
-  /* ================= STATS (numbers from stats.json, written by the bot repo's `npm run site-stats`) ================= */
-  .hero { padding-bottom: 56px; }
-  section.stats { padding: 0 0 64px; }
-  .stat-row {
-    list-style: none; max-width: 760px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  /* ================= POWERING LINE + SERVER SHOWCASE (from stats.json, written by the bot repo's `npm run site-stats`) ================= */
+  .powering { font-size: clamp(16px, 1.6vw, 18px); color: var(--muted); margin: -12px 0 30px; }
+  .powering b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .showcase {
+    margin-top: 56px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
-  .stat-row li { padding: 26px 12px 22px; text-align: center; display: grid; gap: 6px; }
-  .stat-row li + li { border-left: 1px solid var(--border); }
-  .stat-row b {
-    font-family: var(--font-head); font-weight: 700; font-size: clamp(34px, 4.4vw, 50px); line-height: 1;
-    letter-spacing: -0.03em; color: var(--accent-text); text-shadow: var(--text-glow); font-variant-numeric: tabular-nums;
+  .showcase-track { display: flex; gap: 44px; width: max-content; padding: 4px 0; animation: showcase var(--showcase-dur, 40s) linear infinite; }
+  .showcase:hover .showcase-track { animation-play-state: paused; }
+  @keyframes showcase { to { transform: translateX(calc(-50% - 22px)); } }
+  .srv { display: flex; align-items: center; gap: 14px; flex: none; }
+  .srv-icon {
+    width: 52px; height: 52px; border-radius: 50%; flex: none; object-fit: cover;
+    background: var(--surface-2); color: var(--muted); display: grid; place-items: center; font-weight: 600; font-size: 17px;
   }
-  .stat-row span { font-size: 15px; color: var(--muted); }
-  .stat-note { text-align: center; margin-top: 14px; font-size: 13px; color: var(--dim); }
-  @media (max-width: 520px) {
-    .stat-row li { padding: 18px 6px 16px; }
-    .stat-row span { font-size: 13px; }
+  .srv-name { display: block; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 16px; color: var(--text); }
+  .srv-name .badge { margin-left: 6px; color: var(--muted); font-size: 13px; }
+  .srv-count { font-size: 14px; color: var(--dim); text-align: left; }
+  @media (max-width: 720px) {
+    .showcase { margin-top: 40px; }
+    .showcase-track { gap: 28px; }
+    .srv-icon { width: 42px; height: 42px; }
+    .srv-name { max-width: 170px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .showcase { overflow-x: auto; }
+    .showcase-track { animation: none; }
   }
 
   /* ================= CHAT DEMO ================= */
@@ -789,6 +798,7 @@
       <a class="pill" href="#waitlist"><span class="dot">~</span>Early access · join the list</a>
       <h1>Take a breath. <span class="accent">Sigh</span> runs your server.</h1>
       <p class="sub">The all-in-one AI bot for <strong>moderation, server setup and community tools</strong>. No dashboards. No commands to learn. Just tell it what you want, and relax.</p>
+      <p class="powering">Powering <b data-stat="members">109</b> members across <b data-stat="servers">4</b> communities</p>
       <div class="ctas">
         <a class="btn btn-primary btn-lg" data-invite href="#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
         <a class="btn btn-ghost btn-lg" href="#tour">Watch the tour<svg><use href="#arrow"/></svg></a>
@@ -800,18 +810,8 @@
       </ul>
     </div>
   </div>
-</section>
-
-<!-- ================= STATS: fallback numbers here, live ones from stats.json ================= -->
-<section class="stats" aria-label="Sigh in numbers">
-  <div class="wrap">
-    <ul class="stat-row">
-      <li><b data-stat="servers">4</b><span>servers</span></li>
-      <li><b data-stat="members">109</b><span>members</span></li>
-      <li><b data-stat="commands">43</b><span>commands</span></li>
-    </ul>
-    <p class="stat-note">Straight from Discord · updated <span data-stat-updated>9 Dec 2026</span></p>
-  </div>
+  <!-- Filled from stats.json; stays hidden until enough servers qualify (see SHOWCASE_MIN_SERVERS below) -->
+  <div class="showcase" hidden aria-label="Servers using Sigh"><div class="showcase-track"></div></div>
 </section>
 
 <!-- ================= TOUR: animated walkthrough of real commands ================= -->
@@ -1226,34 +1226,37 @@
 </footer>
 
 <script>
-  /* ===== STATS: read stats.json, count up when the row scrolls into view ===== */
+  /* ===== POWERING LINE + SERVER SHOWCASE: numbers and servers from stats.json ===== */
   (() => {
-    const els = [...document.querySelectorAll("[data-stat]")];
-    if (!els.length) return;
-    const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e4 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : Math.round(n).toLocaleString("en");
+    const SHOWCASE_MIN_SERVERS = 3; // fewer qualifying servers than this → no row (an almost-empty row looks worse than none)
+    const fmt = (n) => Math.round(n).toLocaleString("en");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let shown = false, data = null;
-    const show = () => {
-      if (shown || !data) return;
-      shown = true;
-      for (const el of els) {
-        const to = Number(data[el.dataset.stat]);
-        if (!Number.isFinite(to)) continue;
-        if (still) { el.textContent = fmt(to); continue; }
-        const t0 = performance.now(), dur = 1100;
-        const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step);
-      }
-    };
-    let visible = false;
-    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { visible = true; io.disconnect(); show(); } }, { threshold: 0.4 })
-      .observe(els[0].closest(".stat-row"));
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     fetch("stats.json?nc=" + Date.now()).then((r) => r.ok ? r.json() : null).then((d) => {
       if (!d) return;
-      data = d;
-      const up = document.querySelector("[data-stat-updated]");
-      if (up && d.updated) up.textContent = new Date(d.updated + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-      if (visible) show();
+      for (const el of document.querySelectorAll("[data-stat]")) {
+        const to = Number(d[el.dataset.stat]);
+        if (!Number.isFinite(to)) continue;
+        if (still) { el.textContent = fmt(to); continue; }
+        const t0 = performance.now();
+        const step = (t) => { const p = Math.min(1, (t - t0) / 1200); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
+      const list = Array.isArray(d.showcase) ? d.showcase : [];
+      if (list.length < SHOWCASE_MIN_SERVERS) return;
+      const card = (s) => `<div class="srv">${s.icon
+          ? `<img class="srv-icon" src="${esc(s.icon)}" alt="" width="52" height="52">`
+          : `<span class="srv-icon">${esc([...s.name].filter((c) => /\p{L}|\p{N}/u.test(c)).slice(0, 2).join("").toUpperCase() || "#")}</span>`}
+        <div><span class="srv-name">${esc(s.name)}${s.partnered ? '<span class="badge" title="Discord Partner">∞</span>' : s.verified ? '<span class="badge" title="Verified">✓</span>' : ""}</span>
+        <span class="srv-count">${fmt(s.members)} members</span></div></div>`;
+      // Repeat the list until it's wide enough, then twice more so the loop is seamless.
+      let row = list.map(card).join("");
+      while (row.split('class="srv"').length - 1 < 8) row += list.map(card).join("");
+      const box = document.querySelector(".showcase");
+      const track = box.querySelector(".showcase-track");
+      track.innerHTML = row + `<div style="display:contents" aria-hidden="true">${row}</div>`;
+      track.style.setProperty("--showcase-dur", `${Math.max(30, (row.split('class="srv"').length - 1) * 5)}s`);
+      box.hidden = false;
     }).catch(() => {});
   })();
 
