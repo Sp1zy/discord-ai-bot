@@ -207,6 +207,27 @@
   .trust li { display: flex; align-items: center; gap: 8px; }
   .trust li::before { content: "✓"; color: var(--ok); font-weight: 700; }
 
+  /* ================= STATS (numbers from stats.json, written by the bot repo's `npm run site-stats`) ================= */
+  .hero { padding-bottom: 56px; }
+  section.stats { padding: 0 0 64px; }
+  .stat-row {
+    list-style: none; max-width: 760px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .stat-row li { padding: 26px 12px 22px; text-align: center; display: grid; gap: 6px; }
+  .stat-row li + li { border-left: 1px solid var(--border); }
+  .stat-row b {
+    font-family: var(--font-head); font-weight: 700; font-size: clamp(34px, 4.4vw, 50px); line-height: 1;
+    letter-spacing: -0.03em; color: var(--accent-text); text-shadow: var(--text-glow); font-variant-numeric: tabular-nums;
+  }
+  .stat-row span { font-size: 15px; color: var(--muted); }
+  .stat-note { text-align: center; margin-top: 14px; font-size: 13px; color: var(--dim); }
+  @media (max-width: 520px) {
+    .stat-row li { padding: 18px 6px 16px; }
+    .stat-row span { font-size: 13px; }
+  }
+
   /* ================= CHAT DEMO ================= */
   .chat {
     background: var(--chat-bg);
@@ -781,6 +802,18 @@
   </div>
 </section>
 
+<!-- ================= STATS: fallback numbers here, live ones from stats.json ================= -->
+<section class="stats" aria-label="Sigh in numbers">
+  <div class="wrap">
+    <ul class="stat-row">
+      <li><b data-stat="servers">4</b><span>servers</span></li>
+      <li><b data-stat="members">109</b><span>members</span></li>
+      <li><b data-stat="commands">43</b><span>commands</span></li>
+    </ul>
+    <p class="stat-note">Straight from Discord · updated <span data-stat-updated>9 Dec 2026</span></p>
+  </div>
+</section>
+
 <!-- ================= TOUR: animated walkthrough of real commands ================= -->
 <section id="tour">
   <div class="wrap">
@@ -1193,6 +1226,37 @@
 </footer>
 
 <script>
+  /* ===== STATS: read stats.json, count up when the row scrolls into view ===== */
+  (() => {
+    const els = [...document.querySelectorAll("[data-stat]")];
+    if (!els.length) return;
+    const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e4 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : Math.round(n).toLocaleString("en");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let shown = false, data = null;
+    const show = () => {
+      if (shown || !data) return;
+      shown = true;
+      for (const el of els) {
+        const to = Number(data[el.dataset.stat]);
+        if (!Number.isFinite(to)) continue;
+        if (still) { el.textContent = fmt(to); continue; }
+        const t0 = performance.now(), dur = 1100;
+        const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
+    };
+    let visible = false;
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { visible = true; io.disconnect(); show(); } }, { threshold: 0.4 })
+      .observe(els[0].closest(".stat-row"));
+    fetch("stats.json?nc=" + Date.now()).then((r) => r.ok ? r.json() : null).then((d) => {
+      if (!d) return;
+      data = d;
+      const up = document.querySelector("[data-stat-updated]");
+      if (up && d.updated) up.textContent = new Date(d.updated + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      if (visible) show();
+    }).catch(() => {});
+  })();
+
   /* ===== SITE SETTINGS — change these in one place ===== */
   const SITE = {
     botName: "Sigh",
