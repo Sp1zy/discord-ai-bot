@@ -143,7 +143,8 @@
       <li>Google may process data outside the EU. Google uses the EU <strong>Standard Contractual Clauses</strong> for this.</li>
     </ul>
     <p><strong>Translate</strong> (right-click a message → Apps → Translate, or <code>/translate</code>) sends the text you chose (up to 2,000 characters) to Gemini and shows the translation only to you. Sigh doesn't save the text.</p>
-    <p>Admins can also <strong>talk to Sigh</strong> by mentioning it (@Sigh) or using <code>/sigh</code>. That text, Sigh's current settings and the names of the server's channels and roles are sent to Gemini. So follow-ups like "make it 50 instead" work, Sigh remembers the <strong>last few messages of that conversation in memory for 20 minutes</strong>. Nothing is written to disk. Messages from members who aren't admins are never sent to the AI.</p>
+    <p>Admins can also <strong>talk to Sigh</strong> by mentioning it (@Sigh) or using <code>/sigh</code>. That text, Sigh's current settings and the names of the server's channels and roles are sent to Gemini. So follow-ups like "make it 50 instead" work, Sigh remembers the <strong>last few messages of that conversation in memory for 20 minutes</strong>. Nothing is written to disk.</p>
+    <p><strong>Chatting with Sigh</strong>: any member can mention Sigh (@Sigh) or reply to it to ask something ("do you like me?", "what's the weather?"). That message, your display name, the server and channel name and the last few messages of your conversation with Sigh are sent to Gemini to write the answer. The conversation is kept <strong>in memory for 20 minutes</strong>, never written to disk. Admins can turn this off by asking Sigh ("stop chatting with members"). For weather questions, only the <strong>place name</strong> is sent to <a href="https://open-meteo.com/">Open-Meteo</a> (a free weather service) — nothing about you.</p>
     <p><strong>Tip:</strong> don't put passwords or private personal details into AI requests.</p>
     <p><strong>AI moderation</strong> (off by default, <code>/filter aimod</code>): simple rules (links, spam, scam links, blocked/bad words) run first and catch almost everything, without any AI. For the rare message those rules can't judge — one that might be harassment, bullying or a threat — a quick local check decides if it's even worth asking about, and only then is that message's text sent to Gemini for a yes/no judgement. Sigh doesn't save the text; only the result (a moderation case, same as any other warning/timeout).</p>
     <p><strong>Rules Q&amp;A</strong> (<code>/rules ask</code>): the question you type and the text of the server's rules channel (pinned messages, or the recent ones) are sent to Gemini so it can answer using only that text. Sigh doesn't save either the question or the rules text.</p>
@@ -154,6 +155,7 @@
     <ul>
       <li><strong>Discord</strong>. Sigh runs inside Discord. Discord's own <a href="https://discord.com/privacy">privacy policy</a> applies to everything on Discord.</li>
       <li><strong>Google</strong> (Gemini API, Google Fonts), as described above.</li>
+      <li><strong>Open-Meteo</strong> (weather), only the place name someone asked about.</li>
       <li><strong>GitHub</strong> (hosts this website).</li>
       <li><strong>A payment provider</strong>, when paid plans launch. We'll name it here before the first sale.</li>
       <li>Authorities, only if the law requires it.</li>
