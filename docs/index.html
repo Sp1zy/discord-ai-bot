@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs — Sigh</title>
+<meta name="description" content="How to set up and use the Sigh Discord bot: getting started, talking to Sigh, moderation, community tools, Premium and every command.">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Geist:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legal.css?v=1">
+<style>
+  /* Docs layout on top of the shared legal.css (colours, top bar, footer, theme). */
+  .docs { max-width: 1120px; margin: 0 auto; padding: 0 22px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; }
+  .side { position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 64px); overflow-y: auto; padding: 48px 0 32px; }
+  .side p { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 0 0 8px 10px; }
+  .side a { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 9px; }
+  .side a:hover { color: var(--text); }
+  .side a.on { color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-2); }
+  .jump { display: none; }
+  .content { min-width: 0; max-width: 740px; }
+  .content header.page { padding-top: 48px; }
+  .lede { color: var(--muted); margin-top: 12px; }
+  .content section { scroll-margin-top: 80px; }
+  .content h2 { padding-top: 12px; border-top: 1px solid var(--border); }
+  .content section:first-of-type h2 { border-top: 0; padding-top: 0; }
+  ol { color: var(--muted); padding-left: 22px; }
+  ol li { margin: 8px 0; padding-left: 4px; }
+  code { font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  .content a { color: var(--text); text-decoration-color: var(--border-2); }
+  .content a:hover { text-decoration-color: currentColor; }
+  .say { list-style: none; padding: 0; margin-top: 12px; display: grid; gap: 8px; }
+  .say li { margin: 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 15px; }
+  .say li span { color: var(--dim); }
+  .note { margin-top: 14px; padding: 12px 16px; border-left: 2px solid var(--accent); color: var(--muted); font-size: 15px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .item { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 14px 16px; }
+  .item h3 { margin: 0 0 4px; font-size: 16px; color: var(--text); }
+  .item p { font-size: 15px; line-height: 1.55; }
+  .item p + p { margin-top: 6px; }
+  .price { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .price div { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 12px; text-align: center; color: var(--muted); font-size: 14px; }
+  .price strong { display: block; font-size: 17px; }
+  .soon { font-size: 12px; color: var(--dim); border: 1px solid var(--border-2); border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+  details { border-bottom: 1px solid var(--border); padding: 12px 0; }
+  details summary { cursor: pointer; color: var(--text); font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; color: var(--dim); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 8px; font-size: 15px; }
+
+  /* Command reference */
+  .search { position: relative; margin-top: 16px; }
+  .search input { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--border-2); border-radius: 12px; padding: 11px 14px; outline: none; }
+  .search input:focus { border-color: var(--accent); box-shadow: var(--glow); }
+  .search input::placeholder { color: var(--dim); }
+  #cmdEmpty { margin-top: 14px; font-size: 15px; }
+  .cat h3 { margin: 28px 0 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 600; }
+  .cmd { margin-top: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 14px 16px; scroll-margin-top: 84px; transition: border-color .2s, box-shadow .2s; }
+  .cmd.hit, .cmd:target { border-color: var(--accent); box-shadow: var(--glow); }
+  .cmd-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+  .cmd-head a { text-decoration: none; }
+  .cmd-head code { font-size: 15px; font-weight: 600; }
+  .who { font-size: 13px; color: var(--dim); }
+  .cmd > p { font-size: 15px; margin-top: 4px; }
+  .sub { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sub-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .sub-head span { font-size: 14px; color: var(--muted); }
+  .opts { list-style: none; padding: 0; margin-top: 6px; }
+  .opts li { font-size: 14px; color: var(--muted); margin: 3px 0; line-height: 1.5; }
+  .opts code { font-size: 13px; }
+  .opts em { font-style: normal; color: var(--dim); }
+
+  @media (max-width: 860px) {
+    .docs { display: block; }
+    .side { display: none; }
+    .jump { display: block; position: sticky; top: 64px; z-index: 5; margin: 0 -22px; padding: 10px 22px; background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .jump select { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--border-2); border-radius: 10px; padding: 8px 12px; }
+    .content header.page { padding-top: 28px; }
+    .content section, .cmd { scroll-margin-top: 124px; }
+    .grid2, .price { grid-template-columns: 1fr; }
+    .price { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .price div { padding: 10px 4px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
+    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo-tile"><svg><use href="#logo"/></svg></span>Sigh</a>
+    <div class="top-actions">
+      <a class="back" href="../">← <span>Back to site</span></a>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch theme">
+        <svg class="icon-sun"><use href="#sun"/></svg><svg class="icon-moon"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="docs">
+  <nav class="side" aria-label="Docs">
+    <p>Docs</p>
+    <a href="#start">Getting started</a>
+    <a href="#talk">Talk to Sigh</a>
+    <a href="#setup">Set up a server</a>
+    <a href="#safety">Moderation &amp; safety</a>
+    <a href="#community">Community</a>
+    <a href="#premium">Premium &amp; AI credits</a>
+    <a href="#faq">FAQ</a>
+    <a href="#commands">Commands</a>
+  </nav>
+
+  <main class="content">
+    <div class="jump">
+      <select id="jumpSel" aria-label="Jump to section">
+        <option value="#start">Getting started</option>
+        <option value="#talk">Talk to Sigh</option>
+        <option value="#setup">Set up a server</option>
+        <option value="#safety">Moderation &amp; safety</option>
+        <option value="#community">Community</option>
+        <option value="#premium">Premium &amp; AI credits</option>
+        <option value="#faq">FAQ</option>
+        <option value="#commands">Commands</option>
+      </select>
+    </div>
+
+    <header class="page">
+      <h1>The <em>docs</em></h1>
+      <p class="lede">How Sigh works, in short. Stuck? Ask in the <a href="https://discord.gg/AewDEmvzEK" target="_blank" rel="noopener">support server</a>.</p>
+    </header>
+
+    <section id="start">
+      <h2>Getting started</h2>
+      <ol>
+        <li><a href="https://discord.com/oauth2/authorize?client_id=1579165709441826836&amp;permissions=564378566258422&amp;scope=bot+applications.commands" target="_blank" rel="noopener">Add Sigh to your server</a>. It asks for the exact permissions it uses, not Administrator.</li>
+        <li>Move Sigh's role up: <strong>Server Settings → Roles</strong>, drag <strong>Sigh</strong> above the roles it should give out or moderate. Discord only lets a bot act on roles and members below its own role.</li>
+        <li>Type <code>/help</code> to see every command you can use.</li>
+        <li>Run <code>/checkup</code>. It gives your server a score, lists what's risky and fixes the safe things in one click (with Undo).</li>
+      </ol>
+    </section>
+
+    <section id="talk">
+      <h2>Talk to Sigh</h2>
+      <p>Mention <strong>@Sigh</strong> (or reply to one of its messages) and write in plain English. No commands to remember.</p>
+      <h3>Admins: change settings</h3>
+      <p>People with <strong>Manage Server</strong> can set things up this way. Sigh applies the change, lists what it did and adds an <strong>Undo</strong> button. Deleting messages always waits for a <strong>Delete</strong> click. <code>/sigh</code> does the same as a slash command.</p>
+      <ul class="say">
+        <li>@Sigh welcome new people in #general <span>· welcome message</span></li>
+        <li>@Sigh delete scam links and turn on raid protection <span>· filters</span></li>
+        <li>@Sigh give the Active role to people after 100 messages <span>· activity role</span></li>
+        <li>@Sigh make it 50 instead <span>· follow-ups work for 20 minutes</span></li>
+      </ul>
+      <h3>Members: chat</h3>
+      <p>Everyone else gets a calm, dry chat partner: questions, jokes, the weather, the time. Admins can turn member chat off by asking (“@Sigh stop chatting with members”).</p>
+    </section>
+
+    <section id="setup">
+      <h2>Set up a server</h2>
+      <p><code>/layout build</code> designs channels, categories and roles from a short description, like <em>“a chill gaming server with a staff area”</em>. You see a preview first and choose what gets built, and whether old channels or roles get deleted. Nothing happens until you press <strong>Build it</strong>.</p>
+      <p>A backup is saved before every build. <code>/layout undo</code> shows what will change and puts the server back. Run it again to go further back. Both need Administrator.</p>
+      <p class="note">Sigh never deletes your own roles, bot roles, roles above Sigh or Community channels.</p>
+    </section>
+
+    <section id="safety">
+      <h2>Moderation &amp; safety</h2>
+      <div class="grid2">
+        <div class="item"><h3>Filters</h3><p><code>/filter</code> deletes links, spam bursts, scam links or blocked words. Optional AI moderation catches harassment the other filters miss. Staff are never filtered.</p></div>
+        <div class="item"><h3>Scam filter</h3><p>Catches look-alike links (fake Discord, Steam or Nitro), masked links and bait messages, deletes them and times out the sender for 10 minutes. On by default in new servers.</p></div>
+        <div class="item"><h3>Honeypot</h3><p><code>/honeypot add</code> makes a trap channel. Raid bots that write there get banned, kicked or timed out. Staff are never punished.</p></div>
+        <div class="item"><h3>Lockdown</h3><p><code>/lockdown start</code> stops members from talking in a channel or the whole server; <code>/lockdown end</code> restores exactly what was there. Auto mode locks the server when 10+ people join in 30 seconds.</p></div>
+        <div class="item"><h3>Cases</h3><p>Ban, kick, timeout and warn are saved as numbered cases. <code>/history</code> shows a member's cases, <code>/mod stats</code> a moderator's. Ban and kick ask you to confirm first.</p></div>
+        <div class="item"><h3>Logs</h3><p><code>/logs set</code> posts deleted and edited messages, joins, leaves, role changes and cases to a channel. Message text is posted, never saved.</p></div>
+      </div>
+    </section>
+
+    <section id="community">
+      <h2>Community</h2>
+      <div class="grid2">
+        <div class="item"><h3>Tickets</h3><p><code>/ticket panel</code> posts a button that opens a private channel with your staff. Transcript on close.</p></div>
+        <div class="item"><h3>Welcome &amp; auto roles</h3><p><code>/welcome set</code> greets new members; <code>/autorole</code> gives them roles.</p></div>
+        <div class="item"><h3>Reaction roles</h3><p><code>/reactionrole panel</code>, then <code>add</code> an emoji and a role. “Only one” mode for colour roles.</p></div>
+        <div class="item"><h3>Giveaways</h3><p><code>/giveaway start</code> with an Enter button, 1–20 winners, optional required role, reroll.</p></div>
+        <div class="item"><h3>Starboard</h3><p><code>/starboard set</code> reposts messages that get enough ⭐.</p></div>
+        <div class="item"><h3>VoiceMaster</h3><p><code>/voicemaster setup</code> adds Join to Create: everyone gets their own voice channel with lock, hide, limit and rename buttons.</p></div>
+        <div class="item"><h3>Leaderboards</h3><p><code>/leaderboard</code> and <code>/messages</code> show message counts. <code>/activityrole</code> gives a role after N messages.</p></div>
+        <div class="item"><h3>Small things</h3><p><code>/poll</code>, <code>/remind</code>, <code>/afk</code>, <code>/translate</code>, and <code>/rules ask</code>, which answers from your rules channel.</p></div>
+      </div>
+    </section>
+
+    <section id="premium">
+      <h2>Premium &amp; AI credits</h2>
+      <p>Sigh is free: moderation, filters, roles, tickets, giveaways and the rest. AI features have a free daily limit.</p>
+      <h3>Premium · $4.99 once per server</h3>
+      <ul>
+        <li>1,000 AI credits included.</li>
+        <li><code>/customize</code>: Sigh's name, avatar, banner and personality in your server.</li>
+        <li>Answers from your docs <span class="soon">coming soon</span></li>
+        <li>Weekly summaries <span class="soon">coming soon</span></li>
+      </ul>
+      <h3>AI credits</h3>
+      <p>1 credit = 1 AI request past the free daily limit. Credits belong to you and work in any server.</p>
+      <div class="price">
+        <div><strong>500</strong>$1.99</div>
+        <div><strong>1,500</strong>$4.99</div>
+        <div><strong>5,000</strong>$12.99</div>
+      </div>
+      <h3>How buying works</h3>
+      <ol>
+        <li>Join the <a href="https://discord.gg/AewDEmvzEK" target="_blank" rel="noopener">support server</a> and open a <strong>Buy</strong> ticket in #purchase.</li>
+        <li>Pay with the buttons in the ticket: card, Apple Pay, Google Pay or Revolut.</li>
+        <li>Post the receipt. Premium or credits are added by hand, usually soon after.</li>
+      </ol>
+      <p>Moving Premium to another server? Open a <strong>Transfer</strong> ticket. Transfers work once every 30 days.</p>
+      <h3>Free credits</h3>
+      <p><code>/credits</code> shows your balance, your referral code and your personal invite link. A new server that enters your code with <code>/referral</code> earns you credits once it grows, and friends who join the support server through your link earn you a few more.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>Is Sigh free?</summary><p>Yes. Everything that runs and protects a server is free. You only pay for extra AI use and Premium branding.</p></details>
+      <details><summary>Why can't Sigh ban someone or give a role?</summary><p>Its role is too low. Drag Sigh's role above that member's or role's in Server Settings → Roles. <code>/checkup</code> tells you when this is the problem.</p></details>
+      <details><summary>Does Sigh need Administrator?</summary><p>No. But it can't see channels hidden from its role, so filters, logs and lockdown don't work there. <code>/checkup</code> lists those channels.</p></details>
+      <details><summary>Does Sigh save our messages?</summary><p>No. Message text is never written to disk. See the <a href="../privacy/">privacy policy</a> for what is stored.</p></details>
+      <details><summary>What happens when the daily AI limit is reached?</summary><p>AI replies pause until the next day, unless you have credits. Everything else keeps working.</p></details>
+      <details><summary>Something's broken.</summary><p>Use <code>/feedback</code> or ask in the <a href="https://discord.gg/AewDEmvzEK" target="_blank" rel="noopener">support server</a>.</p></details>
+    </section>
+
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>Every slash command. Staff commands only show up in Discord for people with the right permission.</p>
+      <div class="search"><input id="cmdSearch" type="search" placeholder="Search commands, e.g. ban or slowmode" autocomplete="off" spellcheck="false" aria-label="Search commands"></div>
+      <p id="cmdEmpty" hidden>No commands match.</p>
+      <div id="cmdList"><p>Loading commands…</p></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sigh · Not affiliated with Discord Inc.</span>
+    <nav>
+      <a href="../">Home</a>
+      <a href="./" aria-current="page">Docs</a>
+      <a href="../terms/">Terms</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+
+  // Phone: section dropdown
+  var sel = document.getElementById("jumpSel");
+  sel.addEventListener("change", function () { location.hash = sel.value; });
+
+  // Highlight the section you're reading
+  var links = Array.prototype.slice.call(document.querySelectorAll(".side a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function markActive() {
+    var y = window.scrollY + 120, current = sections[0];
+    sections.forEach(function (s) { if (s && s.offsetTop <= y) current = s; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    links.forEach(function (a, n) { a.classList.toggle("on", sections[n] === current); });
+    var v = "#" + current.id;
+    if (sel.value !== v) sel.value = v;
+  }
+  window.addEventListener("scroll", markActive, { passive: true });
+  markActive();
+
+  // Command reference from commands.json (made by `npm run site-docs` in the bot repo)
+  var list = document.getElementById("cmdList"), empty = document.getElementById("cmdEmpty"), search = document.getElementById("cmdSearch");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-"); }
+  function opts(o) {
+    if (!o.length) return "";
+    return '<ul class="opts">' + o.map(function (x) {
+      return "<li><code>" + esc(x.name) + "</code> <em>" + esc(x.type) + (x.required ? "" : ", optional") + "</em> · " + esc(x.description) +
+        (x.choices ? ' <em>(' + x.choices.map(esc).join(", ") + ")</em>" : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+  function render(data) {
+    list.innerHTML = data.map(function (cat) {
+      return '<div class="cat"><h3>' + esc(cat.category) + "</h3>" + cat.commands.map(function (c) {
+        var subs = c.subcommands.map(function (s) {
+          return '<div class="sub" id="cmd-' + slug(c.name + " " + s.name) + '" data-text="' + esc((c.name + " " + s.name + " " + s.description).toLowerCase()) + '">' +
+            '<div class="sub-head"><code>/' + esc(c.name + " " + s.name) + "</code><span>" + esc(s.description) + "</span>" +
+            (s.permission ? '<span class="who">' + esc(s.permission) + "</span>" : "") + "</div>" + opts(s.options) + "</div>";
+        }).join("");
+        return '<article class="cmd" id="cmd-' + slug(c.name) + '" data-text="' + esc((c.name + " " + c.description + " " + c.permission).toLowerCase()) + '">' +
+          '<div class="cmd-head"><a href="#cmd-' + slug(c.name) + '"><code>/' + esc(c.name) + '</code></a><span class="who">' + esc(c.permission) + "</span></div>" +
+          "<p>" + esc(c.description) + "</p>" + opts(c.options) + subs + "</article>";
+      }).join("") + "</div>";
+    }).join("");
+  }
+  function filter() {
+    var q = search.value.trim().toLowerCase().replace(/^\//, "");
+    var any = false;
+    list.querySelectorAll(".cat").forEach(function (cat) {
+      var catAny = false;
+      cat.querySelectorAll(".cmd").forEach(function (cmd) {
+        var own = !q || cmd.dataset.text.indexOf(q) !== -1;
+        var subHit = false;
+        cmd.querySelectorAll(".sub").forEach(function (s) {
+          var hit = own || s.dataset.text.indexOf(q) !== -1;
+          s.hidden = !hit; if (hit) subHit = true;
+        });
+        var show = own || subHit;
+        cmd.hidden = !show; if (show) catAny = true;
+      });
+      cat.hidden = !catAny; if (catAny) any = true;
+    });
+    empty.hidden = any;
+  }
+  function goHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h.indexOf("cmd-") !== 0) return;
+    var el = document.getElementById(h);
+    if (!el) return;
+    if (el.hidden || (el.closest(".cmd") && el.closest(".cmd").hidden)) { search.value = ""; filter(); }
+    list.querySelectorAll(".hit").forEach(function (x) { x.classList.remove("hit"); });
+    (el.closest(".cmd") || el).classList.add("hit");
+    el.scrollIntoView();
+  }
+  search.addEventListener("input", filter);
+  window.addEventListener("hashchange", goHash);
+  fetch("commands.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (data) {
+    render(data); filter(); goHash(); markActive();
+  }).catch(function () {
+    list.innerHTML = '<p>Couldn\'t load the command list. Type <code>/help</code> in Discord to see every command.</p>';
+  });
+</script>
+</body>
+</html>

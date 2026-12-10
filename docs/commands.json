@@ -1,0 +1,1784 @@
+[
+ {
+  "category": "Set up your server",
+  "commands": [
+   {
+    "name": "sigh",
+    "description": "Tell Sigh what to set up, in normal words (welcome, roles, filters…)",
+    "permission": "Manage Server",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "request",
+      "description": "e.g. delete scam links and give the Active role to people who chat a lot",
+      "required": true,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "checkup",
+    "description": "Check your server's safety and setup, and fix problems in one click",
+    "permission": "Manage Server",
+    "subcommands": [],
+    "options": []
+   },
+   {
+    "name": "layout",
+    "description": "Let Sigh design and build your server's channels and roles",
+    "permission": "Administrator",
+    "subcommands": [
+     {
+      "name": "build",
+      "description": "Describe your server and Sigh builds the channels and roles",
+      "options": [
+       {
+        "name": "request",
+        "description": "e.g. a chill gaming server with a staff area and verified members",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "replace",
+        "description": "Design from scratch (you choose what old channels/roles to delete before anything happens)",
+        "required": false,
+        "type": "true/false"
+       },
+       {
+        "name": "style",
+        "description": "How channel names look (default: 📖・rules)",
+        "required": false,
+        "type": "text",
+        "choices": [
+         "📖・rules",
+         "📖┃rules",
+         "rules (no emoji)"
+        ]
+       },
+       {
+        "name": "theme",
+        "description": "e.g. space, ocean, anime, cozy café: emoji and names match the theme",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "undo",
+      "description": "Put the server back the way it was before the last /layout build",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "role",
+    "description": "Give or take a role",
+    "permission": "Manage Roles",
+    "subcommands": [
+     {
+      "name": "add",
+      "description": "Give a member a role",
+      "options": [
+       {
+        "name": "user",
+        "description": "Who gets it",
+        "required": true,
+        "type": "member"
+       },
+       {
+        "name": "role",
+        "description": "Which role",
+        "required": true,
+        "type": "role"
+       }
+      ]
+     },
+     {
+      "name": "remove",
+      "description": "Take a role from a member",
+      "options": [
+       {
+        "name": "user",
+        "description": "Who loses it",
+        "required": true,
+        "type": "member"
+       },
+       {
+        "name": "role",
+        "description": "Which role",
+        "required": true,
+        "type": "role"
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "welcome",
+    "description": "Welcome messages for new members",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "set",
+      "description": "Turn on welcome messages",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Where to post",
+        "required": true,
+        "type": "channel"
+       },
+       {
+        "name": "message",
+        "description": "Placeholders: {user} {username} {server} {count}",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "off",
+      "description": "Turn off welcome messages",
+      "options": []
+     },
+     {
+      "name": "test",
+      "description": "Send a test welcome for yourself",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "joinping",
+    "description": "Ping new members in a channel (deleted at once) so they notice it",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "add",
+      "description": "Ping new members in this channel",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Channel to ping them in",
+        "required": true,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "remove",
+      "description": "Stop pinging new members in this channel",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Channel to stop",
+        "required": true,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show where new members get pinged",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "referral",
+    "description": "A friend told you about Sigh? Enter their code so they get AI credits",
+    "permission": "Manage Server",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "code",
+      "description": "Your friend's code (they find it with /credits)",
+      "required": true,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "customize",
+    "description": "Premium: give Sigh your server's own name, avatar and personality",
+    "permission": "Manage Server · Premium only",
+    "subcommands": [
+     {
+      "name": "name",
+      "description": "My name in this server",
+      "options": [
+       {
+        "name": "name",
+        "description": "New name",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "avatar",
+      "description": "My picture in this server",
+      "options": [
+       {
+        "name": "image",
+        "description": "PNG, JPG, GIF or WebP, square works best",
+        "required": true,
+        "type": "file"
+       }
+      ]
+     },
+     {
+      "name": "banner",
+      "description": "My profile banner in this server",
+      "options": [
+       {
+        "name": "image",
+        "description": "PNG, JPG, GIF or WebP, wide (about 3:1)",
+        "required": true,
+        "type": "file"
+       }
+      ]
+     },
+     {
+      "name": "personality",
+      "description": "How I talk in this server",
+      "options": [
+       {
+        "name": "text",
+        "description": "e.g. a pirate who loves Minecraft, always cheerful",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "show",
+      "description": "See how I look and sound here",
+      "options": []
+     },
+     {
+      "name": "reset",
+      "description": "Go back to normal Sigh",
+      "options": [
+       {
+        "name": "what",
+        "description": "What to reset (default: everything)",
+        "required": false,
+        "type": "text",
+        "choices": [
+         "Everything",
+         "Name",
+         "Avatar",
+         "Banner",
+         "Personality"
+        ]
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "autorole",
+    "description": "Roles new members get automatically",
+    "permission": "Manage Roles",
+    "subcommands": [
+     {
+      "name": "add",
+      "description": "Give this role to new members",
+      "options": [
+       {
+        "name": "role",
+        "description": "Role",
+        "required": true,
+        "type": "role"
+       }
+      ]
+     },
+     {
+      "name": "remove",
+      "description": "Stop giving this role",
+      "options": [
+       {
+        "name": "role",
+        "description": "Role",
+        "required": true,
+        "type": "role"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show auto roles",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "activityrole",
+    "description": "Give members a role after they send a number of messages",
+    "permission": "Manage Roles",
+    "subcommands": [
+     {
+      "name": "set",
+      "description": "Give a role after N messages",
+      "options": [
+       {
+        "name": "role",
+        "description": "Role",
+        "required": true,
+        "type": "role"
+       },
+       {
+        "name": "messages",
+        "description": "How many messages",
+        "required": true,
+        "type": "whole number"
+       }
+      ]
+     },
+     {
+      "name": "remove",
+      "description": "Stop giving a role for messages",
+      "options": [
+       {
+        "name": "role",
+        "description": "Role",
+        "required": true,
+        "type": "role"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show activity roles",
+      "options": []
+     },
+     {
+      "name": "check",
+      "description": "How many messages someone has",
+      "options": [
+       {
+        "name": "user",
+        "description": "Member (default: you)",
+        "required": false,
+        "type": "member"
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "reactionrole",
+    "description": "Members react to an emoji to get a role (colours, games, pings…)",
+    "permission": "Manage Roles",
+    "subcommands": [
+     {
+      "name": "panel",
+      "description": "Post a new reaction role message",
+      "options": [
+       {
+        "name": "title",
+        "description": "e.g. Pick your colour",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "description",
+        "description": "Text above the list (\\n = new line)",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "mode",
+        "description": "Can members pick several roles? (default: yes)",
+        "required": false,
+        "type": "text",
+        "choices": [
+         "Many roles (games, pings…)",
+         "Only one (colours)"
+        ]
+       },
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "add",
+      "description": "Bind an emoji to a role (creates the role if you give a name)",
+      "options": [
+       {
+        "name": "emoji",
+        "description": "e.g. 🔴",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "role",
+        "description": "An existing role…",
+        "required": false,
+        "type": "role"
+       },
+       {
+        "name": "name",
+        "description": "…or a name for a new role, e.g. Red",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "color",
+        "description": "Colour for a new role: red, pink, mint, #ff8800…",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "panel",
+        "description": "Which panel (default: the newest)",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "remove",
+      "description": "Unbind an emoji from a panel",
+      "options": [
+       {
+        "name": "emoji",
+        "description": "The emoji",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "panel",
+        "description": "Which panel (default: the newest)",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show all reaction role panels",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "ticket",
+    "description": "Support tickets: private channels between a member and staff",
+    "permission": "Manage Messages",
+    "subcommands": [
+     {
+      "name": "panel",
+      "description": "Post a panel with an \"Open a ticket\" button (Manage Server)",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Where to post (default: here)",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "title",
+        "description": "Panel title (default: 🎫 Need help?)",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "description",
+        "description": "Panel text (\\n = new line)",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "staff_role",
+        "description": "Role that sees and handles tickets",
+        "required": false,
+        "type": "role"
+       },
+       {
+        "name": "category",
+        "description": "Category for ticket channels (default: I make 🎫 Tickets)",
+        "required": false,
+        "type": "channel"
+       }
+      ],
+      "permission": "Manage Server"
+     },
+     {
+      "name": "close",
+      "description": "Close this ticket (asks first)",
+      "options": [
+       {
+        "name": "reason",
+        "description": "Why it's closed (sent to the opener and the log)",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "reopen",
+      "description": "Reopen the current ticket (cancels the deletion)",
+      "options": []
+     },
+     {
+      "name": "claim",
+      "description": "Claim the current ticket so staff know you're on it",
+      "options": []
+     },
+     {
+      "name": "unclaim",
+      "description": "Release your claim on the current ticket",
+      "options": []
+     },
+     {
+      "name": "move",
+      "description": "Move the ticket to another category",
+      "options": [
+       {
+        "name": "category",
+        "description": "Category to move it to",
+        "required": true,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "rename",
+      "description": "Rename the ticket channel",
+      "options": [
+       {
+        "name": "name",
+        "description": "New channel name",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "add",
+      "description": "Let a member or role into this ticket",
+      "options": [
+       {
+        "name": "target",
+        "description": "Member or role to add",
+        "required": true,
+        "type": "member or role"
+       }
+      ]
+     },
+     {
+      "name": "remove",
+      "description": "Take a member or role out of this ticket",
+      "options": [
+       {
+        "name": "target",
+        "description": "Member or role to remove",
+        "required": true,
+        "type": "member or role"
+       }
+      ]
+     },
+     {
+      "name": "settings",
+      "description": "Show or change ticket settings (Manage Server)",
+      "options": [
+       {
+        "name": "staff_role",
+        "description": "Role that sees and handles tickets",
+        "required": false,
+        "type": "role"
+       },
+       {
+        "name": "category",
+        "description": "Category for new ticket channels",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "log_channel",
+        "description": "Where transcripts go when a ticket closes",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "log_off",
+        "description": "Stop posting transcripts",
+        "required": false,
+        "type": "true/false"
+       }
+      ],
+      "permission": "Manage Server"
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "starboard",
+    "description": "Repost the best messages (with enough ⭐ reactions) in a starboard channel",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "set",
+      "description": "Turn on the starboard or change its settings",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Where starred messages are posted",
+        "required": true,
+        "type": "channel"
+       },
+       {
+        "name": "threshold",
+        "description": "Stars needed (default 3; the author's own star doesn't count)",
+        "required": false,
+        "type": "whole number"
+       },
+       {
+        "name": "emoji",
+        "description": "Reaction that counts (default ⭐)",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "off",
+      "description": "Turn the starboard off (old starboard posts stay)",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "logs",
+    "description": "Server logs: deleted/edited messages, joins, moderation and more",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "set",
+      "description": "Post server logs in a channel",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Where to post the logs (best: a private staff channel)",
+        "required": true,
+        "type": "channel"
+       },
+       {
+        "name": "events",
+        "description": "Which: messages, members, roles, moderation, channels (default: all)",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "off",
+      "description": "Stop posting server logs",
+      "options": []
+     },
+     {
+      "name": "show",
+      "description": "Show the log channel and which events are logged",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "settings",
+    "description": "Show Sigh's settings for this server",
+    "permission": "Manage Server",
+    "subcommands": [],
+    "options": []
+   }
+  ]
+ },
+ {
+  "category": "Moderation",
+  "commands": [
+   {
+    "name": "ban",
+    "description": "Permanently ban a member from the server",
+    "permission": "Ban Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member (or paste a user ID)",
+      "required": true,
+      "type": "member"
+     },
+     {
+      "name": "reason",
+      "description": "Why? (saved in the member's history)",
+      "required": false,
+      "type": "text"
+     },
+     {
+      "name": "delete_messages",
+      "description": "Also delete their recent messages",
+      "required": false,
+      "type": "text",
+      "choices": [
+       "Don't delete",
+       "Last hour",
+       "Last 24 hours",
+       "Last 7 days"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "hardban",
+    "description": "Ban a member and ban them again automatically if they ever rejoin",
+    "permission": "Ban Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member (or paste a user ID)",
+      "required": true,
+      "type": "member"
+     },
+     {
+      "name": "reason",
+      "description": "Why? (saved in the member's history)",
+      "required": false,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "softban",
+    "description": "Ban and instantly unban a member to delete their last 7 days of messages",
+    "permission": "Ban Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member",
+      "required": true,
+      "type": "member"
+     },
+     {
+      "name": "reason",
+      "description": "Why? (saved in the member's history)",
+      "required": false,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "kick",
+    "description": "Remove a member from the server (they can join again)",
+    "permission": "Kick Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member",
+      "required": true,
+      "type": "member"
+     },
+     {
+      "name": "reason",
+      "description": "Why? (saved in the member's history)",
+      "required": false,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "unban",
+    "description": "Remove a ban (also removes a hardban)",
+    "permission": "Ban Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Banned user: start typing a name, or paste an ID",
+      "required": true,
+      "type": "text"
+     },
+     {
+      "name": "reason",
+      "description": "Why? (saved in the member's history)",
+      "required": false,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "timeout",
+    "description": "Stop a member from talking for a while",
+    "permission": "Timeout Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member",
+      "required": true,
+      "type": "member"
+     },
+     {
+      "name": "duration",
+      "description": "e.g. 10m, 1h, 1d, 1h30m (max 28d)",
+      "required": true,
+      "type": "text"
+     },
+     {
+      "name": "reason",
+      "description": "Why? (saved in the member's history)",
+      "required": false,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "untimeout",
+    "description": "Remove a member's timeout",
+    "permission": "Timeout Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member",
+      "required": true,
+      "type": "member"
+     },
+     {
+      "name": "reason",
+      "description": "Why? (saved in the member's history)",
+      "required": false,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "warn",
+    "description": "Give a member an official warning",
+    "permission": "Timeout Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member",
+      "required": true,
+      "type": "member"
+     },
+     {
+      "name": "reason",
+      "description": "Why? (saved in the member's history)",
+      "required": true,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "warnings",
+    "description": "Show a member's warnings",
+    "permission": "Timeout Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member",
+      "required": true,
+      "type": "member"
+     }
+    ]
+   },
+   {
+    "name": "history",
+    "description": "Show a member's full moderation history",
+    "permission": "Timeout Members",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member",
+      "required": true,
+      "type": "member"
+     }
+    ]
+   },
+   {
+    "name": "mod",
+    "description": "Moderator activity",
+    "permission": "Timeout Members",
+    "subcommands": [
+     {
+      "name": "history",
+      "description": "All actions done by a moderator",
+      "options": [
+       {
+        "name": "moderator",
+        "description": "Moderator",
+        "required": true,
+        "type": "member"
+       }
+      ]
+     },
+     {
+      "name": "stats",
+      "description": "A moderator's bans, kicks, warnings and timeouts",
+      "options": [
+       {
+        "name": "moderator",
+        "description": "Moderator (default: you)",
+        "required": false,
+        "type": "member"
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "lockdown",
+    "description": "Stop everyone from talking during a raid, then put it all back",
+    "permission": "Manage Channels",
+    "subcommands": [
+     {
+      "name": "start",
+      "description": "Lock this channel or the whole server",
+      "options": [
+       {
+        "name": "reason",
+        "description": "Why? (shown in the notice and the audit log)",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "scope",
+        "description": "This channel (default) or every public channel",
+        "required": false,
+        "type": "text",
+        "choices": [
+         "This channel",
+         "Whole server"
+        ]
+       },
+       {
+        "name": "announce",
+        "description": "Post a 🔒 notice in the locked channel(s) (default: yes for one channel, no for server)",
+        "required": false,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "end",
+      "description": "Unlock what Sigh locked, exactly as it was before",
+      "options": [
+       {
+        "name": "scope",
+        "description": "Everything (default) or only this channel",
+        "required": false,
+        "type": "text",
+        "choices": [
+         "Everything Sigh locked",
+         "Only this channel"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "status",
+      "description": "Show which channels are locked",
+      "options": []
+     },
+     {
+      "name": "auto",
+      "description": "Lock the server automatically when 10+ people join within 30 seconds",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ],
+      "permission": "Manage Server"
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "honeypot",
+    "description": "Trap channel: anyone who writes there is banned/kicked/timed out (stops spam bots)",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "add",
+      "description": "Make a channel a honeypot",
+      "options": [
+       {
+        "name": "channel",
+        "description": "The trap channel (e.g. #staff-trap)",
+        "required": true,
+        "type": "channel"
+       },
+       {
+        "name": "punishment",
+        "description": "What happens to whoever writes there",
+        "required": true,
+        "type": "text",
+        "choices": [
+         "Ban (also deletes their last hour of messages)",
+         "Kick",
+         "Timeout"
+        ]
+       },
+       {
+        "name": "duration",
+        "description": "Timeout length, like 10m, 1h, 1d (default 1d, max 28d)",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "warning",
+        "description": "Post a \"don't write here\" warning in the channel (default: yes)",
+        "required": false,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "remove",
+      "description": "Stop using a channel as a honeypot",
+      "options": [
+       {
+        "name": "channel",
+        "description": "The honeypot channel",
+        "required": true,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the honeypot channels",
+      "options": []
+     }
+    ],
+    "options": []
+   }
+  ]
+ },
+ {
+  "category": "Community",
+  "commands": [
+   {
+    "name": "giveaway",
+    "description": "Run giveaways: members click a button to enter, Sigh picks the winners",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "start",
+      "description": "Start a giveaway",
+      "options": [
+       {
+        "name": "prize",
+        "description": "What people can win",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "duration",
+        "description": "How long, e.g. 30m, 1h, 2d, 1w (10s to 30d)",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "winners",
+        "description": "How many winners (default 1)",
+        "required": false,
+        "type": "whole number"
+       },
+       {
+        "name": "channel",
+        "description": "Where to post (default: here)",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "description",
+        "description": "Extra text on the giveaway",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "role_required",
+        "description": "Only members with this role can enter",
+        "required": false,
+        "type": "role"
+       }
+      ]
+     },
+     {
+      "name": "end",
+      "description": "End a giveaway now and pick the winners",
+      "options": [
+       {
+        "name": "giveaway",
+        "description": "Which giveaway",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "reroll",
+      "description": "Pick new winner(s) for an ended giveaway",
+      "options": [
+       {
+        "name": "giveaway",
+        "description": "Which giveaway",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "winners",
+        "description": "How many new winners (default: same as before)",
+        "required": false,
+        "type": "whole number"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show running giveaways",
+      "options": []
+     },
+     {
+      "name": "cancel",
+      "description": "Cancel a giveaway without picking winners",
+      "options": [
+       {
+        "name": "giveaway",
+        "description": "Which giveaway",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "poll",
+    "description": "Start a Discord poll (everyone can vote right in the chat)",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "question",
+      "description": "What do you want to ask?",
+      "required": true,
+      "type": "text"
+     },
+     {
+      "name": "answers",
+      "description": "2–10 answers separated by | or , (e.g. 🍕 Pizza | 🍔 Burgers | Tacos)",
+      "required": true,
+      "type": "text"
+     },
+     {
+      "name": "duration_hours",
+      "description": "How long people can vote (default 24 h, max 768 h = 32 days)",
+      "required": false,
+      "type": "whole number"
+     },
+     {
+      "name": "multiple",
+      "description": "Let people pick more than one answer (default: no)",
+      "required": false,
+      "type": "true/false"
+     }
+    ]
+   },
+   {
+    "name": "remind",
+    "description": "Let Sigh remind you of something later",
+    "permission": "Everyone",
+    "subcommands": [
+     {
+      "name": "me",
+      "description": "Set a reminder (I'll ping you in this channel)",
+      "options": [
+       {
+        "name": "when",
+        "description": "In how long? e.g. 10m, 2h, 3d, 1w, 1h30m (max 365d)",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "text",
+        "description": "What should I remind you of?",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Your reminders in this server",
+      "options": []
+     },
+     {
+      "name": "cancel",
+      "description": "Cancel one of your reminders",
+      "options": [
+       {
+        "name": "id",
+        "description": "The reminder (pick from the list)",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "afk",
+    "description": "Mark yourself AFK — Sigh replies for you if someone mentions you",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "reason",
+      "description": "Why you're away (shown to anyone who mentions you)",
+      "required": false,
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "name": "translate",
+    "description": "Translate text with AI (only you see the result)",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "text",
+      "description": "What to translate",
+      "required": true,
+      "type": "text"
+     },
+     {
+      "name": "to",
+      "description": "Language to translate into (default: English)",
+      "required": false,
+      "type": "text"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "category": "Channels",
+  "commands": [
+   {
+    "name": "channel",
+    "description": "Change a channel: age restriction, slowmode, topic, who can see it",
+    "permission": "Manage Channels",
+    "subcommands": [
+     {
+      "name": "nsfw",
+      "description": "Mark a channel as NSFW (age-restricted)",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "sfw",
+      "description": "Mark a channel as SFW (removes the age restriction)",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "slowmode set",
+      "description": "Set the slowmode for a channel",
+      "options": [
+       {
+        "name": "delay",
+        "description": "e.g. 5s, 30s, 2m, 1h (max 6h)",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "slowmode off",
+      "description": "Turn off slowmode for a channel",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "topic set",
+      "description": "Set the channel topic (leave text empty to clear it)",
+      "options": [
+       {
+        "name": "text",
+        "description": "The new topic",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "topic remove",
+      "description": "Remove the channel topic",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "hide",
+      "description": "Hide a channel from a member or role",
+      "options": [
+       {
+        "name": "target",
+        "description": "Member or role (@everyone = hide from everyone)",
+        "required": true,
+        "type": "member or role"
+       },
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "reason",
+        "description": "Why? (shown in the audit log)",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "reveal",
+      "description": "Show a hidden channel to a member or role again",
+      "options": [
+       {
+        "name": "target",
+        "description": "Member or role",
+        "required": true,
+        "type": "member or role"
+       },
+       {
+        "name": "channel",
+        "description": "Default: this channel",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "reason",
+        "description": "Why? (shown in the audit log)",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "voicemaster",
+    "description": "Join to Create voice channels that members control themselves",
+    "permission": "Manage Channels",
+    "subcommands": [
+     {
+      "name": "setup",
+      "description": "Create the VoiceMaster category, #interface panel and Join to Create channel",
+      "options": []
+     },
+     {
+      "name": "remove",
+      "description": "Delete the VoiceMaster channels and every temporary voice channel",
+      "options": []
+     }
+    ],
+    "options": []
+   }
+  ]
+ },
+ {
+  "category": "Messages",
+  "commands": [
+   {
+    "name": "purge",
+    "description": "Delete a number of recent messages in this channel",
+    "permission": "Manage Messages",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "amount",
+      "description": "How many (1-1000)",
+      "required": true,
+      "type": "whole number"
+     },
+     {
+      "name": "user",
+      "description": "Only messages from this member",
+      "required": false,
+      "type": "member"
+     }
+    ]
+   },
+   {
+    "name": "cleanup",
+    "description": "Delete recent messages that match a filter (bots, commands, links…)",
+    "permission": "Manage Messages",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "filter",
+      "description": "What to delete",
+      "required": true,
+      "type": "text",
+      "choices": [
+       "Messages from bots",
+       "Bot commands and their replies",
+       "Messages with links",
+       "Messages with files or images",
+       "Messages from one member (pick user)",
+       "Messages containing text (fill in text)"
+      ]
+     },
+     {
+      "name": "user",
+      "description": "For the 'one member' filter",
+      "required": false,
+      "type": "member"
+     },
+     {
+      "name": "text",
+      "description": "For the 'containing text' filter",
+      "required": false,
+      "type": "text"
+     },
+     {
+      "name": "scan",
+      "description": "How many recent messages to check (default 100, max 1000)",
+      "required": false,
+      "type": "whole number"
+     }
+    ]
+   },
+   {
+    "name": "nuke",
+    "description": "Delete a channel and recreate it empty, with the same settings and permissions",
+    "permission": "Manage Channels",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "channel",
+      "description": "Which channel (default: this one)",
+      "required": false,
+      "type": "channel"
+     }
+    ]
+   },
+   {
+    "name": "snipe",
+    "description": "Show a recently deleted message in this channel",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "number",
+      "description": "1 = newest deleted, 2 = the one before, …",
+      "required": false,
+      "type": "whole number"
+     }
+    ]
+   },
+   {
+    "name": "clearsnipe",
+    "description": "Forget this channel's deleted messages so nobody can snipe them",
+    "permission": "Manage Messages",
+    "subcommands": [],
+    "options": []
+   }
+  ]
+ },
+ {
+  "category": "Auto-moderation",
+  "commands": [
+   {
+    "name": "filter",
+    "description": "Automatic filters: links, spam, scam links, bad words",
+    "permission": "Manage Messages",
+    "subcommands": [
+     {
+      "name": "links",
+      "description": "Delete messages with links",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "spam",
+      "description": "Delete spam bursts and mute the sender briefly",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "scam",
+      "description": "Delete only scam/phishing links (fake Discord, Steam, Nitro gifts…)",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "badwords",
+      "description": "Block Discord's built-in lists of swear words, sexual words and slurs",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "aimod",
+      "description": "AI moderation for harassment/threats the other filters miss (rules run first)",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "words add",
+      "description": "Block words (common spellings are blocked too)",
+      "options": [
+       {
+        "name": "words",
+        "description": "Separate with commas, e.g. word1, word2",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "words remove",
+      "description": "Unblock words",
+      "options": [
+       {
+        "name": "words",
+        "description": "Separate with commas",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "words list",
+      "description": "Show blocked words",
+      "options": []
+     },
+     {
+      "name": "words clear",
+      "description": "Remove all blocked words",
+      "options": []
+     }
+    ],
+    "options": []
+   }
+  ]
+ },
+ {
+  "category": "For everyone",
+  "commands": [
+   {
+    "name": "credits",
+    "description": "Your AI credits, your referral code and invite link",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": []
+   },
+   {
+    "name": "messages",
+    "description": "How many messages you (or someone) sent in this server",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "user",
+      "description": "Member (default: you)",
+      "required": false,
+      "type": "member"
+     }
+    ]
+   },
+   {
+    "name": "leaderboard",
+    "description": "The server's top chatters",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": []
+   },
+   {
+    "name": "serverinfo",
+    "description": "Everything about this server: icon, banner, members, roles, growth…",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": []
+   },
+   {
+    "name": "feedback",
+    "description": "Report a bug or suggest an idea to the Sigh team",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": [
+     {
+      "name": "type",
+      "description": "What is it?",
+      "required": true,
+      "type": "text",
+      "choices": [
+       "🐛 Something is broken",
+       "💡 Idea / feature wish",
+       "💬 Something else"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "rules",
+    "description": "Answer questions using the server's rules",
+    "permission": "Everyone",
+    "subcommands": [
+     {
+      "name": "set",
+      "description": "Pick the channel Sigh reads the rules from (Manage Server)",
+      "options": [
+       {
+        "name": "channel",
+        "description": "The rules channel",
+        "required": true,
+        "type": "channel"
+       }
+      ],
+      "permission": "Manage Server"
+     },
+     {
+      "name": "off",
+      "description": "Stop using a custom rules channel (Manage Server)",
+      "options": [],
+      "permission": "Manage Server"
+     },
+     {
+      "name": "ask",
+      "description": "Ask a question — Sigh answers from the rules channel",
+      "options": [
+       {
+        "name": "question",
+        "description": "e.g. can I post links here?",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "about",
+    "description": "About Sigh: servers, version, invite and support links",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": []
+   },
+   {
+    "name": "help",
+    "description": "Show every Sigh command you can use",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": []
+   },
+   {
+    "name": "ping",
+    "description": "Check that the bot is alive",
+    "permission": "Everyone",
+    "subcommands": [],
+    "options": []
+   }
+  ]
+ }
+]
