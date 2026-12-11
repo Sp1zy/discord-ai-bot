@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sigh — The all-in-one AI Discord bot</title>
-<meta name="description" content="Set up your Discord server by talking to it. Moderation, raid protection, server builder, reaction roles, giveaways, tickets and more. Free forever, Premium $4.99 once.">
+<meta name="description" content="Set up your Discord server by talking to it. Moderation, raid protection, server builder, reaction roles, giveaways, tickets and more. Free forever. Sigh Pro $39.99 a year per server, or $4.99 once at the Founder price until launch.">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Sigh — The all-in-one AI Discord bot">
-<meta property="og:description" content="Just tell your bot what you want. Free forever. Premium $4.99 once, no subscription.">
+<meta property="og:description" content="Just tell your bot what you want. Free forever. Sigh Pro $39.99 a year, no auto-billing. Founder price until launch: $4.99 once.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <!-- Set the theme before the page draws (no flash of the wrong theme) -->
@@ -368,7 +368,7 @@
   .ticks li::before { content: "✓"; color: var(--accent-text); font-weight: 800; }
 
   /* ================= PRICING ================= */
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
   .plan { display: flex; flex-direction: column; padding: 34px; }
   .plan .name { font-family: var(--font-head); font-size: 26px; font-weight: 700; line-height: 1.1; }
   .plan .for { color: var(--dim); font-size: 15px; margin-bottom: 18px; }
@@ -810,8 +810,8 @@
       </div>
       <ul class="trust">
         <li>Free forever</li>
-        <li>Premium $4.99 once</li>
-        <li>No subscription</li>
+        <li>Pro $39.99 a year</li>
+        <li>No auto-billing</li>
       </ul>
     </div>
   </div>
@@ -1015,7 +1015,7 @@
           <li><span><b>Understands meaning</b>Catches scams even when they are reworded.</span></li>
           <li><span><b>Builds your server</b>Channels and roles from one sentence.</span></li>
           <li><span><b>Asks before big actions</b>Preview first, and an Undo button.</span></li>
-          <li><span><b>Pay once</b>Premium is $4.99 one time. No subscription.</span></li>
+          <li><span><b>No auto-billing</b>Free forever. Pro is one payment a year that you renew yourself.</span></li>
         </ul>
       </div>
     </div>
@@ -1061,8 +1061,8 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">Pricing</span>
-      <h2>Free forever. <span class="accent">Pay once</span> for more.</h2>
-      <p class="lead">No subscription. No hidden fees. Buy AI credits only if you need more.</p>
+      <h2>Free forever. <span class="accent">Pro</span> if you want more.</h2>
+      <p class="lead">Nothing is billed automatically. Pro is one payment a year that you renew yourself. Buy AI credits only if you need more.</p>
     </div>
 
     <div class="plans swipe">
@@ -1082,19 +1082,33 @@
       </article>
 
       <article class="card glow plan premium">
-        <span class="ribbon">Pay once · keep forever</span>
-        <div class="name">Premium</div>
-        <div class="for">For one server, for life</div>
-        <div class="price"><span class="amount">$4.99</span><span class="per">one time</span></div>
-        <div class="small">No subscription. All future premium features included.</div>
+        <span class="ribbon">No auto-billing</span>
+        <div class="name">Sigh Pro</div>
+        <div class="for">For one server, for a year</div>
+        <div class="price"><span class="amount">$39.99</span><span class="per">/ year</span></div>
+        <div class="small">One payment. To keep it, pay again next year. We remind you a week before it ends.</div>
         <ul class="ticks">
           <li><span><strong>Everything in Free</strong></span></li>
-          <li><span><strong>1,000 AI credits</strong> included</span></li>
-          <li><span>Custom bot name, avatar &amp; personality</span></li>
+          <li><span><strong>1,000 AI credits</strong> included every year</span></li>
+          <li><span>Custom bot name, avatar, banner &amp; personality</span></li>
           <li><span>Answers from your own docs <em class="soon">(coming soon)</em></span></li>
           <li><span>Weekly summaries &amp; advanced logs <em class="soon">(coming soon)</em></span></li>
         </ul>
-        <a class="btn btn-primary" data-buy="premium" href="#faq">Get Premium</a>
+        <a class="btn btn-primary" data-buy="pro" href="#faq">Get Pro</a>
+      </article>
+
+      <article class="card plan founder">
+        <div class="name">Founder</div>
+        <div class="for">Early supporters, until launch</div>
+        <div class="price"><span class="amount">$4.99</span><span class="per">once</span></div>
+        <div class="small">Only until our public launch (end of January 2027). Founders keep it for good.</div>
+        <ul class="ticks">
+          <li><span><strong>Everything in Pro</strong>, for one server</span></li>
+          <li><span><strong>Pay once, keep it</strong>: never expires</span></li>
+          <li><span>Future premium features included</span></li>
+          <li><span>Ends at public launch</span></li>
+        </ul>
+        <a class="btn btn-ghost" data-buy="founder" href="#faq">Get Founder price</a>
       </article>
     </div>
 
@@ -1110,7 +1124,7 @@
         <div class="pack"><span class="flag">Best value</span><div class="n">5,000</div><div class="l">credits</div><div class="p">$12.99</div></div>
       </div>
     </div>
-    <p class="fineprint">1 credit = 1 AI reply past the free daily limit. Buy Premium or credits in a ticket in our Discord server (card, Apple Pay, Google Pay or Revolut). Prices in USD. Or earn free credits by inviting friends: <code>/credits</code>.</p>
+    <p class="fineprint">1 credit = 1 AI reply past the free daily limit. Buy Pro, the Founder price or credits in a ticket in our Discord server (card, Apple Pay, Google Pay or Revolut). Prices in USD. Or earn free credits by inviting friends: <code>/credits</code>.</p>
   </div>
 </section>
 
@@ -1165,15 +1179,15 @@
       </details>
       <details>
         <summary>Is it really free?</summary>
-        <div class="a">Yes. All classic tools are free forever, and every server gets <strong>free AI replies every day</strong>. You only pay if you want Premium or more AI credits.</div>
+        <div class="a">Yes. All classic tools are free forever, and every server gets <strong>free AI replies every day</strong>. You only pay if you want Pro or more AI credits.</div>
       </details>
       <details>
-        <summary>Is Premium a subscription?</summary>
-        <div class="a">No. Premium is <strong>$4.99 one time</strong> for one server. You keep it forever, including future premium features.</div>
+        <summary>Is Pro a subscription?</summary>
+        <div class="a">Not an automatic one. <strong>Sigh Pro is $39.99 per server per year</strong>, paid once. Nothing is billed automatically: a week before the year ends we send a reminder, and you renew by paying again. If you don't, your server simply goes back to the free version (custom name and look are removed, everything free keeps working). Until our public launch (end of January 2027) you can get Premium for one server for <strong>$4.99 once</strong> at the Founder price instead, and keep it forever. Everyone who already paid $4.99 keeps it.</div>
       </details>
       <details>
         <summary>What are AI credits?</summary>
-        <div class="a">AI replies cost us real money, so the free AI has a daily limit. <strong>1 credit = 1 normal AI reply.</strong> Premium includes 1,000 credits, and you can buy more any time. Credits never expire.</div>
+        <div class="a">AI replies cost us real money, so the free AI has a daily limit. <strong>1 credit = 1 normal AI reply.</strong> Pro (each year) and the Founder price include 1,000 credits, and you can buy more any time. Credits never expire.</div>
       </details>
       <details>
         <summary>What happens when the free AI runs out?</summary>
