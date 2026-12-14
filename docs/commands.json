@@ -1092,6 +1092,29 @@
      }
     ],
     "options": []
+   },
+   {
+    "name": "shield",
+    "description": "Sigh Shield: stops hacked accounts that spam the same message across channels",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "status",
+      "description": "Is Shield on, and what does it do?",
+      "options": []
+     },
+     {
+      "name": "on",
+      "description": "Turn Shield on (default)",
+      "options": []
+     },
+     {
+      "name": "off",
+      "description": "Turn Shield off",
+      "options": []
+     }
+    ],
+    "options": []
    }
   ]
  },
