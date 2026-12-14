@@ -73,8 +73,8 @@
    },
    {
     "name": "role",
-    "description": "Give or take a role",
-    "permission": "Manage Roles",
+    "description": "Give or take a role, or look one up",
+    "permission": "Everyone",
     "subcommands": [
      {
       "name": "add",
@@ -92,7 +92,8 @@
         "required": true,
         "type": "role"
        }
-      ]
+      ],
+      "permission": "Manage Roles"
      },
      {
       "name": "remove",
@@ -104,6 +105,19 @@
         "required": true,
         "type": "member"
        },
+       {
+        "name": "role",
+        "description": "Which role",
+        "required": true,
+        "type": "role"
+       }
+      ],
+      "permission": "Manage Roles"
+     },
+     {
+      "name": "info",
+      "description": "Name, ID, colour, members, permissions… for a role",
+      "options": [
        {
         "name": "role",
         "description": "Which role",
