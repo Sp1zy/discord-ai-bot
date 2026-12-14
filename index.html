@@ -376,6 +376,7 @@
   .plan .amount { font-family: var(--font-body); font-size: 52px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
   .plan .per { color: var(--muted); font-size: 16px; font-weight: 500; }
   .plan .small { color: var(--dim); font-size: 14.5px; margin-bottom: 24px; }
+  .plan .founder-countdown { color: #f5a524; font-weight: 700; margin-top: -16px; }
   .plan .ticks { padding-top: 22px; border-top: 1px solid var(--border); flex: 1; align-content: start; }
   .plan .btn { margin-top: 28px; width: 100%; }
   .plan.premium { border: 2px solid var(--accent); box-shadow: var(--glow); }
@@ -1102,6 +1103,7 @@
         <div class="for">Early supporters, until launch</div>
         <div class="price"><span class="amount">$4.99</span><span class="per">once</span></div>
         <div class="small">Only until our public launch (end of January 2027). Founders keep it for good.</div>
+        <div class="small founder-countdown" id="founderCountdown" aria-live="polite"></div>
         <ul class="ticks">
           <li><span><strong>Everything in Pro</strong>, for one server</span></li>
           <li><span><strong>Pay once, keep it</strong>: never expires</span></li>
@@ -1863,6 +1865,19 @@
       visible = e.isIntersecting;
       if (visible && !started) { started = true; playFrom(0); }
     }, { threshold: .35 }).observe(dc);
+  })();
+</script>
+
+<script>
+  /* ===== FOUNDER PRICE COUNTDOWN: days left until public launch ends the $4.99 price ===== */
+  (() => {
+    const el = document.getElementById("founderCountdown");
+    if (!el) return;
+    const FOUNDER_ENDS = Date.UTC(2027, 1, 1); // 1 Feb 2027 00:00 UTC — keep in sync with the bot's FOUNDER_ENDS
+    const days = Math.ceil((FOUNDER_ENDS - Date.now()) / 86400000);
+    if (days > 1) el.textContent = `⏳ ${days} days left at this price`;
+    else if (days === 1) el.textContent = "⏳ Last day at this price";
+    else { el.textContent = ""; el.closest(".plan.founder")?.classList.add("ended"); }
   })();
 </script>
 </body>
