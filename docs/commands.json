@@ -1533,8 +1533,8 @@
     ]
    },
    {
-    "name": "nuke",
-    "description": "Delete a channel and recreate it empty, with the same settings and permissions",
+    "name": "clearchannel",
+    "description": "Clear a channel: delete it and recreate it empty, with the same settings and permissions",
     "permission": "Manage Channels",
     "subcommands": [],
     "options": [

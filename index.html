@@ -890,7 +890,7 @@
       <article class="card glow wide">
         <div class="ic">🛡️</div>
         <h3>Moderation that stays calm</h3>
-        <p>Ban, timeout and warn with a <strong>case history</strong> for every member. <code>/purge</code>, <code>/nuke</code> and <code>/snipe</code>. Scam links are caught <strong>even when disguised</strong>, spam gets muted, and a raid <strong>locks the server</strong> by itself.</p>
+        <p>Ban, timeout and warn with a <strong>case history</strong> for every member. <code>/purge</code>, <code>/clearchannel</code> and <code>/snipe</code>. Scam links are caught <strong>even when disguised</strong>, spam gets muted, and a raid <strong>locks the server</strong> by itself.</p>
       </article>
       <article class="card glow">
         <div class="ic">💬</div>
@@ -1652,7 +1652,7 @@
       },
       {
         tab: "Moderation", em: "🛡️", mood: "peek", ms: 26000,
-        cap: "Scam links, spam, raiders. <b>/purge</b>, <b>/ban</b>, <b>/nuke</b>. I handle it. Calmly.",
+        cap: "Scam links, spam, raiders. <b>/purge</b>, <b>/ban</b>, <b>/clearchannel</b>. I handle it. Calmly.",
         async play(tok) {
           server(SERVER, BASIC, "💬・general"); topic("talk about anything"); boxIdle("#general");
           members([["Admin", [U.mia]], ["Online", [U.sigh, U.alex, U.noah, U.zoe, U.scam]]]);
@@ -1683,10 +1683,10 @@
           post(U.sigh, emb("", [`🔨 <b>Banned</b> ${men("fr33-nitro")}`, "<b>Reason:</b> scam links"], "<small>Case #14 · by Mia</small>"));
           mem.querySelector('[data-u="fr33-nitro"]')?.remove();
           await sleep(1900, tok);
-          const nuke = slash("nuke");
-          await type(tok, nuke.raw, nuke.fmt);
-          const confirm = post(U.sigh, emb("💥 Nuke #general?", ["I'll <b>delete this channel and make a fresh copy</b> with the same name, topic, category, position and permissions.", "⚠️ Every message is gone for good."], "", "red") +
-            btns([["💥 Nuke it", "red"], ["Cancel"]]) + '<div class="dm-only">👁 Only you can see this</div>', used(U.mia, "nuke"));
+          const clearCmd = slash("clearchannel");
+          await type(tok, clearCmd.raw, clearCmd.fmt);
+          const confirm = post(U.sigh, emb("🧹 Clear #general?", ["I'll <b>delete this channel and make a fresh copy</b> with the same name, topic, category, position and permissions.", "⚠️ Every message is gone for good."], "", "red") +
+            btns([["🧹 Clear channel", "red"], ["Cancel"]]) + '<div class="dm-only">👁 Only you can see this</div>', used(U.mia, "clearchannel"));
           await sleep(900, tok);
           await click(tok, confirm.querySelector(".dm-btn.red"));
           hideCursor();
@@ -1694,7 +1694,7 @@
           feed.classList.remove("flash"); void feed.offsetWidth; feed.classList.add("flash");
           feed.innerHTML = "";
           await sleep(500, tok);
-          post(U.sigh, say(`💥 Channel nuked by ${men("Mia")}.`));
+          post(U.sigh, say(`🧹 Channel cleared by ${men("Mia")}.`));
           await sleep(2600, tok);
         },
       },
