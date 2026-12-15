@@ -266,6 +266,8 @@
   [data-theme="light"] .srv-card { background: #fff; box-shadow: 0 16px 36px -18px rgba(10,10,15,.3); }
   .srv-ic { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; background: var(--surface-2); }
   .srv-card[hidden] { display: none; }
+  .srv-card { transition: opacity .45s ease, filter .45s ease; }
+  .srv-card.swap { opacity: 0; filter: blur(4px); }
   .srv-meta b { display: block; font-size: 14px; line-height: 1.2; letter-spacing: -.01em; }
   .srv-meta span { font-size: 12px; color: var(--dim); }
   .srv-ev { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); padding-top: 7px; border-top: 1px solid var(--border); }
@@ -1410,8 +1412,10 @@
       // Hero network: real servers with an icon (name + icon only). Fewer than 2 → keep just the Shield card.
       const hero = (Array.isArray(d.hero) ? d.hero : []).filter((h) => h && h.name && /^https:\/\/cdn\.discordapp\.com\//.test(h.icon || ""));
       const slots = [...document.querySelectorAll(".hero-visual .srv-card")];
-      if (hero.length >= 2) hero.slice(0, slots.length).forEach((h, n) => {
-        const el = slots[n]; el.textContent = "";
+      // Shuffle on every visit; with more servers than cards, swap one card every few seconds.
+      for (let n = hero.length - 1; n > 0; n--) { const k = Math.floor(Math.random() * (n + 1)); [hero[n], hero[k]] = [hero[k], hero[n]]; }
+      const fill = (el, h) => {
+        el.textContent = "";
         const img = Object.assign(document.createElement("img"), { className: "srv-ic", src: h.icon, alt: "", loading: "lazy", width: 38, height: 38 });
         const meta = document.createElement("div"); meta.className = "srv-meta";
         const b = document.createElement("b"); b.textContent = h.name;
@@ -1419,7 +1423,22 @@
         meta.append(b, sp);
         const ev = document.createElement("span"); ev.className = "srv-ev"; ev.innerHTML = "<i></i>Protected";
         el.append(img, meta, ev); el.hidden = false;
-      });
+      };
+      if (hero.length >= 2) {
+        const shown = hero.slice(0, slots.length), queue = hero.slice(slots.length);
+        shown.forEach((h, n) => fill(slots[n], h));
+        if (queue.length && !still) {
+          let slot = 0;
+          setInterval(() => {
+            if (document.hidden) return;
+            const k = slot % shown.length, el = slots[k], next = queue.shift();
+            queue.push(shown[k]); shown[k] = next;
+            el.classList.add("swap");
+            setTimeout(() => { fill(el, next); el.classList.remove("swap"); }, 450);
+            slot++;
+          }, 4000);
+        }
+      }
       const list = Array.isArray(d.showcase) ? d.showcase : [];
       if (list.length < SHOWCASE_MIN_SERVERS) return;
       const card = (s) => `<div class="srv">${s.icon
