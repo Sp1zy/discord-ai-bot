@@ -385,6 +385,13 @@
   .plan .ticks { padding-top: 22px; border-top: 1px solid var(--border); flex: 1; align-content: start; }
   .plan .btn { margin-top: 28px; width: 100%; }
   .plan.premium { border: 2px solid var(--accent); box-shadow: var(--glow); }
+  .founder-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 28px; margin-bottom: 16px; border: 1px solid #f5a52455; }
+  .founder-bar h3 { margin-top: 6px; }
+  .founder-bar .founder-countdown { margin: 6px 0 0; color: #f5a524; font-weight: 700; }
+  .founder-bar.ended { display: none; }
+  .plan.business .price .amount { font-size: clamp(30px, 3.4vw, 44px); white-space: nowrap; }
+  .plan.business .ribbon { position: absolute; top: 18px; right: 18px; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 4px 9px; border-radius: 7px; background: var(--bg-2); color: var(--muted); border: 1px solid var(--line, #ffffff22); }
+  @media (max-width: 760px) { .founder-bar { flex-direction: column; align-items: flex-start; } .plan.business .ribbon { position: static; align-self: flex-start; margin-bottom: 14px; } }
   .plan.premium .ribbon {
     position: absolute; top: 26px; right: 26px;
     font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
@@ -1071,22 +1078,33 @@
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">Pricing</span>
-      <h2>Free forever. <span class="accent">Pro</span> if you want more.</h2>
-      <p class="lead">Nothing is billed automatically. Pro is one payment a year that you renew yourself. Buy AI credits only if you need more.</p>
+      <h2>Protection is free. <span class="accent">Always.</span></h2>
+      <p class="lead">Every server gets Sigh Shield, the checkup and raid protection for free, because safety shouldn't depend on budget. Pay for more AI, your own brand, or tools for a staff team.</p>
+    </div>
+
+    <div class="card founder-bar founder">
+      <div>
+        <span class="eyebrow">Founder price · until launch</span>
+        <h3>Everything in Pro for one server, <span class="accent">$4.99 once</span>. Keep it forever.</h3>
+        <div class="small founder-countdown" id="founderCountdown" aria-live="polite"></div>
+      </div>
+      <a class="btn btn-primary" data-buy="founder" href="#faq">Get Founder price</a>
     </div>
 
     <div class="plans swipe">
       <article class="card plan">
         <div class="name">Free</div>
-        <div class="for">For every server</div>
+        <div class="for">Full protection, every server</div>
         <div class="price"><span class="amount">$0</span><span class="per">forever</span></div>
-        <div class="small">No card needed.</div>
+        <div class="small">No card needed. On the moment you add Sigh.</div>
         <ul class="ticks">
-          <li><span>All classic tools: welcome, roles, tickets, giveaways, polls and more</span></li>
-          <li><span>Plain-English setup</span></li>
-          <li><span>Full moderation + scam, spam &amp; raid protection</span></li>
-          <li><span><strong>Free AI replies every day</strong> (up to 30 per server)</span></li>
-          <li><span>AI server builder</span></li>
+          <li><span><strong>Sigh Shield</strong>: hacked-account guard</span></li>
+          <li><span>Scam, spam &amp; AI moderation</span></li>
+          <li><span>Raid lockdown + honeypot traps</span></li>
+          <li><span>Server checkup with one-click fixes</span></li>
+          <li><span>Every action explained, with Undo</span></li>
+          <li><span>Plain-English setup (<strong>30 free AI replies/day</strong>)</span></li>
+          <li><span>Everyday tools: welcome, roles, tickets, giveaways, polls</span></li>
         </ul>
         <a class="btn btn-ghost" data-invite href="#waitlist"><svg><use href="#discord"/></svg>Add for free</a>
       </article>
@@ -1101,25 +1119,26 @@
           <li><span><strong>Everything in Free</strong></span></li>
           <li><span><strong>1,000 AI credits</strong> included every year</span></li>
           <li><span>Custom bot name, avatar, banner &amp; personality</span></li>
+          <li><span>Weekly security summary <em class="soon">(coming soon)</em></span></li>
           <li><span>Answers from your own docs <em class="soon">(coming soon)</em></span></li>
-          <li><span>Weekly summaries &amp; advanced logs <em class="soon">(coming soon)</em></span></li>
         </ul>
         <a class="btn btn-primary" data-buy="pro" href="#faq">Get Pro</a>
       </article>
 
-      <article class="card plan founder">
-        <div class="name">Founder</div>
-        <div class="for">Early supporters, until launch</div>
-        <div class="price"><span class="amount">$4.99</span><span class="per">once</span></div>
-        <div class="small">Only until our public launch (end of January 2027). Founders keep it for good.</div>
-        <div class="small founder-countdown" id="founderCountdown" aria-live="polite"></div>
+      <article class="card plan business">
+        <span class="ribbon soon-ribbon">Coming 2027</span>
+        <div class="name">Business</div>
+        <div class="for">Creators, games &amp; paid communities</div>
+        <div class="price"><span class="amount">Early access</span></div>
+        <div class="small">We're building it with the first servers that need it. Tell us what you need and get the early price.</div>
         <ul class="ticks">
-          <li><span><strong>Everything in Pro</strong>, for one server</span></li>
-          <li><span><strong>Pay once, keep it</strong>: never expires</span></li>
-          <li><span>Future premium features included</span></li>
-          <li><span>Ends at public launch</span></li>
+          <li><span><strong>Everything in Pro</strong></span></li>
+          <li><span>Full security reports + incident timeline for every attack</span></li>
+          <li><span>Staff dashboard &amp; custom rules / allow-lists</span></li>
+          <li><span>AI support agent trained on your docs</span></li>
+          <li><span>Priority support, several servers</span></li>
         </ul>
-        <a class="btn btn-ghost" data-buy="founder" href="#faq">Get Founder price</a>
+        <a class="btn btn-ghost" data-server href="#waitlist">Get early access</a>
       </article>
     </div>
 
@@ -1190,7 +1209,7 @@
       </details>
       <details>
         <summary>Is it really free?</summary>
-        <div class="a">Yes. All classic tools are free forever, and every server gets <strong>free AI replies every day</strong>. You only pay if you want Pro or more AI credits.</div>
+        <div class="a">Yes. <strong>All protection is free forever</strong>: Sigh Shield, scam and raid protection, the checkup and every everyday tool. Every server also gets <strong>free AI replies every day</strong>. You only pay for Pro, more AI credits, or Business when it launches.</div>
       </details>
       <details>
         <summary>Is Pro a subscription?</summary>
@@ -1894,7 +1913,7 @@
     const days = Math.ceil((FOUNDER_ENDS - Date.now()) / 86400000);
     if (days > 1) el.textContent = `⏳ ${days} days left at this price`;
     else if (days === 1) el.textContent = "⏳ Last day at this price";
-    else { el.textContent = ""; el.closest(".plan.founder")?.classList.add("ended"); }
+    else { el.textContent = ""; el.closest(".founder")?.classList.add("ended"); }
   })();
 </script>
 </body>
