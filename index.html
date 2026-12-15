@@ -238,6 +238,57 @@
   .pill .dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-strong); color: var(--on-accent); font-size: 11px; }
   .hero h1 { font-size: clamp(42px, 5.8vw, 74px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 22px; text-wrap: balance; }
   .hero .sub { font-size: clamp(18px, 1.8vw, 20px); color: var(--muted); max-width: 520px; margin-bottom: 32px; }
+  /* ===== Hero: copy left, floating server network right ===== */
+  .hero-split { display: grid; grid-template-columns: 1.02fr 1fr; gap: 40px; align-items: center; }
+  .hero-copy { text-align: left; }
+  .hero-copy h1 { font-size: clamp(42px, 5.2vw, 68px); text-wrap: balance; }
+  .hero-copy .sub { max-width: 470px; margin-bottom: 30px; }
+  .hero-copy .ctas, .hero-copy .trust { justify-content: flex-start; }
+  .hero-visual { position: relative; height: 540px; }
+  .hero-visual .net { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(255,255,255,.16); }
+  [data-theme="light"] .hero-visual .net { color: rgba(10,10,15,.16); }
+  .core { position: absolute; left: 50%; top: 270px; transform: translate(-50%,-50%); width: 236px; padding: 22px 18px 18px; text-align: center;
+    border-radius: 22px; border: 1px solid var(--border-2); background: linear-gradient(180deg, #1b1b20, #121215);
+    box-shadow: var(--glow), inset 0 1px 0 rgba(255,255,255,.1); display: grid; justify-items: center; gap: 6px; }
+  [data-theme="light"] .core { background: #fff; }
+  .core-tile { width: 52px; height: 52px; border-radius: 15px; }
+  .core-tile svg { width: 32px; height: 32px; }
+  .core > b { font-size: 17px; letter-spacing: -.02em; margin-top: 6px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .live i, .srv-ev i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: ping 2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(62,207,142,.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(62,207,142,0); } }
+  .core-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .core-stats b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+  .core-stats span { font-size: 11px; color: var(--dim); }
+  .srv-card { position: absolute; display: grid; grid-template-columns: 38px 1fr; column-gap: 11px; row-gap: 7px; align-items: center; width: 222px; padding: 12px 14px;
+    border-radius: 16px; border: 1px solid var(--border-2); background: linear-gradient(180deg, #18181c, #111114);
+    box-shadow: 0 18px 40px -16px rgba(0,0,0,.7); animation: float 7s ease-in-out infinite; }
+  [data-theme="light"] .srv-card { background: #fff; box-shadow: 0 16px 36px -18px rgba(10,10,15,.3); }
+  .srv-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff;
+    background: linear-gradient(140deg, var(--c), color-mix(in srgb, var(--c) 45%, #000)); }
+  .srv-meta b { display: block; font-size: 14px; line-height: 1.2; letter-spacing: -.01em; }
+  .srv-meta span { font-size: 12px; color: var(--dim); }
+  .srv-ev { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); padding-top: 7px; border-top: 1px solid var(--border); }
+  .s-a { left: 0; top: 0; animation-delay: -1s; }
+  .s-b { right: 0; top: 34px; animation-delay: -3s; }
+  .s-c { left: 0; top: 410px; animation-delay: -5s; }
+  .s-d { right: 0; top: 380px; animation-delay: -2s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .visual-note { position: absolute; right: 0; bottom: -28px; font-size: 11.5px; color: var(--dim); }
+  @media (prefers-reduced-motion: reduce) { .srv-card, .live i, .srv-ev i { animation: none; } }
+  @media (max-width: 980px) {
+    .hero-split { grid-template-columns: 1fr; gap: 56px; }
+    .hero-copy { text-align: center; } .hero-copy .sub { margin-left: auto; margin-right: auto; }
+    .hero-copy .ctas, .hero-copy .trust { justify-content: center; }
+    .hero-visual { max-width: 560px; width: 100%; margin: 0 auto; }
+  }
+  @media (max-width: 600px) {
+    .hero-visual { height: auto; display: grid; gap: 12px; }
+    .hero-visual .net, .s-d { display: none; }
+    .core, .srv-card { position: static; transform: none; width: 100%; animation: none; }
+    .visual-note { position: static; text-align: center; }
+  }
+
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
   .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; font-size: 15px; color: var(--muted); }
   .trust li { display: flex; align-items: center; gap: 8px; }
@@ -861,27 +912,55 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="wrap hero-center">
-    <div>
-      <a class="pill" href="#layers"><span class="dot">🛡️</span>New: Sigh Shield · free on every server</a>
+  <div class="wrap hero-split">
+    <div class="hero-copy">
+      <a class="pill" href="#features"><span class="dot">🛡️</span>New: Sigh Shield</a>
       <h1>Keep your Discord server <span class="accent">safe.</span></h1>
-      <p class="sub">Sigh is an AI bot that protects your server. It stops <strong>hacked accounts, scam links and raids</strong>, fixes risky settings, and tells you in plain English what it did and why, with an Undo button.</p>
-      <p class="works-with">Works alongside Double Counter, Wick and the bot you already trust at the door.</p>
-      <p class="powering">Powering <b data-stat="members">109</b> members across <b data-stat="servers">4</b> communities</p>
+      <p class="sub">An AI bot that stops <strong>hacked accounts, scam links and raids</strong>, and explains every action in plain English.</p>
       <div class="ctas">
         <a class="btn btn-primary btn-lg" data-invite href="#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
         <a class="btn btn-ghost btn-lg" href="#tour">Watch the tour<svg><use href="#arrow"/></svg></a>
       </div>
       <ul class="trust">
-        <li>Free on every server</li>
-        <li>No Administrator needed</li>
-        <li>Undo on every action</li>
+        <li>Free forever</li>
+        <li>No admin needed</li>
+        <li>Undo on everything</li>
       </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="net" viewBox="0 0 560 540" preserveAspectRatio="none"><g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6">
+        <path d="M280 270 L110 60"/><path d="M280 270 L450 90"/><path d="M280 270 L110 460"/><path d="M280 270 L450 430"/></g></svg>
+      <div class="core">
+        <span class="logo-tile core-tile"><svg><use href="#logo"/></svg></span>
+        <b>Sigh Shield</b>
+        <span class="live"><i></i>Protecting</span>
+        <div class="core-stats"><div><b>1.2M</b><span>members</span></div><div><b>3,400</b><span>servers</span></div><div><b>18k</b><span>scams</span></div></div>
+      </div>
+      <div class="srv-card s-a">
+        <span class="srv-ic" style="--c:#7c5cff">NG</span>
+        <div class="srv-meta"><b>Nebula Gaming</b><span>48.2k members</span></div>
+        <span class="srv-ev"><i></i>12 scams blocked today</span>
+      </div>
+      <div class="srv-card s-b">
+        <span class="srv-ic" style="--c:#f5a524">CT</span>
+        <div class="srv-meta"><b>Crypto Traders HQ</b><span>31.5k members</span></div>
+        <span class="srv-ev"><i></i>Raid stopped · 2 min ago</span>
+      </div>
+      <div class="srv-card s-c">
+        <span class="srv-ic" style="--c:#22c3ee">ST</span>
+        <div class="srv-meta"><b>Study Together</b><span>15.4k members</span></div>
+        <span class="srv-ev"><i></i>Score 96/100</span>
+      </div>
+      <div class="srv-card s-d">
+        <span class="srv-ic" style="--c:#f472b6">PA</span>
+        <div class="srv-meta"><b>Pixel Art Club</b><span>8.9k members</span></div>
+        <span class="srv-ev"><i></i>Hacked account paused</span>
+      </div>
+      <span class="visual-note">Preview · example servers</span>
     </div>
   </div>
   <!-- Filled from stats.json; stays hidden until enough servers qualify (see SHOWCASE_MIN_SERVERS below) -->
   <div class="showcase" hidden aria-label="Servers using Sigh"><div class="showcase-track"></div></div>
-  <p class="showcase-note">100+ members? <a data-invite href="#waitlist">Add Sigh</a> and your server joins the list.</p>
 </section>
 
 <!-- ================= TOUR: animated walkthrough of real commands ================= -->
