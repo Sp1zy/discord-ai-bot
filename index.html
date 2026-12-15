@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sigh — AI security for everything after the join</title>
+<title>Sigh — The AI security bot for Discord</title>
 <meta name="description" content="Your verification bot checks who gets in. Sigh guards what happens next: hacked accounts, scam links, raids and risky settings, with AI that explains every action. Free on every server. No Administrator needed.">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="Sigh — AI security for everything after the join">
-<meta property="og:description" content="Hacked accounts, scam links, raids and risky settings, stopped and explained in plain English. Works alongside your verification bot. Free on every server.">
+<meta property="og:title" content="Sigh — The AI security bot for Discord">
+<meta property="og:description" content="Sigh stops hacked accounts, scam links and raids, fixes risky settings, and explains everything it does. Free on every server. No admin needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sigh.rest/">
 <meta property="og:site_name" content="Sigh">
-<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-security-1200x630.png?v=1">
+<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sigh: AI security for everything after the join">
+<meta property="og:image:alt" content="Sigh, the AI security bot for Discord">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sigh.rest/brand/assets/sigh-og-security-1200x630.png?v=1">
-<meta name="theme-color" content="#3ecf8e">
+<meta name="twitter:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta name="theme-color" content="#09090b">
 <link rel="canonical" href="https://sigh.rest/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 
@@ -38,30 +38,30 @@
 
 <style>
   /* ================= THEME ================= */
-  /* Sigh palette: security green on near-black (dark) / deep green on soft white (light). Matches the link-preview image. */
+  /* Sigh palette: glowing white on near-black (dark) / ink on soft white (light) */
   :root, [data-theme="dark"] {
-    --bg: #0b0b0c;
-    --bg-2: #0f1110;
-    --surface: #121413;
-    --surface-2: #191c1b;
+    --bg: #09090b;
+    --bg-2: #0e0e11;
+    --surface: #121215;
+    --surface-2: #19191d;
     --border: rgba(255,255,255,.08);
     --border-2: rgba(255,255,255,.15);
     --text: #f5f5f7;
     --muted: #a1a1aa;
     --dim: #71717a;
-    --accent: #3ecf8e;
-    --accent-strong: #3ecf8e;
-    --accent-text: #3ecf8e;
-    --accent-soft: rgba(62,207,142,.09);
-    --accent-line: rgba(62,207,142,.4);
-    --on-accent: #06210f;
-    --glow: 0 0 0 1px rgba(62,207,142,.35), 0 8px 28px -8px rgba(62,207,142,.55);
-    --text-glow: none;
+    --accent: #ffffff;
+    --accent-strong: #ffffff;
+    --accent-text: #ffffff;
+    --accent-soft: rgba(255,255,255,.07);
+    --accent-line: rgba(255,255,255,.35);
+    --on-accent: #0a0a0c;
+    --glow: 0 0 18px rgba(255,255,255,.35), 0 0 48px rgba(255,255,255,.14);
+    --text-glow: 0 0 22px rgba(255,255,255,.55), 0 0 2px rgba(255,255,255,.6);
     --ok: #3ecf8e;
-    --dots: rgba(255,255,255,.08);
+    --dots: rgba(255,255,255,.10);
     --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 20px 50px rgba(0,0,0,.4);
     --chat-bg: #0d0d10;
-    --nav-bg: rgba(11,11,12,.72);
+    --nav-bg: rgba(9,9,11,.72);
     color-scheme: dark;
   }
   [data-theme="light"] {
@@ -74,13 +74,13 @@
     --text: #111113;
     --muted: #52525b;
     --dim: #71717a;
-    --accent: #13985c;
-    --accent-strong: #13985c;
-    --accent-text: #0f8a52;
-    --accent-soft: rgba(19,152,92,.08);
-    --accent-line: rgba(19,152,92,.4);
+    --accent: #111113;
+    --accent-strong: #111113;
+    --accent-text: #111113;
+    --accent-soft: rgba(10,10,15,.05);
+    --accent-line: rgba(10,10,15,.28);
     --on-accent: #ffffff;
-    --glow: 0 8px 24px -8px rgba(19,152,92,.55);
+    --glow: 0 8px 24px -6px rgba(10,10,15,.35);
     --text-glow: none;
     --ok: #13985c;
     --dots: rgba(10,10,15,.10);
@@ -172,7 +172,7 @@
     width: 34px; height: 34px; border-radius: 10px; flex: none;
     display: grid; place-items: center;
     background: #ffffff; color: #0b0b0c;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 6px 18px -6px rgba(62,207,142,.6);
+    box-shadow: var(--glow);
   }
   [data-theme="light"] .logo-tile { background: #0b0b0c; color: #ffffff; box-shadow: 0 6px 16px -6px rgba(10,10,15,.45); }
   .logo-tile svg { width: 22px; height: 22px; --accent-strong: #ffffff; }
@@ -214,9 +214,9 @@
   @media (max-width: 720px) { .hero { padding-bottom: 56px; } }
   .hero::before {
     content: ""; position: absolute; left: 50%; top: -30%; width: 1100px; height: 900px; transform: translateX(-50%); z-index: -1;
-    background: radial-gradient(closest-side, rgba(62,207,142,.16), transparent 72%);
+    background: radial-gradient(closest-side, rgba(255,255,255,.08), transparent 72%);
   }
-  [data-theme="light"] .hero::before { background: radial-gradient(closest-side, rgba(19,152,92,.10), transparent 72%); }
+  [data-theme="light"] .hero::before { background: radial-gradient(closest-side, rgba(10,10,15,.05), transparent 72%); }
   .hero::after {
     content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; left: -220px; top: -160px;
     background: radial-gradient(closest-side, var(--accent-soft), transparent 75%);
@@ -860,8 +860,8 @@
   <div class="wrap hero-center">
     <div>
       <a class="pill" href="#layers"><span class="dot">🛡️</span>New: Sigh Shield · free on every server</a>
-      <h1>AI security for <span class="accent">everything after the join.</span></h1>
-      <p class="sub">Your verification bot checks <strong>who gets in</strong>. Sigh guards <strong>what happens next</strong>: hacked accounts, scam links, raids and risky settings. And it explains every action in plain English, with an Undo button.</p>
+      <h1>Keep your Discord server <span class="accent">safe.</span></h1>
+      <p class="sub">Sigh is an AI bot that protects your server. It stops <strong>hacked accounts, scam links and raids</strong>, fixes risky settings, and tells you in plain English what it did and why, with an Undo button.</p>
       <p class="works-with">Works alongside Double Counter, Wick and the bot you already trust at the door.</p>
       <p class="powering">Powering <b data-stat="members">109</b> members across <b data-stat="servers">4</b> communities</p>
       <div class="ctas">
@@ -1308,7 +1308,7 @@
     <div class="foot">
       <div>
         <a class="brand" href="#top"><span class="logo-tile"><svg><use href="#logo"/></svg></span><span data-bot-name>Sigh</span></a>
-        <p>AI security for everything after the join.</p>
+        <p>The AI security bot for Discord.</p>
       </div>
       <div>
         <h4>Product</h4>

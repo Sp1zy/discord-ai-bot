@@ -1,15 +1,15 @@
 /* Shared styles for the legal pages (terms, privacy). Colours match index.html. */
 :root, [data-theme="dark"] {
-  --bg: #0b0b0c; --surface: #121413; --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.15);
-  --text: #f5f5f7; --muted: #a1a1aa; --dim: #71717a; --accent: #3ecf8e; --on-accent: #06210f;
-  --glow: 0 0 0 1px rgba(62,207,142,.35), 0 8px 28px -8px rgba(62,207,142,.55);
+  --bg: #09090b; --surface: #121215; --border: rgba(255,255,255,.08); --border-2: rgba(255,255,255,.15);
+  --text: #f5f5f7; --muted: #a1a1aa; --dim: #71717a; --accent: #fff; --on-accent: #0a0a0c;
+  --glow: 0 0 18px rgba(255,255,255,.35), 0 0 48px rgba(255,255,255,.14);
   --text-glow: none;
-  --nav-bg: rgba(11,11,12,.72); color-scheme: dark;
+  --nav-bg: rgba(9,9,11,.8); color-scheme: dark;
 }
 [data-theme="light"] {
   --bg: #f5f5f7; --surface: #fff; --border: rgba(10,10,15,.09); --border-2: rgba(10,10,15,.16);
-  --text: #111113; --muted: #52525b; --dim: #71717a; --accent: #13985c; --on-accent: #fff;
-  --glow: 0 8px 24px -8px rgba(19,152,92,.55); --text-glow: none;
+  --text: #111113; --muted: #52525b; --dim: #71717a; --accent: #111113; --on-accent: #fff;
+  --glow: 0 8px 24px -6px rgba(10,10,15,.35); --text-glow: none;
   --nav-bg: rgba(245,245,247,.85); color-scheme: light;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,7 +32,7 @@ a { color: inherit; text-underline-offset: 3px; }
 
 header.page { padding: 56px 0 8px; }
 h1 { font-family: inherit; font-weight: 800; font-size: clamp(38px, 7vw, 56px); line-height: 1.05; letter-spacing: -0.04em; }
-h1 em { font-style: normal; color: var(--accent); }
+h1 em { font-style: normal; text-shadow: 0 0 22px rgba(255,255,255,.45); }
 .updated { color: var(--dim); font-size: 14px; margin-top: 10px; }
 
 .summary { margin: 28px 0 8px; padding: 20px 22px; border: 1px solid var(--border-2); border-radius: 16px; background: var(--surface); }
@@ -75,3 +75,4 @@ footer a:hover, footer a[aria-current] { color: var(--text); }
 
 /* Security theme (15 Dec 2026): logo tile inverts in light mode, like the homepage */
 [data-theme="light"] .logo-tile { background: #0b0b0c; color: #fff; --accent: #0b0b0c; }
+[data-theme="light"] h1 em { text-shadow: none; }
