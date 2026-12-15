@@ -155,17 +155,20 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
   /* ================= NAV ================= */
-  .topbar {
-    position: sticky; top: 0; z-index: 50;
-    background: transparent; border-bottom: 1px solid transparent;
-    transition: background-color .25s, border-color .25s, backdrop-filter .25s;
+  .topbar { position: sticky; top: 0; z-index: 50; padding: 12px 16px 0; margin-bottom: -74px; pointer-events: none; } /* overlaps the page so the glass floats over the hero */
+  .topbar .wrap, .topbar .mobile-menu { pointer-events: auto; }
+  /* Glass bar: floating, see-through, blurred. A touch more solid once you scroll. */
+  .topbar .wrap {
+    display: flex; align-items: center; gap: 36px; height: 62px; max-width: calc(var(--max) + 8px); padding: 0 12px 0 18px;
+    border-radius: 18px; border: 1px solid rgba(255,255,255,.10);
+    background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+    backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 10px 40px -12px rgba(0,0,0,.6);
+    transition: background .25s, border-color .25s, box-shadow .25s;
   }
-  .topbar.scrolled, .topbar.open {
-    background: var(--nav-bg);
-    backdrop-filter: saturate(160%) blur(16px); -webkit-backdrop-filter: saturate(160%) blur(16px);
-    border-bottom-color: var(--border);
-  }
-  .topbar .wrap { display: flex; align-items: center; gap: 36px; height: 72px; }
+  .topbar.scrolled .wrap { background: linear-gradient(180deg, rgba(20,20,24,.62), rgba(12,12,15,.55)); border-color: rgba(255,255,255,.13); }
+  [data-theme="light"] .topbar .wrap { border-color: rgba(10,10,15,.10); background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.5)); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 34px -14px rgba(10,10,15,.25); }
+  [data-theme="light"] .topbar.scrolled .wrap { background: rgba(255,255,255,.82); }
   .brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-brand); font-weight: 800; font-size: 20px; letter-spacing: -0.03em; white-space: nowrap; }
   .brand .brand-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); padding: 3px 7px; border: 1px solid var(--border-2); border-radius: 6px; }
   .logo-tile {
@@ -190,7 +193,8 @@
   @media (max-width: 980px) {
     .nav-text, .nav-sep { display: none; }
     .menu-btn { display: grid; }
-    .topbar.open .mobile-menu { display: grid; gap: 2px; padding: 8px 24px 20px; border-top: 1px solid var(--border); }
+    .topbar.open .mobile-menu { display: grid; gap: 2px; max-width: calc(var(--max) + 8px); margin: 8px auto 0; padding: 6px 18px 10px; border-radius: 18px; border: 1px solid rgba(255,255,255,.10); background: rgba(14,14,17,.78); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); box-shadow: 0 16px 40px -12px rgba(0,0,0,.6); }
+    [data-theme="light"] .topbar.open .mobile-menu { background: rgba(255,255,255,.9); border-color: rgba(10,10,15,.1); }
     .mobile-menu a { padding: 12px 4px; font-size: 16px; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--border); }
     .mobile-menu a:last-child { border-bottom: 0; }
   }
@@ -210,7 +214,7 @@
   [data-theme="light"] .icon-moon { display: block; }
 
   /* ================= HERO ================= */
-  .hero { position: relative; padding: 72px 0 80px; overflow: hidden; }
+  .hero { position: relative; padding: 146px 0 80px; overflow: hidden; }
   @media (max-width: 720px) { .hero { padding-bottom: 56px; } }
   .hero::before {
     content: ""; position: absolute; left: 50%; top: -30%; width: 1100px; height: 900px; transform: translateX(-50%); z-index: -1;
@@ -737,7 +741,7 @@
   @media (max-width: 720px) {
     body { font-size: 16px; }
     section { padding-top: 80px; }
-    .hero { padding-top: 48px; }
+    .hero { padding-top: 120px; }
     .nav-actions .btn-label-long { display: none; }
     .say-grid, .features, .steps, .compare, .two, .plans { grid-template-columns: 1fr; }
     .features .wide { grid-column: auto; }
