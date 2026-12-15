@@ -264,29 +264,23 @@
     border-radius: 16px; border: 1px solid var(--border-2); background: linear-gradient(180deg, #18181c, #111114);
     box-shadow: 0 18px 40px -16px rgba(0,0,0,.7); animation: float 7s ease-in-out infinite; }
   [data-theme="light"] .srv-card { background: #fff; box-shadow: 0 16px 36px -18px rgba(10,10,15,.3); }
-  .srv-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff;
-    background: linear-gradient(140deg, var(--c), color-mix(in srgb, var(--c) 45%, #000)); }
+  .srv-ic { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; background: var(--surface-2); }
+  .srv-card[hidden] { display: none; }
   .srv-meta b { display: block; font-size: 14px; line-height: 1.2; letter-spacing: -.01em; }
   .srv-meta span { font-size: 12px; color: var(--dim); }
   .srv-ev { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); padding-top: 7px; border-top: 1px solid var(--border); }
   .s-a { left: 0; top: 0; animation-delay: -1s; }
   .s-b { right: 0; top: 34px; animation-delay: -3s; }
-  .s-c { left: 0; top: 410px; animation-delay: -5s; }
-  .s-d { right: 0; top: 380px; animation-delay: -2s; }
+  .s-c { left: 0; top: 428px; animation-delay: -5s; }
+  .s-d { right: 0; top: 410px; animation-delay: -2s; }
   @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-  .visual-note { position: absolute; right: 0; bottom: -28px; font-size: 11.5px; color: var(--dim); }
   @media (prefers-reduced-motion: reduce) { .srv-card, .live i, .srv-ev i { animation: none; } }
+  /* Tablets and phones: text only (the network would just add scrolling) */
   @media (max-width: 980px) {
-    .hero-split { grid-template-columns: 1fr; gap: 56px; }
+    .hero-split { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
     .hero-copy { text-align: center; } .hero-copy .sub { margin-left: auto; margin-right: auto; }
     .hero-copy .ctas, .hero-copy .trust { justify-content: center; }
-    .hero-visual { max-width: 560px; width: 100%; margin: 0 auto; }
-  }
-  @media (max-width: 600px) {
-    .hero-visual { height: auto; display: grid; gap: 12px; }
-    .hero-visual .net, .s-d { display: none; }
-    .core, .srv-card { position: static; transform: none; width: 100%; animation: none; }
-    .visual-note { position: static; text-align: center; }
   }
 
   .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
@@ -934,29 +928,12 @@
         <span class="logo-tile core-tile"><svg><use href="#logo"/></svg></span>
         <b>Sigh Shield</b>
         <span class="live"><i></i>Protecting</span>
-        <div class="core-stats"><div><b>1.2M</b><span>members</span></div><div><b>3,400</b><span>servers</span></div><div><b>18k</b><span>scams</span></div></div>
+        <div class="core-stats"><div><b data-stat="servers">15</b><span>servers</span></div><div><b data-stat="members">253</b><span>members</span></div><div><b>24/7</b><span>on guard</span></div></div>
       </div>
-      <div class="srv-card s-a">
-        <span class="srv-ic" style="--c:#7c5cff">NG</span>
-        <div class="srv-meta"><b>Nebula Gaming</b><span>48.2k members</span></div>
-        <span class="srv-ev"><i></i>12 scams blocked today</span>
-      </div>
-      <div class="srv-card s-b">
-        <span class="srv-ic" style="--c:#f5a524">CT</span>
-        <div class="srv-meta"><b>Crypto Traders HQ</b><span>31.5k members</span></div>
-        <span class="srv-ev"><i></i>Raid stopped · 2 min ago</span>
-      </div>
-      <div class="srv-card s-c">
-        <span class="srv-ic" style="--c:#22c3ee">ST</span>
-        <div class="srv-meta"><b>Study Together</b><span>15.4k members</span></div>
-        <span class="srv-ev"><i></i>Score 96/100</span>
-      </div>
-      <div class="srv-card s-d">
-        <span class="srv-ic" style="--c:#f472b6">PA</span>
-        <div class="srv-meta"><b>Pixel Art Club</b><span>8.9k members</span></div>
-        <span class="srv-ev"><i></i>Hacked account paused</span>
-      </div>
-      <span class="visual-note">Preview · example servers</span>
+      <div class="srv-card s-a" hidden></div>
+      <div class="srv-card s-b" hidden></div>
+      <div class="srv-card s-c" hidden></div>
+      <div class="srv-card s-d" hidden></div>
     </div>
   </div>
   <!-- Filled from stats.json; stays hidden until enough servers qualify (see SHOWCASE_MIN_SERVERS below) -->
@@ -1430,6 +1407,19 @@
         const step = (t) => { const p = Math.min(1, (t - t0) / 1200); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
         requestAnimationFrame(step);
       }
+      // Hero network: real servers with an icon (name + icon only). Fewer than 2 → keep just the Shield card.
+      const hero = (Array.isArray(d.hero) ? d.hero : []).filter((h) => h && h.name && /^https:\/\/cdn\.discordapp\.com\//.test(h.icon || ""));
+      const slots = [...document.querySelectorAll(".hero-visual .srv-card")];
+      if (hero.length >= 2) hero.slice(0, slots.length).forEach((h, n) => {
+        const el = slots[n]; el.textContent = "";
+        const img = Object.assign(document.createElement("img"), { className: "srv-ic", src: h.icon, alt: "", loading: "lazy", width: 38, height: 38 });
+        const meta = document.createElement("div"); meta.className = "srv-meta";
+        const b = document.createElement("b"); b.textContent = h.name;
+        const sp = document.createElement("span"); sp.textContent = "Uses Sigh";
+        meta.append(b, sp);
+        const ev = document.createElement("span"); ev.className = "srv-ev"; ev.innerHTML = "<i></i>Protected";
+        el.append(img, meta, ev); el.hidden = false;
+      });
       const list = Array.isArray(d.showcase) ? d.showcase : [];
       if (list.length < SHOWCASE_MIN_SERVERS) return;
       const card = (s) => `<div class="srv">${s.icon

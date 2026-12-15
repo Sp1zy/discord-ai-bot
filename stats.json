@@ -1,7 +1,25 @@
 {
-  "servers": 10,
-  "members": 229,
-  "commands": 50,
-  "updated": "2026-12-14",
-  "showcase": []
+  "servers": 15,
+  "members": 253,
+  "commands": 51,
+  "updated": "2026-12-15",
+  "showcase": [],
+  "hero": [
+    {
+      "name": "Celestial Exchanges",
+      "icon": "https://cdn.discordapp.com/icons/1308881242757922908/93c0eb76cc0393aa2e3b51606129e08c.png?size=128"
+    },
+    {
+      "name": "The King's Man",
+      "icon": "https://cdn.discordapp.com/icons/1519154149269180456/37044b530a91456744c3e11ce056461b.png?size=128"
+    },
+    {
+      "name": "Tropa do Huntzx",
+      "icon": "https://cdn.discordapp.com/icons/1555993560053190809/55e04eb0e26e0f88c417b96d78b8d695.png?size=128"
+    },
+    {
+      "name": "Sigh Support",
+      "icon": "https://cdn.discordapp.com/icons/1579164931863875584/8abb11d16845eaab5376d1755c7711b9.png?size=128"
+    }
+  ]
 }
