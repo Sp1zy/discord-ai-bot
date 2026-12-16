@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=5">
 <style>
   /* ===== Tour page: Puff narrates, the Discord mock shows it ===== */
   .tp-hero { padding: 96px 0 22px; }
@@ -95,6 +95,19 @@
   .tp-brand .logo-tile svg { width: 21px; height: 21px; }
   .tp-stage { padding-bottom: 90px; }
   @media (max-width: 720px) { .tp-back { top: 12px; left: 12px; height: 42px; } .tp-brand { top: 12px; right: 12px; height: 42px; } }
+
+  .tp-gate { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; border-radius: var(--radius); background: color-mix(in srgb, var(--bg) 55%, transparent);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: opacity .4s ease, visibility 0s linear .4s; }
+  .tp-gate.gone { opacity: 0; visibility: hidden; }
+  .tp-gate-in { display: grid; justify-items: center; gap: 14px; }
+  .tp-start { display: inline-flex; align-items: center; gap: 16px; padding: 16px 28px 16px 16px; border: 0; border-radius: 20px; cursor: pointer; text-align: left;
+    background: var(--accent-strong); color: var(--on-accent); font: inherit; box-shadow: var(--glow); animation: ctaFloat 4.5s ease-in-out infinite; }
+  .tp-start:hover { transform: scale(1.03); }
+  .tp-play { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 20px; background: var(--on-accent); color: var(--accent-strong); padding-left: 3px; }
+  .tp-start b { display: block; font-size: 20px; letter-spacing: -.02em; }
+  .tp-start small { display: block; font-size: 13.5px; opacity: .65; font-weight: 600; }
+  .tp-quiet { border: 0; background: none; color: var(--muted); font: 600 14px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .tp-ctrl #tpSound { flex: 0 0 52px; font-size: 17px; }
 </style>
 </head>
 <body>
@@ -141,12 +154,13 @@
   <section class="wrap tp-stage" aria-label="Guided tour">
     <aside class="tp-guide">
       <div class="tp-puffbox" aria-hidden="true"><div class="tp-puff puff-art" id="tpPuff"></div><div class="tp-shadow"></div></div>
-      <div class="tp-bubble"><span class="who">Puff</span><p id="tpSay" aria-live="polite">Hi! Scroll down a little and I'll start.</p></div>
+      <div class="tp-bubble"><span class="who">Puff</span><p id="tpSay" aria-live="polite">Hi! Press <b>Start</b> and I'll show you around. Sound on, it's quicker than reading.</p></div>
       <ol class="tp-steps" id="tpSteps" aria-label="Tour chapters"></ol>
       <div class="tp-ctrl">
         <button type="button" id="tpPrev" aria-label="Previous chapter">←</button>
         <button type="button" id="tpPlay" aria-pressed="false"><span class="ico">❚❚</span><span class="lbl">Pause</span></button>
         <button type="button" id="tpNext" aria-label="Next chapter">→</button>
+        <button type="button" id="tpSound" aria-label="Turn Puff's voice off">🔊</button>
       </div>
     </aside>
     <div class="tp-screen" id="tour-app">
@@ -168,6 +182,12 @@
         <svg class="dc-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15.5 9.5-6.8 1.4 3.6 7.3-3 1.5-3.6-7.4L4.6 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
       </div>
 
+      <div class="tp-gate" id="tpGate">
+        <div class="tp-gate-in">
+          <button class="tp-start" type="button" id="tpStart"><span class="tp-play">▶</span><span><b>Start the tour</b><small>90 seconds · sound on</small></span></button>
+          <button class="tp-quiet" type="button" id="tpQuiet">Watch without sound</button>
+        </div>
+      </div>
       <div class="tp-end" id="tpEnd">
         <div class="tp-end-in">
           <span class="logo-tile" style="width:64px;height:64px;border-radius:18px"><svg style="width:40px;height:40px"><use href="#logo"/></svg></span>
@@ -400,15 +420,41 @@
     const bubble = document.getElementById("tpSay"), puffEl = document.getElementById("tpPuff");
     let mood = "";
     function face(m) { if (m && m !== mood && window.PuffDraw) { mood = m; puffEl.innerHTML = PuffDraw(m); puffEl.classList.remove("hop"); void puffEl.offsetWidth; puffEl.classList.add("hop"); } }
-    async function talk(tok, html, m) {
+    // Puff's voice: one mp3 per line in voice/ (same voice as the videos). Sound is on by default once the
+    // visitor presses Start (browsers only allow sound after a click); the speaker button turns it off.
+    let voiceOn = true, voiceLines = {}, current_audio = null;
+    const player = new Audio(); player.preload = "auto"; // one element, unlocked by the Start click (Safari/iOS need this)
+    try { voiceOn = localStorage.getItem("tourVoice") !== "off"; } catch (e) {}
+    const clipUrl = {}; // all clips (~0.5 MB) are fetched up front so each line starts instantly
+    fetch("voice/lines.json").then((r) => r.ok ? r.json() : {}).then((d) => {
+      voiceLines = d || {};
+      for (const id of Object.keys(voiceLines)) fetch(`voice/${id}.mp3`).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) clipUrl[id] = URL.createObjectURL(b); }).catch(() => {});
+    }).catch(() => {});
+    const stopVoice = () => { player.pause(); current_audio = null; };
+    const syncVoice = () => { if (!current_audio || current_audio.ended) return; (paused || document.hidden) ? current_audio.pause() : current_audio.play().catch(() => {}); };
+    document.addEventListener("visibilitychange", syncVoice);
+    async function talk(tok, html, m, id) {
       face(m);
       const plain = html.replace(/<[^>]+>/g, "");
       bubble.parentElement.classList.add("on");
+      stopVoice();
+      const clip = voiceOn && !fast && voiceLines[id];
+      if (clip) {
+        const a = player; a.src = clipUrl[id] || `voice/${id}.mp3`; current_audio = a;
+        a.play().catch(() => {});
+        const total = clip.dur * 1000; let t = 0;
+        // text types along with the voice, then a short beat
+        while (t < total) { bubble.textContent = plain.slice(0, Math.ceil(plain.length * Math.min(1, t / (total * .85)))); await sleep(60, tok); t += 60; }
+        bubble.innerHTML = html;
+        await sleep(350, tok);
+        if (current_audio === a) current_audio = null;
+        return;
+      }
       if (!fast) {
-        for (let i = 1; i <= plain.length; i += 2) { bubble.textContent = plain.slice(0, i); await sleep(22, tok); }
+        for (let i = 1; i <= plain.length; i += 2) { bubble.textContent = plain.slice(0, i); await sleep(18, tok); }
       }
       bubble.innerHTML = html;
-      await sleep(Math.min(3600, 1300 + plain.length * 26), tok);
+      await sleep(Math.min(3000, 1000 + plain.length * 22), tok);
     }
 
     // ---------- the chapters: the most useful, most impressive things, in Discord ----------
@@ -418,18 +464,18 @@
         tab: "Hacked account", em: "🛡️", ms: 31000,
         async play(tok) {
           server(SERVER, BASIC, "💬・general"); topic("talk about anything"); boxIdle("#general"); members(STAFF);
-          await talk(tok, "Hi, I'm <b>Puff</b>. Let me show you the scariest thing that happens to Discord servers.", "sigh");
+          await talk(tok, "Hi, I'm <b>Puff</b>. Let me show you the scariest thing on Discord.", "sigh", "h1");
           post(U.alex, say("gg everyone, see you tomorrow 👋"));
-          await talk(tok, "This is <b>Alex</b>. Nice guy. Tonight, someone steals his account.", "peek");
+          await talk(tok, "This is <b>Alex</b>. Tonight, someone steals his account.", "peek", "h2");
           const spam = [];
           const scam = "🎁 I'm leaving Discord, giving away my Nitro → <u>steamcommunlty-gift.com/nitro</u>";
           spam.push(post(U.alex, say(scam)));
           await sleep(500, tok);
           toast(tok, "Same message in <b>#memes</b> and <b>#events</b> · 3 channels in 4 seconds", 2600);
-          await talk(tok, "Same scam, <b>three channels, four seconds</b>. That's not Alex. That's a hacked account.", "peek");
+          await talk(tok, "Same scam, <b>three channels, four seconds</b>. That's not Alex.", "peek", "h3");
           await gone(tok, spam);
           post(U.sigh, say(`🛡️ I removed a message from ${men("Alex")}. Their account looks hacked.`));
-          await talk(tok, "So I delete every copy, <b>pause his account for an hour</b>, and DM him how to get it back.", "sigh");
+          await talk(tok, "So I delete it all, <b>pause the account</b>, and tell Alex how to fix it.", "sigh", "h4");
           server(SERVER, [...BASIC, "📋・mod-log"], "📋・mod-log"); topic("Sigh posts here"); boxIdle("#mod-log");
           feed.innerHTML = "";
           const alert = post(U.sigh, emb("🛡️ Sigh Shield stopped a possible hacked account", [
@@ -438,7 +484,7 @@
             "<b>What I did:</b> deleted 3 messages, timed out for 1 hour (case #21), sent them steps to secure their account.",
             "<b>Channels:</b> #general #memes #events",
           ], "<small>Was this a real person posting on purpose? Press Undo.</small>", "red") + btns([["↩ Undo (remove timeout)"], ["Add Sigh to another server"]]));
-          await talk(tok, "Your staff gets the <b>why</b>, with an <b>Undo</b> button. Nothing happens in the dark.", "done");
+          await talk(tok, "Your staff gets the <b>why</b>, with an <b>Undo</b> button.", "done", "h5");
           await click(tok, alert.querySelector(".dm-btn"));
           hideCursor();
           await toast(tok, "↩ Only press Undo if it really was Alex. It's your call, always.", 2200);
@@ -451,12 +497,12 @@
           server(SERVER, BASIC, "💬・general"); topic("talk about anything"); boxIdle("#general");
           members([["Admin", [U.mia]], ["Online", [U.sigh, U.alex, U.noah, U.zoe, U.scam]]]);
           post(U.noah, say("anyone up for ranked tonight?"));
-          await talk(tok, "Scam links dress up. Watch this one.", "peek");
+          await talk(tok, "Scam links dress up nicely. Watch this one.", "peek", "s1");
           const scam = post(U.scam, say("FREE NITRO 🎁 claim before it's gone → <u>disc0rd-gift.ru/claim</u>"));
-          await talk(tok, "<b>disc0rd</b> with a zero. Not Discord. A fake gift page that steals logins.", "peek");
+          await talk(tok, "<b>disc0rd</b>, spelled with a zero. That's a fake login page.", "peek", "s2");
           await gone(tok, [scam]);
           post(U.sigh, say(`🛡️ ${men("fr33-nitro")}, I removed a scam link (fake Discord gift). If your account was hacked, change your password.`));
-          await talk(tok, "Gone before most people even saw it. No one in your server clicks it.", "done");
+          await talk(tok, "Gone, before anyone clicks it.", "done", "s3");
           await sleep(600, tok);
         },
       },
@@ -465,7 +511,7 @@
         async play(tok) {
           server(SERVER, BASIC, "💬・general"); topic("talk about anything"); boxIdle("#general"); members(STAFF);
           post(U.zoe, say("quiet night huh"));
-          await talk(tok, "A raid is a lot of fake accounts joining at once to flood your server.", "peek");
+          await talk(tok, "A raid is lots of fake accounts joining at once.", "peek", "r1");
           const bots = ["xX_raid_Xx", "raid_bot_22", "spam4u", "r41d3r", "bot_8812", "join_now", "xx_spam", "raid_bot_23", "nuke_kid", "bot_8813", "free_drop", "raid_bot_24"];
           const list = [...STAFF[1][1]];
           for (const [n, name] of bots.entries()) {
@@ -474,11 +520,11 @@
             members([["Admin", [U.mia]], ["Online", list]]);
             await sleep(170, tok);
           }
-          await talk(tok, "Twelve accounts in a few seconds. I don't wait for a mod to wake up.", "peek");
+          await talk(tok, "Twelve accounts in seconds. I don't wait for a mod.", "peek", "r2");
           const alert = post(U.sigh, emb("🚨 Raid detected", ["<b>12 members joined in 30 seconds.</b> Locking the server…"], "", "red"));
           await sleep(1300, tok);
           alert.querySelector(".dm-emb").innerHTML = "<h5>🚨 Raid detected</h5><span class=\"ln\"><b>12 members joined in 30 seconds.</b></span><span class=\"ln\">🔒 Locked 9 channels. End it with <span class=\"dm-cmd\">/lockdown end</span>.</span><small>Check the newest members, then end it with /lockdown end.</small>";
-          await talk(tok, "Server <b>locked</b> in seconds. Your members are safe, your staff decides what's next.", "done");
+          await talk(tok, "Server <b>locked</b>. Your staff decides what happens next.", "done", "r3");
           await sleep(600, tok);
         },
       },
@@ -486,7 +532,7 @@
         tab: "Safety score", em: "🩺", ms: 20000,
         async play(tok) {
           server(SERVER, BASIC, "🔒・admin-chat"); topic("staff only"); boxIdle("#admin-chat"); members(STAFF);
-          await talk(tok, "Most servers are less safe than their owners think. One command shows you.", "sigh");
+          await talk(tok, "Most servers are less safe than they look. One command shows you.", "sigh", "k1");
           const c = slash("checkup");
           await type(tok, c.raw, c.fmt);
           await botTyping(tok, 1100);
@@ -496,12 +542,12 @@
             "🟡 <b>Scam link filter is off</b>",
           ], "<small>Fix only changes the things marked “Fix”. You can undo it for 30 minutes.</small>", "amber") +
             btns([["🔧 Fix 3 things", "pri"], ["📣 Share score"]]) + '<div class="dm-only">👁 Only you can see this</div>', used(U.mia, "checkup"));
-          await talk(tok, "A score out of 100, in plain English. And one button to fix it.", "peek");
+          await talk(tok, "A score out of 100, in plain English. Plus a <b>Fix</b> button.", "peek", "k2");
           await click(tok, rep.querySelector(".dm-btn.pri"));
           hideCursor();
           await botTyping(tok, 900);
           post(U.sigh, emb("🩺 Chill Corner: 92/100 · 💚 Great", [ok("Removed staff permissions from @everyone"), ok("Admin kept on 1 role, removed from 3"), ok("Scam link filter on")], "<small>Changed your mind? Undo works for 30 minutes.</small>", "green"));
-          await talk(tok, "<b>54 → 92</b> in one click. You can share the score card too.", "done");
+          await talk(tok, "<b>54 → 92</b>, in one click.", "done", "k3");
           await sleep(500, tok);
         },
       },
@@ -509,14 +555,14 @@
         tab: "Just say it", em: "💬", ms: 17000,
         async play(tok) {
           server(SERVER, BASIC, "🔒・admin-chat"); topic("staff only"); boxIdle("#admin-chat"); members(STAFF);
-          await talk(tok, "No dashboard to learn. Tell me what you want, like you'd tell a friend.", "sigh");
+          await talk(tok, "No dashboard to learn. Just tell me what you want.", "sigh", "j1");
           const ask = `@${BOT} lock everything if we get raided and slow down #memes`;
           await type(tok, ask, `${men(BOT)} lock everything if we get raided and slow down #memes`);
           post(U.mia, say(`${men(BOT)} lock everything if we get raided and slow down #memes`));
           await botTyping(tok, 1200);
           post(U.sigh, say("Done. Here's what I changed:") +
             emb("", [ok("Raid protection on: if 10+ accounts join within 30 seconds, I lock the server"), ok("Slow mode in #memes: 10 seconds")]) + btns([["↩ Undo"]]));
-          await talk(tok, "I show you exactly what changed. <b>Undo</b> is always one click away.", "done");
+          await talk(tok, "I show you what changed. <b>Undo</b> is always one click away.", "done", "j2");
           await sleep(600, tok);
         },
       },
@@ -533,7 +579,7 @@
     }
     async function playFrom(k) {
       const tok = ++run;
-      feed.innerHTML = ""; hideCursor(); toastEl.classList.remove("on"); ty.classList.remove("on"); end.classList.remove("on");
+      stopVoice(); feed.innerHTML = ""; hideCursor(); toastEl.classList.remove("on"); ty.classList.remove("on"); end.classList.remove("on");
       select(k);
       try {
         await CHAPTERS[k].play(tok);
@@ -543,7 +589,7 @@
         if (k + 1 < CHAPTERS.length) return playFrom(k + 1);
         // the end: Puff hands over to the button
         stepEls.forEach(b => b.classList.add("seen"));
-        await talk(tok, "That's me. <b>Free</b>, no admin needed. Add me and I'll take the night shift.", "done");
+        await talk(tok, "That's me. <b>Free</b>, no admin needed. Add me tonight.", "done", "e1");
         end.classList.add("on");
       } catch (e) { if (e !== STOP) console.error(e); }
     }
@@ -556,16 +602,22 @@
       playBtn.setAttribute("aria-pressed", String(v));
       playBtn.querySelector(".ico").textContent = v ? "▶" : "❚❚";
       playBtn.querySelector(".lbl").textContent = v ? "Play" : "Pause";
+      syncVoice();
     }
     playBtn.addEventListener("click", () => setPaused(!paused));
     addEventListener("keydown", e => { if (e.key === " " && !/INPUT|TEXTAREA|BUTTON|A/.test(document.activeElement.tagName)) { e.preventDefault(); setPaused(!paused); } });
     if (fast) playBtn.hidden = true;
     face("sigh");
-    let started = false;
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !started) { started = true; playFrom(0); }
-    }, { threshold: .3 }).observe(dc);
+    // Start button (gives the browser the click it needs for sound); pauses itself when scrolled away.
+    const gate = document.getElementById("tpGate"), sndBtn = document.getElementById("tpSound");
+    const syncSnd = () => { sndBtn.textContent = voiceOn ? "🔊" : "🔇"; sndBtn.setAttribute("aria-label", voiceOn ? "Turn Puff's voice off" : "Turn Puff's voice on"); };
+    syncSnd();
+    sndBtn.addEventListener("click", () => { voiceOn = !voiceOn; try { localStorage.setItem("tourVoice", voiceOn ? "on" : "off"); } catch (e) {} if (!voiceOn) stopVoice(); syncSnd(); });
+    const start = (withSound) => { voiceOn = withSound; syncSnd(); gate.classList.add("gone"); visible = true; playFrom(0); }; // the first line's play() runs inside this click, which unlocks the shared player
+    document.getElementById("tpStart").addEventListener("click", () => start(true));
+    document.getElementById("tpQuiet").addEventListener("click", () => start(false));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; syncVoice(); }, { threshold: .3 }).observe(dc);
+    if (fast) start(false);
 
   })();
 </script>

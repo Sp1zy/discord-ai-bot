@@ -875,7 +875,7 @@
   /* ================= ATTACK walkthrough ================= */
   .atk { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 36px; align-items: center; }
   .atk-steps { list-style: none; display: grid; gap: 10px; position: relative; }
-  .atk-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--border);
+  .atk-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
     cursor: pointer; transition: border-color .35s, background .35s, opacity .35s; opacity: .55; }
   .atk-steps li:hover { opacity: .85; }
   .atk-steps li.on { opacity: 1; border-color: var(--accent-line); background: var(--accent-soft); box-shadow: var(--glow); }
@@ -911,5 +911,24 @@
   .atk-btns span { font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 6px; background: var(--border-2); color: var(--text); }
   .atk-clock { position: absolute; top: 14px; right: 16px; font: 700 13px ui-monospace, "SF Mono", Menlo, monospace; color: var(--dim); }
   .atk-clock span { color: var(--text); font-size: 15px; }
-  @media (max-width: 900px) { .atk { grid-template-columns: 1fr; } .atk-screen { height: 410px; } }
+  .atk > * { min-width: 0; }
+  .atk-msg { text-overflow: ellipsis; }
+  @media (max-width: 900px) { .atk { grid-template-columns: minmax(0, 1fr); } .atk-screen { height: 410px; padding: 16px; } }
   @media (prefers-reduced-motion: reduce) { .atk *, .atk-steps li { transition: none !important; } }
+
+  /* ================= TOUR INVITE (Puff waves you to /tour/) ================= */
+  .tour-invite-sec { padding-top: 72px; }
+  .tour-invite { display: grid; grid-template-columns: 96px 1fr auto; gap: 22px; align-items: center; padding: 20px 26px 20px 20px; border-radius: 22px;
+    border: 1px solid var(--border-2); background: linear-gradient(110deg, var(--accent-soft), transparent 60%), var(--surface); color: inherit; text-decoration: none;
+    box-shadow: var(--shadow); transition: border-color .25s, transform .25s; }
+  .tour-invite:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+  .ti-puff { width: 96px; animation: loaderFloat 3s ease-in-out infinite; }
+  .ti-puff svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ti-txt { display: grid; gap: 4px; }
+  .ti-txt small { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .ti-txt b { font-size: clamp(19px, 2vw, 24px); letter-spacing: -.025em; line-height: 1.2; }
+  .ti-txt > span { color: var(--muted); font-size: 15px; }
+  .ti-go { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 20px; border-radius: 13px; background: var(--accent-strong); color: var(--on-accent); font-weight: 700; white-space: nowrap; box-shadow: var(--glow); }
+  .ti-go svg { width: 18px; height: 18px; order: 2; }
+  @media (max-width: 720px) { .tour-invite { grid-template-columns: 64px 1fr; padding: 16px; gap: 14px; } .ti-puff { width: 64px; } .ti-go { grid-column: 1 / -1; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .ti-puff { animation: none; } }
