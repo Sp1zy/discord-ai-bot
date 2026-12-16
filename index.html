@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
 <!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
@@ -81,7 +81,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a href="tour/">Tour</a>
+      <a href="tour/" data-loader-link>Tour</a>
       <a href="docs/">Docs</a>
     </nav>
     <div class="nav-actions">
@@ -103,7 +103,7 @@
     <a href="#how">How it works</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
-    <a href="tour/">Watch the tour</a>
+    <a href="tour/" data-loader-link>Watch the tour</a>
     <a href="docs/">Docs</a>
     <a data-server href="#waitlist">Support server</a>
   </nav>
@@ -120,7 +120,7 @@
       <p class="sub">An AI bot that stops <strong>hacked accounts, scam links and raids</strong>, and explains every action in plain English.</p>
       <div class="ctas">
         <a class="btn btn-primary btn-lg btn-shine" data-invite href="#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
-        <a class="btn btn-ghost btn-lg" href="tour/">Watch the tour<svg><use href="#arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="tour/" data-loader-link>Watch the tour<svg><use href="#arrow"/></svg></a>
       </div>
       <ul class="trust">
         <li>Free forever</li>
@@ -1318,6 +1318,30 @@
     if (calm || !window.Lenis || matchMedia("(pointer: coarse)").matches) return;
     const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: { offset: -84 } });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  })();
+</script>
+<script>
+  // Links marked data-loader-link: Puff's loader fades back in, then the next page opens (and shows its own loader).
+  (() => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const markup = "<div class=\"loader\" id=\"loader\" role=\"status\" aria-label=\"Loading Sigh\">\n  <div class=\"loader-in\">\n    <div class=\"loader-puff puff-art\"><svg viewBox=\"0 0 220 200\" aria-hidden=\"true\"><path class=\"pws\" d=\"M33 110q-16 10-13 30M167 110q16 10 13 30\" stroke-width=\"11\" stroke-linecap=\"round\"/><g class=\"body\"><path class=\"pwf\" d=\"M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z\"/><path class=\"pks\" d=\"M62 96q12 13 24 0M114 96q12 13 24 0\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><ellipse class=\"pkf\" cx=\"100\" cy=\"123\" rx=\"6.5\" ry=\"5.5\"/></g><g class=\"breath\" stroke-width=\"5\" stroke-linecap=\"round\"><path class=\"pws\" d=\"M170 62q10-10 21 0\"/><path class=\"pws\" d=\"M178 44q9-8 18 0\"/></g></svg></div>\n    <div class=\"loader-shadow\" aria-hidden=\"true\"></div>\n    <div class=\"loader-txt\"><span>Loading</span><b >0%</b></div>\n    <div class=\"loader-bar\" aria-hidden=\"true\"><i ></i></div>\n  </div>\n</div>";
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-loader-link]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      if (calm) { location.href = a.href; return; }
+      const wrap = document.createElement("div"); wrap.innerHTML = markup;
+      const l = wrap.firstElementChild; l.id = ""; l.classList.add("done", "leaving");
+      document.body.append(l);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        l.classList.remove("done");
+        const bar = l.querySelector(".loader-bar i"), pct = l.querySelector("b");
+        let p = 0; const t = setInterval(() => { p = Math.min(1, p + .09); bar.style.setProperty("--p", p); pct.textContent = Math.round(p * 100) + "%"; if (p >= 1) clearInterval(t); }, 40);
+      }));
+      setTimeout(() => { location.href = a.href; }, 650);
+    });
+    // coming back with the browser's Back button: don't stay stuck on the loader
+    addEventListener("pageshow", (e) => { if (e.persisted) document.querySelectorAll(".loader.leaving").forEach((l) => l.remove()); });
   })();
 </script>
 </body>

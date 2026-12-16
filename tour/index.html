@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <style>
   /* ===== Tour page: Puff narrates, the Discord mock shows it ===== */
-  .tp-hero { padding: 112px 0 22px; }
+  .tp-hero { padding: 96px 0 22px; }
   .tp-hero .eyebrow { margin-bottom: 14px; }
   .tp-hero h1 { font-size: clamp(34px, 4vw, 50px); letter-spacing: -.045em; line-height: 1.02; max-width: 760px; }
   .tp-hero p { color: var(--muted); font-size: 17px; margin-top: 10px; max-width: 560px; }
@@ -78,9 +78,38 @@
     .tp-puff { width: 120px; } .tp-steps, .tp-ctrl { grid-column: 1 / -1; } .tp-steps { grid-template-columns: repeat(5, 1fr); } .tp-steps .t { display: none; } .tp-steps button { justify-content: center; } }
   @media (max-width: 720px) { .tp-hero { padding-top: 110px; } .tp-guide { grid-template-columns: 96px 1fr; gap: 10px; } .tp-puff { width: 86px; } .tp-bubble { font-size: 15px; min-height: 110px; }
     .tp-bubble::before { left: -8px; top: 50%; transform: translateY(-50%) rotate(-45deg); } .tp-screen .dc { height: 520px; } }
+
+  /* standalone page chrome */
+  html.is-loading main, html.is-loading .tp-back, html.is-loading .tp-brand { opacity: 0; transform: translateY(56px); }
+  html.intro .tp-back, html.intro .tp-brand { transition: opacity 1s ease, transform 1.3s cubic-bezier(.16,1,.3,1); }
+  .tp-back { position: fixed; top: 18px; left: 18px; z-index: 60; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px 0 14px; border-radius: 14px;
+    color: var(--text); text-decoration: none; font: 600 15px var(--font-body); border: 1px solid var(--border-2);
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
+    box-shadow: 0 10px 30px -12px rgba(0,0,0,.6); transition: border-color .2s, transform .2s; }
+  [data-theme="light"] .tp-back { background: rgba(255,255,255,.75); box-shadow: 0 10px 30px -14px rgba(10,10,15,.25); }
+  .tp-back svg { width: 20px; height: 20px; transform: scaleX(-1); transition: transform .2s; }
+  .tp-back:hover { border-color: var(--accent-line); }
+  .tp-back:hover svg { transform: scaleX(-1) translateX(3px); }
+  .tp-brand { position: fixed; top: 18px; right: 18px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; height: 46px; font-weight: 700; letter-spacing: -.01em; color: var(--muted); }
+  .tp-brand .logo-tile { width: 34px; height: 34px; border-radius: 10px; }
+  .tp-brand .logo-tile svg { width: 21px; height: 21px; }
+  .tp-stage { padding-bottom: 90px; }
+  @media (max-width: 720px) { .tp-back { top: 12px; left: 12px; height: 42px; } .tp-brand { top: 12px; right: 12px; height: 42px; } }
 </style>
 </head>
 <body>
+<!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
+<script>document.documentElement.classList.add("is-loading");</script>
+<noscript><style>.loader{display:none}html.is-loading main,html.is-loading .topbar{opacity:1;transform:none}</style></noscript>
+<div class="loader" id="loader" role="status" aria-label="Loading Sigh">
+  <div class="loader-in">
+    <div class="loader-puff puff-art"><svg viewBox="0 0 220 200" aria-hidden="true"><path class="pws" d="M33 110q-16 10-13 30M167 110q16 10 13 30" stroke-width="11" stroke-linecap="round"/><g class="body"><path class="pwf" d="M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z"/><path class="pks" d="M62 96q12 13 24 0M114 96q12 13 24 0" stroke-width="6.5" stroke-linecap="round"/><ellipse class="pkf" cx="100" cy="123" rx="6.5" ry="5.5"/></g><g class="breath" stroke-width="5" stroke-linecap="round"><path class="pws" d="M170 62q10-10 21 0"/><path class="pws" d="M178 44q9-8 18 0"/></g></svg></div>
+    <div class="loader-shadow" aria-hidden="true"></div>
+    <div class="loader-txt"><span>Loading</span><b id="loaderPct">0%</b></div>
+    <div class="loader-bar" aria-hidden="true"><i id="loaderBar"></i></div>
+  </div>
+</div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 48 48">
     <!-- chat bubble with relaxed, closed eyes and a little breath: "sigh" -->
@@ -96,46 +125,9 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="topbar" id="topbar">
-  <div class="wrap">
-    <a class="brand" href="../" aria-label="Sigh home">
-      <span class="logo-tile"><svg><use href="#logo"/></svg></span>
-      <span class="brand-name" data-bot-name>Sigh</span>
-      <span class="brand-tag">Security</span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="../#features">Shield</a>
-      <a href="../#layers">Why Sigh</a>
-      <a href="../#how">How it works</a>
-      <a href="../#pricing">Pricing</a>
-      <a href="../#faq">FAQ</a>
-      <a href="./" aria-current="page">Tour</a>
-      <a href="../docs/">Docs</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="nav-text" data-server href="#waitlist">Support</a>
-      <span class="nav-sep" aria-hidden="true"></span>
-      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to light mode">
-        <svg class="icon-sun"><use href="#sun"/></svg>
-        <svg class="icon-moon"><use href="#moon"/></svg>
-      </button>
-      <a class="btn btn-primary btn-sm" data-invite href="#waitlist"><svg><use href="#discord"/></svg><span class="btn-label-long">Add to Discord</span><span class="btn-label-short" hidden>Add</span></a>
-      <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-    <a href="../#features">Shield</a>
-    <a href="../#layers">Why Sigh</a>
-    <a href="../#how">How it works</a>
-    <a href="../#pricing">Pricing</a>
-    <a href="../#faq">FAQ</a>
-    <a href="./" aria-current="page">Watch the tour</a>
-    <a href="../docs/">Docs</a>
-    <a data-server href="#waitlist">Support server</a>
-  </nav>
-</header>
+<!-- Standalone page: no site menu, just a way back home -->
+<a class="tp-back" href="../" data-loader-link aria-label="Back to the homepage"><svg><use href="#arrow"/></svg><span>Home</span></a>
+<span class="tp-brand"><span class="logo-tile"><svg><use href="#logo"/></svg></span>Sigh tour</span>
 
 <main>
   <section class="tp-hero">
@@ -190,12 +182,6 @@
     </div>
   </section>
 
-  <section class="tp-cta">
-    <div class="wrap" style="display:grid;justify-items:center;gap:14px">
-      <a class="btn btn-primary btn-lg btn-shine" data-invite href="../#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
-      <p>Free forever · No admin needed · <a href="../">Back to the homepage</a></p>
-    </div>
-  </section>
 </main>
 
 <script>
@@ -239,17 +225,6 @@
   });
 
 
-  // Theme toggle
-  (() => {
-    const root = document.documentElement, themeBtn = document.getElementById("themeBtn");
-    const syncLabel = () => themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-    syncLabel();
-    themeBtn.addEventListener("click", () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {} syncLabel(); });
-    const bar = document.getElementById("topbar"), btn = document.getElementById("menuBtn");
-    const onScroll = () => bar.classList.toggle("scrolled", scrollY > 8);
-    addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    btn.addEventListener("click", () => { const open = bar.classList.toggle("open"); btn.setAttribute("aria-expanded", open); });
-  })();
   // Puff drawing (same as the homepage)
   (() => {
     function draw(mood) {
@@ -596,10 +571,71 @@
 </script>
 <script src="../assets/lenis.min.js"></script>
 <script>
-  if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches && !matchMedia("(pointer: coarse)").matches) {
-    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9 });
+  // ===== Loader + heavy smooth scroll =====
+  // The bar follows real loading (fonts + images), waits at least ~1.2 s so Puff is seen, and never blocks more than 5 s.
+  (function () {
+    const root = document.documentElement, loader = document.getElementById("loader");
+    const bar = document.getElementById("loaderBar"), pct = document.getElementById("loaderPct");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t0 = performance.now(), MIN = calm ? 300 : 1200, MAX = 5000;
+    let shown = 0, target = 0.15, loaded = false, finished = false;
+    const imgs = [...document.images];
+    const update = () => {
+      const done = imgs.filter(i => i.complete).length;
+      target = Math.max(target, Math.min(0.9, 0.15 + 0.75 * (imgs.length ? done / imgs.length : 1)));
+    };
+    imgs.forEach(i => i.addEventListener("load", update, { once: true }));
+    if (document.fonts) document.fonts.ready.then(() => { target = Math.max(target, 0.6); });
+    addEventListener("load", () => { loaded = true; });
+    (function tick() {
+      const t = performance.now() - t0;
+      update();
+      if ((loaded && t > MIN) || t > MAX) target = 1;
+      else target = Math.min(target + 0.002, 0.94);
+      shown += (target - shown) * (target === 1 ? 0.22 : 0.08);
+      if (target === 1 && shown > 0.995) shown = 1;
+      bar.style.setProperty("--p", shown.toFixed(3));
+      pct.textContent = Math.round(shown * 100) + "%";
+      if (shown < 1) return requestAnimationFrame(tick);
+      if (finished) return; finished = true;
+      setTimeout(() => {
+        loader.classList.add("done");
+        root.classList.add("intro");
+        root.classList.remove("is-loading");
+        setTimeout(() => { root.classList.remove("intro"); loader.remove(); }, 1500);
+      }, 250);
+    })();
+
+    // Heavy, smooth wheel scrolling on desktop (touch keeps the phone's own scrolling).
+    if (calm || !window.Lenis || matchMedia("(pointer: coarse)").matches) return;
+    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: true });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-  }
+  })();
 </script>
+<script>
+  // Links marked data-loader-link: Puff's loader fades back in, then the next page opens (and shows its own loader).
+  (() => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const markup = "<div class=\"loader\" id=\"loader\" role=\"status\" aria-label=\"Loading Sigh\">\n  <div class=\"loader-in\">\n    <div class=\"loader-puff puff-art\"><svg viewBox=\"0 0 220 200\" aria-hidden=\"true\"><path class=\"pws\" d=\"M33 110q-16 10-13 30M167 110q16 10 13 30\" stroke-width=\"11\" stroke-linecap=\"round\"/><g class=\"body\"><path class=\"pwf\" d=\"M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z\"/><path class=\"pks\" d=\"M62 96q12 13 24 0M114 96q12 13 24 0\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><ellipse class=\"pkf\" cx=\"100\" cy=\"123\" rx=\"6.5\" ry=\"5.5\"/></g><g class=\"breath\" stroke-width=\"5\" stroke-linecap=\"round\"><path class=\"pws\" d=\"M170 62q10-10 21 0\"/><path class=\"pws\" d=\"M178 44q9-8 18 0\"/></g></svg></div>\n    <div class=\"loader-shadow\" aria-hidden=\"true\"></div>\n    <div class=\"loader-txt\"><span>Loading</span><b >0%</b></div>\n    <div class=\"loader-bar\" aria-hidden=\"true\"><i ></i></div>\n  </div>\n</div>";
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-loader-link]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      if (calm) { location.href = a.href; return; }
+      const wrap = document.createElement("div"); wrap.innerHTML = markup;
+      const l = wrap.firstElementChild; l.id = ""; l.classList.add("done", "leaving");
+      document.body.append(l);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        l.classList.remove("done");
+        const bar = l.querySelector(".loader-bar i"), pct = l.querySelector("b");
+        let p = 0; const t = setInterval(() => { p = Math.min(1, p + .09); bar.style.setProperty("--p", p); pct.textContent = Math.round(p * 100) + "%"; if (p >= 1) clearInterval(t); }, 40);
+      }));
+      setTimeout(() => { location.href = a.href; }, 650);
+    });
+    // coming back with the browser's Back button: don't stay stuck on the loader
+    addEventListener("pageshow", (e) => { if (e.persisted) document.querySelectorAll(".loader.leaving").forEach((l) => l.remove()); });
+  })();
+</script>
+
 </body>
 </html>

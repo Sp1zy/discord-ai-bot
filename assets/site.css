@@ -79,6 +79,8 @@
   .loader-bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--accent-strong); box-shadow: var(--glow);
     transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .25s ease-out; }
   .loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+  .loader.leaving { transition: opacity .35s ease, visibility 0s; } /* fading back in when you leave a page */
+  .loader.leaving.done .loader-in { transform: translateY(40px) scale(.96); }
   .loader.done .loader-in { transform: translateY(-60px) scale(.96); opacity: 0; }
   /* page glides up into place after the loader */
   html.is-loading main, html.is-loading .topbar { opacity: 0; transform: translateY(56px); }
