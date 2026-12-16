@@ -874,32 +874,40 @@
 
   /* ================= ATTACK walkthrough ================= */
   .atk { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 36px; align-items: center; }
+  .atk > * { min-width: 0; }
   .atk-steps { list-style: none; display: grid; gap: 10px; position: relative; }
   .atk-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
     cursor: pointer; transition: border-color .35s, background .35s, opacity .35s; opacity: .55; }
   .atk-steps li:hover { opacity: .85; }
-  .atk-steps li.on { opacity: 1; border-color: var(--accent-line); background: var(--accent-soft); box-shadow: var(--glow); }
+  .atk-steps li.on { opacity: 1; border-color: var(--accent-line); box-shadow: var(--glow); }
   .atk-steps li.past { opacity: .8; }
   .atk-n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: var(--surface-2); color: var(--muted); transition: background .35s, color .35s; }
   .atk-steps li.on .atk-n, .atk-steps li.past .atk-n { background: var(--accent-strong); color: var(--on-accent); }
   .atk-steps b { display: block; font-size: 17px; letter-spacing: -.01em; margin-bottom: 3px; }
   .atk-steps span:not(.atk-n) { color: var(--muted); font-size: 15px; line-height: 1.45; }
-  .atk-screen { position: relative; height: 430px; border-radius: var(--radius); border: 1px solid var(--border-2); background: var(--chat-bg); box-shadow: var(--shadow); overflow: hidden; padding: 22px; }
-  .atk-chans { display: grid; gap: 10px; margin-top: 16px; }
-  .atk-ch { border-radius: 12px; border: 1px solid var(--border); padding: 10px 14px; background: var(--surface); }
-  .atk-ch > span { font-size: 12.5px; font-weight: 700; color: var(--dim); }
-  .atk-msg { display: flex; align-items: center; gap: 9px; margin-top: 6px; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; transition: opacity .45s, transform .45s, filter .45s; }
+  /* the little screen: one column that grows as the story goes (nothing overlaps) */
+  .atk-screen { position: relative; min-height: 440px; display: flex; flex-direction: column; gap: 10px; border-radius: var(--radius); border: 1px solid var(--border-2);
+    background: var(--chat-bg); box-shadow: var(--shadow); overflow: hidden; padding: 46px 18px 18px; }
+  .atk-chans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .atk-screen, .atk-ch, .atk-msg { min-width: 0; max-width: 100%; }
+  .atk-msg > b, .atk-msg > i { flex: none; }
+  .atk-ch { border-radius: 12px; border: 1px solid var(--border); padding: 10px 14px; background: var(--surface); transition: border-color .4s, box-shadow .4s; }
+  .atk-ch-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .atk-ch-top > span { font-size: 12.5px; font-weight: 700; color: var(--dim); }
+  .atk-gone { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--ok); opacity: 0; transform: translateX(8px); transition: opacity .4s .2s, transform .4s .2s; }
+  .atk-msg { display: flex; align-items: center; gap: 9px; margin-top: 6px; max-height: 40px; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: opacity .35s, max-height .45s .15s, margin .45s .15s, filter .35s; }
   .atk-msg i { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: #fff; }
   .atk-msg b { color: var(--text); }
-  .atk-msg u { color: #f87171; }
+  .atk-msg u { color: #f87171; overflow: hidden; text-overflow: ellipsis; }
   .atk[data-step="0"] .atk-ch { border-color: rgba(237,66,69,.55); box-shadow: 0 0 0 1px rgba(237,66,69,.25), 0 0 24px -6px rgba(237,66,69,.5); }
-  .atk[data-step="1"] .atk-msg, .atk[data-step="2"] .atk-msg, .atk[data-step="3"] .atk-msg { opacity: 0; transform: translateX(24px); filter: blur(3px); }
-  .atk-badge { position: absolute; left: 22px; right: 22px; top: 314px; padding: 12px 16px; border-radius: 12px; font-weight: 600; font-size: 14.5px; border: 1px solid var(--border-2); background: var(--surface-2);
-    opacity: 0; transform: translateY(12px); transition: opacity .45s, transform .45s; }
-  .atk[data-step="2"] .atk-badge, .atk[data-step="3"] .atk-badge { opacity: 1; transform: none; }
-  .atk-alert { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-2); box-shadow: 0 -20px 50px -20px rgba(0,0,0,.6);
-    opacity: 0; transform: translateY(40px); transition: opacity .5s, transform .6s cubic-bezier(.16,1,.3,1); }
-  .atk[data-step="3"] .atk-alert { opacity: 1; transform: none; }
+  .atk:not([data-step="0"]):not(:not([data-step])) .atk-msg { opacity: 0; max-height: 0; margin-top: 0; filter: blur(3px); }
+  .atk:not([data-step="0"]):not(:not([data-step])) .atk-gone { opacity: 1; transform: none; }
+  .atk-badge, .atk-alert { max-height: 0; opacity: 0; overflow: hidden; transform: translateY(14px); transition: max-height .6s cubic-bezier(.16,1,.3,1), opacity .45s, transform .5s, padding .4s; }
+  .atk-badge { padding: 0 16px; border-radius: 12px; font-weight: 600; font-size: 14.5px; border: 1px solid var(--border-2); background: var(--surface-2); }
+  .atk[data-step="2"] .atk-badge, .atk[data-step="3"] .atk-badge { max-height: 80px; opacity: 1; transform: none; padding: 12px 16px; }
+  .atk-alert { padding: 0 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-2); }
+  .atk[data-step="3"] .atk-alert { max-height: 320px; opacity: 1; transform: none; padding: 14px 16px; }
   .atk-who { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 8px; }
   .atk-who .logo-tile { width: 26px; height: 26px; border-radius: 8px; } .atk-who .logo-tile svg { width: 16px; height: 16px; }
   .atk-who em { font-style: normal; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #5865f2; color: #fff; }
@@ -909,11 +917,9 @@
   .atk-emb b { color: var(--text); }
   .atk-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
   .atk-btns span { font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 6px; background: var(--border-2); color: var(--text); }
-  .atk-clock { position: absolute; top: 14px; right: 16px; font: 700 13px ui-monospace, "SF Mono", Menlo, monospace; color: var(--dim); }
-  .atk-clock span { color: var(--text); font-size: 15px; }
-  .atk > * { min-width: 0; }
-  .atk-msg { text-overflow: ellipsis; }
-  @media (max-width: 900px) { .atk { grid-template-columns: minmax(0, 1fr); } .atk-screen { height: 410px; padding: 16px; } }
+  .atk-clock { position: absolute; top: 14px; left: 18px; right: 18px; display: flex; justify-content: space-between; font: 700 12.5px ui-monospace, "SF Mono", Menlo, monospace; color: var(--dim); white-space: nowrap; }
+  .atk-clock span { color: var(--text); }
+  @media (max-width: 900px) { .atk { grid-template-columns: minmax(0, 1fr); } .atk-screen { padding: 44px 14px 14px; } }
   @media (prefers-reduced-motion: reduce) { .atk *, .atk-steps li { transition: none !important; } }
 
   /* ================= TOUR INVITE (Puff waves you to /tour/) ================= */
