@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css?v=1">
+<link rel="stylesheet" href="assets/v2.css?v=4">
 </head>
 <body>
 <!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
@@ -68,6 +68,11 @@
   </div>
 </header>
 
+<section class="srvs" id="used" aria-label="Servers protected by Sigh">
+  <p class="srvs-k w">Protecting <b data-stat="members">255</b> members across <b data-stat="servers">15</b> communities</p>
+  <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
+</section>
+
 <section class="tourp w"><div class="in">
   <svg class="pf" viewBox="0 0 220 200" aria-hidden="true"><path d="M33 112q-16 10-13 30" stroke="#fff" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M167 108q18 0 26-18" stroke="#fff" fill="none" stroke-width="11" stroke-linecap="round"/><path fill="#fff" d="M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z"/><path d="M62 101q12-13 24 0M114 101q12-13 24 0" stroke="#000" fill="none" stroke-width="6.5" stroke-linecap="round"/><path d="M88 119q12 12 24 0" stroke="#000" fill="none" stroke-width="5.5" stroke-linecap="round"/></svg>
   <div><h2>Rather watch <span>than read?</span></h2><p>Puff walks you through a hacked account, a scam, a raid and a safety check. 90 seconds, sound on.</p></div>
@@ -82,13 +87,52 @@
   <div class="item"><em>04</em><h3>A safety score</h3><p>/checkup rates your setup out of 100 and fixes what's risky in one click.</p></div>
 </section>
 
-<div class="used w" id="used"><span>Protecting servers like</span><div class="ic" id="usedIcons"></div><span>· <b data-stat="servers">15</b> servers · no Administrator permission needed</span></div>
+<section class="story w" id="how">
+  <div class="story-head"><p class="k">How it works</p><h2>A member's account gets stolen.<br><span>Here are the next four seconds.</span></h2></div>
+  <div class="atk" id="atk">
+    <ol class="atk-steps">
+      <li data-s="0"><em>0.4s</em><div><b>Spot it</b><span>The same message in three channels in four seconds. People don't type like that.</span></div></li>
+      <li data-s="1"><em>1.1s</em><div><b>Clean it up</b><span>Every copy is deleted, in every channel, before most people see it.</span></div></li>
+      <li data-s="2"><em>1.6s</em><div><b>Pause the account</b><span>A one hour timeout, and a DM telling the member how to get their account back.</span></div></li>
+      <li data-s="3"><em>2.3s</em><div><b>Tell your staff why</b><span>A plain-English alert with an Undo button. Nothing happens in the dark.</span></div></li>
+    </ol>
+    <div class="atk-screen" aria-hidden="true">
+      <div class="atk-ch"><div class="atk-top"><span># general</span><i class="atk-gone">removed</i></div><p class="atk-msg"><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
+      <div class="atk-ch"><div class="atk-top"><span># memes</span><i class="atk-gone">removed</i></div><p class="atk-msg"><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
+      <div class="atk-ch"><div class="atk-top"><span># events</span><i class="atk-gone">removed</i></div><p class="atk-msg"><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
+      <div class="atk-badge">Alex is timed out for 1 hour · recovery steps sent</div>
+      <div class="atk-alert"><b>Stopped a possible hacked account</b><span>Deleted 3 messages · paused for 1 hour · <u>Undo</u></span></div>
+    </div>
+  </div>
+</section>
 
+<section class="extras" aria-label="Everything else">
+  <div class="w"><p class="k">And the rest</p><h2>Everything else your server needs. <span>Free.</span></h2></div>
+  <div class="pills"><div class="pills-track">
+    <span>Tickets</span><span>Welcome messages</span><span>Auto roles</span><span>Reaction roles</span><span>Giveaways</span><span>Polls</span><span>Starboard</span><span>Temp voice channels</span><span>Leaderboards</span><span>Activity roles</span><span>Reminders</span><span>Logs</span><span>Spam filters</span><span>Honeypot traps</span><span>Lockdown</span><span>Case history</span><span>Server layout from one sentence</span><span>Translate</span>
+  </div></div>
+</section>
+
+<section class="trust w" aria-label="Why you can trust it">
+  <div class="tr"><h3>No Administrator</h3><p>29 exact permissions. You see every one on the invite screen.</p></div>
+  <div class="tr"><h3>Asks before it bans</h3><p>Bans and kicks wait for a moderator. Everything else comes with Undo.</p></div>
+  <div class="tr"><h3>Your chats stay yours</h3><p>We store as little as possible and never train AI on your messages.</p></div>
+  <div class="tr"><h3>Works with Double Counter</h3><p>It checks who gets in. Sigh watches what happens after. Run both.</p></div>
+</section>
+
+<section class="price-head w"><p class="k">Pricing</p><h2>Protection is free. <span>Pro is one payment.</span></h2></section>
 <section class="price w" id="pricing">
   <div><h3>Free<small>forever</small></h3><p>Everything above, on every server. No card, no trial.</p><a class="go line" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add for free</a></div>
   <div><h3>$19.99<small>a year, Pro</small></h3><p>1,000 AI credits a year and your own bot name, avatar and personality. One payment, no auto-billing.</p><a class="go solid" data-buy href="pricing/">Get Pro</a></div>
   <div class="founder"><div><b>Founder price: Pro for one server, $4.99 once.</b><span id="founderCountdown">Until our public launch, end of January 2027.</span></div><a class="go solid" data-buy href="pricing/">Get Founder price</a></div>
+  <p class="pay">Card · Apple Pay · Google Pay · Revolut Pay · No subscription, no auto-billing</p>
   <a class="more" href="pricing/">Full pricing, AI credits and FAQ →</a>
+</section>
+
+<section class="qa w" aria-label="Questions">
+  <details><summary>Is it really free?</summary><p>Yes. Sigh Shield, scam and raid protection, the safety checkup and every everyday tool are free on every server, forever. Pro adds more AI and your own bot name and look.</p></details>
+  <details><summary>Do I still need my verification bot?</summary><p>Keep it. Verification bots like Double Counter check people when they join. Sigh handles what happens after: hacked accounts, scam links, raids and risky settings.</p></details>
+  <details><summary>Can it mess up my server?</summary><p>Everything Sigh does on its own comes with Undo, bans and kicks wait for a moderator, and it never asks for Administrator.</p></details>
 </section>
 
 <section class="end w">
@@ -122,11 +166,28 @@
     if (!d) return;
     document.querySelectorAll("[data-stat]").forEach((el) => { const n = Number(d[el.dataset.stat]); if (Number.isFinite(n)) el.textContent = n.toLocaleString("en"); });
     const box = document.getElementById("usedIcons");
-    (d.hero || []).filter((h) => /^https:\/\/cdn\.discordapp\.com\//.test(h.icon || "")).slice(0, 6).forEach((h) => {
-      box.append(Object.assign(document.createElement("img"), { src: h.icon.replace("size=128", "size=64"), alt: h.name, title: h.name, width: 34, height: 34, loading: "lazy" }));
-    });
-    if (!box.children.length) document.getElementById("used").querySelector("span").textContent = "Protecting servers";
+    const list = (d.hero || []).filter((h) => /^https:\/\/cdn\.discordapp\.com\//.test(h.icon || ""));
+    if (!list.length) { document.getElementById("used").querySelector(".srvs-row").remove(); return; }
+    const card = (h) => { const el = document.createElement("span"); el.className = "srv";
+      el.append(Object.assign(document.createElement("img"), { src: h.icon.replace("size=128", "size=64"), alt: "", width: 40, height: 40, loading: "lazy" }));
+      const t = document.createElement("span"); t.innerHTML = "<b></b><small>Protected</small>"; t.querySelector("b").textContent = h.name; el.append(t); return el; };
+    // enough copies to fill wide screens, doubled so the loop is seamless
+    const reps = Math.max(2, Math.ceil(12 / list.length));
+    for (let k = 0; k < reps * 2; k++) list.forEach((h) => box.append(card(h)));
   }).catch(() => {});
+</script>
+<script>
+  /* How it works: steps light up in turn while on screen; click a step to jump */
+  (() => {
+    const box = document.getElementById("atk"); if (!box) return;
+    const steps = [...box.querySelectorAll(".atk-steps li")];
+    let k = -1, timer = null;
+    const show = (n) => { k = n; box.dataset.step = n; steps.forEach((li, j) => { li.classList.toggle("on", j === n); li.classList.toggle("past", j < n); }); };
+    const loop = () => { clearInterval(timer); timer = setInterval(() => show(k >= 3 ? 0 : k + 1), k === 3 ? 4000 : 2400); };
+    steps.forEach((li, j) => li.addEventListener("click", () => { show(j); loop(); }));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show(3);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (k < 0) show(0); loop(); } else clearInterval(timer); }, { threshold: .45 }).observe(box);
+  })();
 </script>
 <script src="assets/lenis.min.js"></script>
 <script>
