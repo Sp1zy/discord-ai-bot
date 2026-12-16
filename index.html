@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css?v=7">
+<link rel="stylesheet" href="assets/v2.css?v=8">
 </head>
 <body>
 <!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
@@ -43,7 +43,7 @@
 <svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--eye,#000)" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.2-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></symbol></svg>
 
-<nav aria-label="Main"><a class="logo" href="./" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="tour/" data-loader-link>Tour</a><a class="l" href="pricing/">Pricing</a><a class="l docs" href="docs/">Docs</a><a class="add" data-invite href="pricing/">Add to Discord</a></nav>
+<nav aria-label="Main"><a class="logo" href="./" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="#tour">Tour</a><a class="l" href="pricing/">Pricing</a><a class="l docs" href="docs/">Docs</a><a class="add" data-invite href="pricing/">Add to Discord</a></nav>
 <main>
 
 <header class="hero">
@@ -54,21 +54,6 @@
       <p>Sigh stops hacked accounts, scam links and raids, and tells you why. In plain English, with Undo.</p>
       <div class="acts"><a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add to Discord</a></div>
     </div>
-    <div class="stage">
-      <div class="score" id="score" aria-label="Example: /checkup raises a server's safety score from 54 to 92">
-        <div class="ring">
-          <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="trk" cx="110" cy="110" r="95"/><circle class="val" id="ringVal" cx="110" cy="110" r="95"/></svg>
-          <div class="num"><b id="ringNum">54</b><small>safety score</small></div>
-        </div>
-        <div class="checks">
-          <h4><code>/checkup</code> · your server</h4>
-          <div class="ck"><i>!</i><span>@everyone can mention everyone</span><em>Fix</em></div>
-          <div class="ck"><i>!</i><span>New members can post links</span><em>Fix</em></div>
-          <div class="ck"><i>!</i><span>No raid protection</span><em>Fix</em></div>
-          <div class="fixbar"><span class="go" id="fixBtn">Fix 3 things</span><span>Undo</span></div>
-        </div>
-      </div>
-    </div>
   </div>
 </header>
 
@@ -77,28 +62,14 @@
   <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
 </section>
 
-<section class="story w" id="how">
-  <div class="story-head"><p class="k">How it works</p><h2>A member's account gets stolen.<br><span>Here are the next four seconds.</span></h2><p class="sub">Scam links, raids and risky settings get the same treatment: caught fast, explained in plain English, with Undo.</p></div>
-  <div class="atk" id="atk">
-    <ol class="atk-steps">
-      <li data-s="0"><em>0.4s</em><div><b>Spot it</b><span>The same message in three channels in four seconds. People don't type like that.</span></div></li>
-      <li data-s="1"><em>1.1s</em><div><b>Clean it up</b><span>Every copy is deleted, in every channel, before most people see it.</span></div></li>
-      <li data-s="2"><em>1.6s</em><div><b>Pause the account</b><span>A one hour timeout, and a DM telling the member how to get their account back.</span></div></li>
-      <li data-s="3"><em>2.3s</em><div><b>Tell your staff why</b><span>A plain-English alert with an Undo button. Nothing happens in the dark.</span></div></li>
-    </ol>
-    <div class="atk-screen chat" aria-hidden="true">
-      <div class="chat-top"># general <span>· your server</span></div>
-      <div class="msgs">
-        <div class="m"><div class="av a1">M</div><div><div class="n">Maya<small>Today at 21:04</small></div><p>anyone up for ranked later?</p></div></div>
-        <div class="m"><div class="av a2">J</div><div><div class="n">Jonas<small>Today at 21:04</small></div><p>yes after dinner 🍝</p></div></div>
-        <div class="m scam"><div class="av a3">A</div><div><div class="n">Alex<small>Today at 21:05</small></div><p>🎁 free Nitro for everyone → <u>steamcommunlty-gift.com</u></p></div></div>
-        <div class="sys">🛡️ Removed from #general, #memes and #events · 0.4s</div>
-        <div class="sys pause">⏸ Alex is timed out for 1 hour · recovery steps sent</div>
-        <div class="m sigh"><div class="av"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></div><div><div class="n">Sigh<small>#mod-log</small></div><div class="cemb"><b>Stopped a possible hacked account</b>The same link in 3 channels in 4 seconds. Deleted it everywhere, paused Alex for 1 hour.<span class="bt">Undo</span></div></div></div>
-      </div>
-    </div>
+<section class="tourv w" id="tour">
+  <div class="tourv-head">
+    <p class="k">The 90-second tour</p>
+    <h2>Watch Puff show you Sigh.<br><span>90 seconds, sound on.</span></h2>
   </div>
-  <a class="tourline" href="tour/" data-loader-link><i>▶</i><span>Rather watch? <b>Puff's 90-second tour</b>, sound on</span><em>→</em></a>
+  <div class="tourv-frame">
+    <iframe id="tourFrame" src="tour/?embed=1" title="Puff's 90-second tour of Sigh" loading="lazy" allow="autoplay"></iframe>
+  </div>
 </section>
 
 <section class="extras" aria-label="Everything else">
@@ -166,35 +137,12 @@
   }).catch(() => {});
 </script>
 <script>
-  /* How it works: steps light up in turn while on screen; click a step to jump */
+  /* The tour runs inline: keep the frame as tall as its content */
   (() => {
-    const box = document.getElementById("atk"); if (!box) return;
-    const steps = [...box.querySelectorAll(".atk-steps li")];
-    let k = -1, timer = null;
-    const show = (n) => { k = n; box.dataset.step = n; steps.forEach((li, j) => { li.classList.toggle("on", j === n); li.classList.toggle("past", j < n); }); };
-    const loop = () => { clearInterval(timer); timer = setInterval(() => show(k >= 3 ? 0 : k + 1), k === 3 ? 4000 : 2400); };
-    steps.forEach((li, j) => li.addEventListener("click", () => { show(j); loop(); }));
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show(3);
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (k < 0) show(0); loop(); } else clearInterval(timer); }, { threshold: .45 }).observe(box);
-  })();
-</script>
-<script>
-  /* Hero: /checkup score 54 → fix → 92, loops while visible */
-  (() => {
-    const box = document.getElementById("score"); if (!box) return;
-    const val = document.getElementById("ringVal"), num = document.getElementById("ringNum"), btn = document.getElementById("fixBtn"), cks = [...box.querySelectorAll(".ck")];
-    const C = 597, set = (n, col) => { val.style.strokeDashoffset = C * (1 - n / 100); val.style.stroke = col; val.style.color = col;
-      const from = +num.textContent, t0 = performance.now();
-      const step = (t) => { const p = Math.min(1, (t - t0) / 1300); num.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
-    const ok = (c, y) => { c.classList.toggle("ok", y); c.querySelector("i").textContent = y ? "✓" : "!"; c.querySelector("em").textContent = y ? "Fixed" : "Fix"; };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { cks.forEach((c) => ok(c, true)); btn.textContent = "All fixed"; num.textContent = 0; return set(92, "#3ecf8e"); }
-    let timers = [], loop = null;
-    const run = () => { timers.forEach(clearTimeout); cks.forEach((c) => ok(c, false)); btn.textContent = "Fix 3 things"; set(54, "#f5a524");
-      timers = [setTimeout(() => { btn.classList.add("press"); setTimeout(() => btn.classList.remove("press"), 200); }, 2400),
-        ...cks.map((c, k) => setTimeout(() => ok(c, true), 2700 + k * 350)),
-        setTimeout(() => { btn.textContent = "All fixed"; set(92, "#3ecf8e"); }, 3700)]; };
-    num.textContent = 0;
-    new IntersectionObserver(([e]) => { clearInterval(loop); if (e.isIntersecting) { run(); loop = setInterval(run, 8500); } }, { threshold: .3 }).observe(box);
+    const f = document.getElementById("tourFrame"); if (!f) return;
+    const fit = () => { try { const d = f.contentDocument; if (d && d.body) { const m = d.querySelector("main"); f.style.height = Math.ceil((m || d.body).getBoundingClientRect().height) + 24 + "px"; } } catch {} };
+    f.addEventListener("load", () => { fit(); try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch {} });
+    addEventListener("resize", fit);
   })();
 </script>
 <script src="assets/lenis.min.js"></script>
