@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css?v=4">
+<link rel="stylesheet" href="assets/v2.css?v=5">
 </head>
 <body>
 <!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
@@ -43,7 +43,7 @@
 <svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--eye,#000)" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.2-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></symbol></svg>
 
-<nav aria-label="Main"><a class="logo" href="./" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="tour/" data-loader-link>Tour</a><a class="l" href="pricing/">Pricing</a><a class="l docs" href="docs/">Docs</a><a class="add" data-invite href="pricing/">Add to Discord</a></nav>
+<nav aria-label="Main"><a class="logo" href="./" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="tour/" data-loader-link>Tour</a><a class="l" href="pricing/">Pricing</a><a class="l docs" href="docs/">Docs</a><a class="add glow" data-invite href="pricing/">Add to Discord</a></nav>
 <main>
 
 <header class="hero">
@@ -52,16 +52,20 @@
     <h1>Keep your Discord<br>server <span>safe.</span></h1>
     <div class="row">
       <p>Sigh stops hacked accounts, scam links and raids, and tells you why. In plain English, with Undo.</p>
-      <div class="acts"><a class="btn" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add to Discord</a></div>
+      <div class="acts"><a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add to Discord</a></div>
     </div>
     <div class="stage">
-      <div class="alert">
-        <div class="who"><i><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></i><b>Sigh</b> · #mod-log<em>● just now</em></div>
-        <div class="emb">
-          <h4>Stopped a possible hacked account</h4>
-          <span><b>Why</b> — the same message in 3 channels within 4 seconds.</span>
-          <span><b>What I did</b> — deleted 3 messages, paused the account for 1 hour, sent recovery steps.</span>
-          <div class="bts"><span>Undo</span><span>Add Sigh to another server</span></div>
+      <div class="score" id="score" aria-label="Example: /checkup raises a server's safety score from 54 to 92">
+        <div class="ring">
+          <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="trk" cx="110" cy="110" r="95"/><circle class="val" id="ringVal" cx="110" cy="110" r="95"/></svg>
+          <div class="num"><b id="ringNum">54</b><small>safety score</small></div>
+        </div>
+        <div class="checks">
+          <h4><code>/checkup</code> · your server</h4>
+          <div class="ck"><i>!</i><span>@everyone can mention everyone</span><em>Fix</em></div>
+          <div class="ck"><i>!</i><span>New members can post links</span><em>Fix</em></div>
+          <div class="ck"><i>!</i><span>No raid protection</span><em>Fix</em></div>
+          <div class="fixbar"><span class="go" id="fixBtn">Fix 3 things</span><span>Undo</span></div>
         </div>
       </div>
     </div>
@@ -96,12 +100,16 @@
       <li data-s="2"><em>1.6s</em><div><b>Pause the account</b><span>A one hour timeout, and a DM telling the member how to get their account back.</span></div></li>
       <li data-s="3"><em>2.3s</em><div><b>Tell your staff why</b><span>A plain-English alert with an Undo button. Nothing happens in the dark.</span></div></li>
     </ol>
-    <div class="atk-screen" aria-hidden="true">
-      <div class="atk-ch"><div class="atk-top"><span># general</span><i class="atk-gone">removed</i></div><p class="atk-msg"><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
-      <div class="atk-ch"><div class="atk-top"><span># memes</span><i class="atk-gone">removed</i></div><p class="atk-msg"><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
-      <div class="atk-ch"><div class="atk-top"><span># events</span><i class="atk-gone">removed</i></div><p class="atk-msg"><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
-      <div class="atk-badge">Alex is timed out for 1 hour · recovery steps sent</div>
-      <div class="atk-alert"><b>Stopped a possible hacked account</b><span>Deleted 3 messages · paused for 1 hour · <u>Undo</u></span></div>
+    <div class="atk-screen chat" aria-hidden="true">
+      <div class="chat-top"># general <span>· your server</span></div>
+      <div class="msgs">
+        <div class="m"><div class="av a1">M</div><div><div class="n">Maya<small>Today at 21:04</small></div><p>anyone up for ranked later?</p></div></div>
+        <div class="m"><div class="av a2">J</div><div><div class="n">Jonas<small>Today at 21:04</small></div><p>yes after dinner 🍝</p></div></div>
+        <div class="m scam"><div class="av a3">A</div><div><div class="n">Alex<small>Today at 21:05</small></div><p>🎁 free Nitro for everyone → <u>steamcommunlty-gift.com</u></p></div></div>
+        <div class="sys">🛡️ Removed from #general, #memes and #events · 0.4s</div>
+        <div class="sys pause">⏸ Alex is timed out for 1 hour · recovery steps sent</div>
+        <div class="m sigh"><div class="av"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></div><div><div class="n">Sigh<small>#mod-log</small></div><div class="cemb"><b>Stopped a possible hacked account</b>The same link in 3 channels in 4 seconds. Deleted it everywhere, paused Alex for 1 hour.<span class="bt">Undo</span></div></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -123,8 +131,8 @@
 <section class="price-head w"><p class="k">Pricing</p><h2>Protection is free. <span>Pro is one payment.</span></h2></section>
 <section class="price w" id="pricing">
   <div><h3>Free<small>forever</small></h3><p>Everything above, on every server. No card, no trial.</p><a class="go line" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add for free</a></div>
-  <div><h3>$19.99<small>a year, Pro</small></h3><p>1,000 AI credits a year and your own bot name, avatar and personality. One payment, no auto-billing.</p><a class="go solid" data-buy href="pricing/">Get Pro</a></div>
-  <div class="founder"><div><b>Founder price: Pro for one server, $4.99 once.</b><span id="founderCountdown">Until our public launch, end of January 2027.</span></div><a class="go solid" data-buy href="pricing/">Get Founder price</a></div>
+  <div><h3>$19.99<small>a year, Pro</small></h3><p>1,000 AI credits a year and your own bot name, avatar and personality. One payment, no auto-billing.</p><a class="go solid glow" data-buy href="pricing/">Get Pro</a></div>
+  <div class="founder"><div><b>Founder price: Pro for one server, $4.99 once.</b><span id="founderCountdown">Until our public launch, end of January 2027.</span></div><a class="go solid glow" data-buy href="pricing/">Get Founder price</a></div>
   <p class="pay">Card · Apple Pay · Google Pay · Revolut Pay · No subscription, no auto-billing</p>
   <a class="more" href="pricing/">Full pricing, AI credits and FAQ →</a>
 </section>
@@ -137,7 +145,7 @@
 
 <section class="end w">
   <h2>Sleep through<br>the next raid.</h2>
-  <a class="btn" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add Sigh to Discord</a>
+  <a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add Sigh to Discord</a>
 </section>
 </main>
 <footer class="w"><span>© <span id="year">2026</span> Sigh</span><a href="pricing/">Pricing</a><a href="docs/">Docs</a><a data-server href="https://discord.gg/AewDEmvzEK">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></footer>
@@ -187,6 +195,25 @@
     steps.forEach((li, j) => li.addEventListener("click", () => { show(j); loop(); }));
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show(3);
     new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (k < 0) show(0); loop(); } else clearInterval(timer); }, { threshold: .45 }).observe(box);
+  })();
+</script>
+<script>
+  /* Hero: /checkup score 54 → fix → 92, loops while visible */
+  (() => {
+    const box = document.getElementById("score"); if (!box) return;
+    const val = document.getElementById("ringVal"), num = document.getElementById("ringNum"), btn = document.getElementById("fixBtn"), cks = [...box.querySelectorAll(".ck")];
+    const C = 597, set = (n, col) => { val.style.strokeDashoffset = C * (1 - n / 100); val.style.stroke = col; val.style.color = col;
+      const from = +num.textContent, t0 = performance.now();
+      const step = (t) => { const p = Math.min(1, (t - t0) / 1300); num.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    const ok = (c, y) => { c.classList.toggle("ok", y); c.querySelector("i").textContent = y ? "✓" : "!"; c.querySelector("em").textContent = y ? "Fixed" : "Fix"; };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { cks.forEach((c) => ok(c, true)); btn.textContent = "All fixed"; num.textContent = 0; return set(92, "#3ecf8e"); }
+    let timers = [], loop = null;
+    const run = () => { timers.forEach(clearTimeout); cks.forEach((c) => ok(c, false)); btn.textContent = "Fix 3 things"; set(54, "#f5a524");
+      timers = [setTimeout(() => { btn.classList.add("press"); setTimeout(() => btn.classList.remove("press"), 200); }, 2400),
+        ...cks.map((c, k) => setTimeout(() => ok(c, true), 2700 + k * 350)),
+        setTimeout(() => { btn.textContent = "All fixed"; set(92, "#3ecf8e"); }, 3700)]; };
+    num.textContent = 0;
+    new IntersectionObserver(([e]) => { clearInterval(loop); if (e.isIntersecting) { run(); loop = setInterval(run, 8500); } }, { threshold: .3 }).observe(box);
   })();
 </script>
 <script src="assets/lenis.min.js"></script>
