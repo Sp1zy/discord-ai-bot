@@ -435,7 +435,7 @@
     const clipUrl = {}; // all clips (~0.5 MB) are fetched up front so each line starts instantly
     fetch("voice/lines.json").then((r) => r.ok ? r.json() : {}).then((d) => {
       voiceLines = d || {};
-      for (const id of Object.keys(voiceLines)) fetch(`voice/${id}.mp3`).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) clipUrl[id] = URL.createObjectURL(b); }).catch(() => {});
+      for (const id of Object.keys(voiceLines)) fetch(`voice/${id}.mp3?v=2`).then((r) => r.ok ? r.blob() : null).then((b) => { if (b) clipUrl[id] = URL.createObjectURL(b); }).catch(() => {});
     }).catch(() => {});
     const stopVoice = () => { player.pause(); current_audio = null; };
     const syncVoice = () => { if (!current_audio || current_audio.ended) return; (paused || document.hidden) ? current_audio.pause() : current_audio.play().catch(() => {}); };
@@ -447,7 +447,7 @@
       stopVoice();
       const clip = voiceOn && !fast && voiceLines[id];
       if (clip) {
-        const a = player; a.src = clipUrl[id] || `voice/${id}.mp3`; current_audio = a;
+        const a = player; a.src = clipUrl[id] || `voice/${id}.mp3?v=2`; current_audio = a;
         a.play().catch(() => {});
         const total = clip.dur * 1000; let t = 0;
         // text types along with the voice, then a short beat
@@ -509,7 +509,7 @@
           await talk(tok, "<b>disc0rd</b>, spelled with a zero. That's a fake login page.", "peek", "s2");
           await gone(tok, [scam]);
           post(U.sigh, say(`🛡️ ${men("fr33-nitro")}, I removed a scam link (fake Discord gift). If your account was hacked, change your password.`));
-          await talk(tok, "Gone, before anyone clicks it.", "done", "s3");
+          await talk(tok, "Deleted, before anyone clicks it.", "done", "s3");
           await sleep(600, tok);
         },
       },
