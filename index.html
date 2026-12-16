@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css?v=5">
+<link rel="stylesheet" href="assets/v2.css?v=7">
 </head>
 <body>
 <!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
@@ -43,7 +43,7 @@
 <svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--eye,#000)" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.2-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></symbol></svg>
 
-<nav aria-label="Main"><a class="logo" href="./" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="tour/" data-loader-link>Tour</a><a class="l" href="pricing/">Pricing</a><a class="l docs" href="docs/">Docs</a><a class="add glow" data-invite href="pricing/">Add to Discord</a></nav>
+<nav aria-label="Main"><a class="logo" href="./" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="tour/" data-loader-link>Tour</a><a class="l" href="pricing/">Pricing</a><a class="l docs" href="docs/">Docs</a><a class="add" data-invite href="pricing/">Add to Discord</a></nav>
 <main>
 
 <header class="hero">
@@ -77,22 +77,8 @@
   <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
 </section>
 
-<section class="tourp w"><div class="in">
-  <svg class="pf" viewBox="0 0 220 200" aria-hidden="true"><path d="M33 112q-16 10-13 30" stroke="#fff" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M167 108q18 0 26-18" stroke="#fff" fill="none" stroke-width="11" stroke-linecap="round"/><path fill="#fff" d="M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z"/><path d="M62 101q12-13 24 0M114 101q12-13 24 0" stroke="#000" fill="none" stroke-width="6.5" stroke-linecap="round"/><path d="M88 119q12 12 24 0" stroke="#000" fill="none" stroke-width="5.5" stroke-linecap="round"/></svg>
-  <div><h2>Rather watch <span>than read?</span></h2><p>Puff walks you through a hacked account, a scam, a raid and a safety check. 90 seconds, sound on.</p></div>
-  <a class="play" href="tour/" data-loader-link><i>▶</i>Watch the tour</a>
-</div></section>
-
-<section class="does w">
-  <p class="k">What it does</p>
-  <div class="item"><em>01</em><h3>Hacked accounts</h3><p>Same scam in every channel? Deleted everywhere, account paused, owner told how to recover it.</p></div>
-  <div class="item"><em>02</em><h3>Scam links</h3><p>Fake Nitro, fake Steam, "disc0rd". Gone before anyone clicks.</p></div>
-  <div class="item"><em>03</em><h3>Raids</h3><p>Dozens of fake joins at once. The server locks itself until your staff says otherwise.</p></div>
-  <div class="item"><em>04</em><h3>A safety score</h3><p>/checkup rates your setup out of 100 and fixes what's risky in one click.</p></div>
-</section>
-
 <section class="story w" id="how">
-  <div class="story-head"><p class="k">How it works</p><h2>A member's account gets stolen.<br><span>Here are the next four seconds.</span></h2></div>
+  <div class="story-head"><p class="k">How it works</p><h2>A member's account gets stolen.<br><span>Here are the next four seconds.</span></h2><p class="sub">Scam links, raids and risky settings get the same treatment: caught fast, explained in plain English, with Undo.</p></div>
   <div class="atk" id="atk">
     <ol class="atk-steps">
       <li data-s="0"><em>0.4s</em><div><b>Spot it</b><span>The same message in three channels in four seconds. People don't type like that.</span></div></li>
@@ -112,6 +98,7 @@
       </div>
     </div>
   </div>
+  <a class="tourline" href="tour/" data-loader-link><i>▶</i><span>Rather watch? <b>Puff's 90-second tour</b>, sound on</span><em>→</em></a>
 </section>
 
 <section class="extras" aria-label="Everything else">
@@ -125,22 +112,16 @@
   <div class="tr"><h3>No Administrator</h3><p>29 exact permissions. You see every one on the invite screen.</p></div>
   <div class="tr"><h3>Asks before it bans</h3><p>Bans and kicks wait for a moderator. Everything else comes with Undo.</p></div>
   <div class="tr"><h3>Your chats stay yours</h3><p>We store as little as possible and never train AI on your messages.</p></div>
-  <div class="tr"><h3>Works with Double Counter</h3><p>It checks who gets in. Sigh watches what happens after. Run both.</p></div>
+  <div class="tr"><h3>Keep your verification bot</h3><p>Double Counter checks who gets in. Sigh watches what happens after. Run both.</p></div>
 </section>
 
 <section class="price-head w"><p class="k">Pricing</p><h2>Protection is free. <span>Pro is one payment.</span></h2></section>
 <section class="price w" id="pricing">
   <div><h3>Free<small>forever</small></h3><p>Everything above, on every server. No card, no trial.</p><a class="go line" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add for free</a></div>
-  <div><h3>$19.99<small>a year, Pro</small></h3><p>1,000 AI credits a year and your own bot name, avatar and personality. One payment, no auto-billing.</p><a class="go solid glow" data-buy href="pricing/">Get Pro</a></div>
-  <div class="founder"><div><b>Founder price: Pro for one server, $4.99 once.</b><span id="founderCountdown">Until our public launch, end of January 2027.</span></div><a class="go solid glow" data-buy href="pricing/">Get Founder price</a></div>
+  <div><h3>$19.99<small>a year, Pro</small></h3><p>1,000 AI credits a year and your own bot name, avatar and personality. One payment, no auto-billing.</p><a class="go solid" data-buy href="pricing/">Get Pro</a></div>
+  <div class="founder"><div><b>Founder price: Pro for one server, $4.99 once.</b><span id="founderCountdown">Until our public launch, end of January 2027.</span></div><a class="go solid" data-buy href="pricing/">Get Founder price</a></div>
   <p class="pay">Card · Apple Pay · Google Pay · Revolut Pay · No subscription, no auto-billing</p>
   <a class="more" href="pricing/">Full pricing, AI credits and FAQ →</a>
-</section>
-
-<section class="qa w" aria-label="Questions">
-  <details><summary>Is it really free?</summary><p>Yes. Sigh Shield, scam and raid protection, the safety checkup and every everyday tool are free on every server, forever. Pro adds more AI and your own bot name and look.</p></details>
-  <details><summary>Do I still need my verification bot?</summary><p>Keep it. Verification bots like Double Counter check people when they join. Sigh handles what happens after: hacked accounts, scam links, raids and risky settings.</p></details>
-  <details><summary>Can it mess up my server?</summary><p>Everything Sigh does on its own comes with Undo, bans and kicks wait for a moderator, and it never asks for Administrator.</p></details>
 </section>
 
 <section class="end w">
