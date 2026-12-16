@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tour: Puff shows you Sigh — The AI security bot for Discord</title>
+<meta name="description" content="A 2-minute guided tour. Puff shows what Sigh does when an account gets hacked, a scam link is posted or a raid starts, plus the one-click safety checkup.">
+<meta property="og:title" content="Take the Sigh tour">
+<meta property="og:description" content="Watch Sigh stop a hacked account, a scam link and a raid, in 2 minutes.">
+<meta property="og:url" content="https://sigh.rest/tour/">
+<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+<link rel="canonical" href="https://sigh.rest/tour/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- Set the theme before the page draws (no flash of the wrong theme) -->
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=1">
+<style>
+  /* ===== Tour page: Puff narrates, the Discord mock shows it ===== */
+  .tp-hero { padding: 112px 0 22px; }
+  .tp-hero .eyebrow { margin-bottom: 14px; }
+  .tp-hero h1 { font-size: clamp(34px, 4vw, 50px); letter-spacing: -.045em; line-height: 1.02; max-width: 760px; }
+  .tp-hero p { color: var(--muted); font-size: 17px; margin-top: 10px; max-width: 560px; }
+  .tp-stage { --max: 1300px; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 40px; }
+  .tp-guide { position: sticky; top: 96px; display: grid; gap: 12px; }
+  .tp-puffbox { position: relative; display: grid; justify-items: center; padding: 4px 0 2px; }
+  .tp-puffbox::before { content: ""; position: absolute; inset: 0 10% 18%; border-radius: 50%; background: radial-gradient(closest-side, var(--accent-soft), transparent); filter: blur(6px); }
+  .tp-puff { position: relative; width: 136px; animation: loaderFloat 3.2s ease-in-out infinite; }
+  .tp-puff svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tp-puff.hop svg { animation: puffHop .7s ease; }
+  [data-theme="dark"] .tp-puff svg { filter: drop-shadow(0 0 22px rgba(255,255,255,.28)); }
+  .tp-shadow { width: 86px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--border-2); filter: blur(5px); animation: loaderShadow 3.2s ease-in-out infinite; }
+  .tp-bubble { position: relative; min-height: 96px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--border-2); background: var(--surface); box-shadow: var(--shadow);
+    font-size: 16.5px; line-height: 1.5; color: var(--muted); }
+  .tp-bubble::before { content: ""; position: absolute; left: 50%; top: -8px; width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg);
+    background: var(--surface); border-left: 1px solid var(--border-2); border-top: 1px solid var(--border-2); }
+  .tp-bubble b { color: var(--text); }
+  .tp-bubble .who { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+  .tp-steps { list-style: none; display: grid; gap: 6px; }
+  .tp-steps button { position: relative; overflow: hidden; width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: transparent; color: var(--muted); font: 600 15px var(--font-body); text-align: left; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+  .tp-steps button:hover { color: var(--text); border-color: var(--border-2); }
+  .tp-steps .n { width: 24px; height: 24px; flex: none; border-radius: 8px; display: grid; place-items: center; font-size: 12.5px; background: var(--surface-2); color: var(--muted); }
+  .tp-steps .em { margin-right: 8px; }
+  .tp-steps button.on { color: var(--text); border-color: var(--accent-line); background: var(--accent-soft); }
+  .tp-steps button.on .n, .tp-steps button.seen .n { background: var(--accent-strong); color: var(--on-accent); }
+  .tp-steps .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: var(--p, 0%); background: var(--accent-strong); box-shadow: var(--glow); }
+  .tp-ctrl { display: flex; gap: 8px; }
+  .tp-ctrl button { flex: 1; display: inline-flex; justify-content: center; align-items: center; gap: 7px; height: 40px; border-radius: 11px; border: 1px solid var(--border-2);
+    background: var(--surface); color: var(--text); font: 600 14px var(--font-body); cursor: pointer; }
+  .tp-ctrl button:hover { border-color: var(--accent-line); }
+  .tp-screen { position: relative; }
+  .tp-screen .dc { height: clamp(520px, calc(100vh - 130px), 660px); }
+  .dm-emb.amber { border-left-color: #f5a524; }
+  .dm-emb.green { border-left-color: var(--ok); }
+  .tp-end { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; border-radius: var(--radius); background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+  .tp-end.on { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+  .tp-end-in { display: grid; justify-items: center; gap: 16px; text-align: center; padding: 24px; }
+  .tp-end h2 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.04em; }
+  .tp-end p { color: var(--muted); max-width: 420px; }
+  .tp-end .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .tp-cta { padding: 30px 0 110px; text-align: center; display: grid; justify-items: center; gap: 14px; }
+  .tp-cta p { color: var(--muted); }
+  @media (max-width: 1100px) { .tp-stage { grid-template-columns: 1fr; } .tp-guide { position: static; grid-template-columns: 150px 1fr; align-items: center; }
+    .tp-puff { width: 120px; } .tp-steps, .tp-ctrl { grid-column: 1 / -1; } .tp-steps { grid-template-columns: repeat(5, 1fr); } .tp-steps .t { display: none; } .tp-steps button { justify-content: center; } }
+  @media (max-width: 720px) { .tp-hero { padding-top: 110px; } .tp-guide { grid-template-columns: 96px 1fr; gap: 10px; } .tp-puff { width: 86px; } .tp-bubble { font-size: 15px; min-height: 110px; }
+    .tp-bubble::before { left: -8px; top: 50%; transform: translateY(-50%) rotate(-45deg); } .tp-screen .dc { height: 520px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <!-- chat bubble with relaxed, closed eyes and a little breath: "sigh" -->
+    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
+    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent-strong)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M41.5 10q2.2-2 4.5 0M42.5 5q1.8-1.6 3.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <symbol id="discord" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Sigh home">
+      <span class="logo-tile"><svg><use href="#logo"/></svg></span>
+      <span class="brand-name" data-bot-name>Sigh</span>
+      <span class="brand-tag">Security</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#features">Shield</a>
+      <a href="../#layers">Why Sigh</a>
+      <a href="../#how">How it works</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+      <a href="./" aria-current="page">Tour</a>
+      <a href="../docs/">Docs</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-text" data-server href="#waitlist">Support</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to light mode">
+        <svg class="icon-sun"><use href="#sun"/></svg>
+        <svg class="icon-moon"><use href="#moon"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" data-invite href="#waitlist"><svg><use href="#discord"/></svg><span class="btn-label-long">Add to Discord</span><span class="btn-label-short" hidden>Add</span></a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="../#features">Shield</a>
+    <a href="../#layers">Why Sigh</a>
+    <a href="../#how">How it works</a>
+    <a href="../#pricing">Pricing</a>
+    <a href="../#faq">FAQ</a>
+    <a href="./" aria-current="page">Watch the tour</a>
+    <a href="../docs/">Docs</a>
+    <a data-server href="#waitlist">Support server</a>
+  </nav>
+</header>
+
+<main>
+  <section class="tp-hero">
+    <div class="wrap">
+      <span class="eyebrow">The 2-minute tour</span>
+      <h1>Meet Puff. <span class="accent">He'll show you around.</span></h1>
+      <p>Watch Sigh handle a hacked account, a scam link and a raid, then fix a server's settings in one click. Real commands, real replies.</p>
+    </div>
+  </section>
+
+  <section class="wrap tp-stage" aria-label="Guided tour">
+    <aside class="tp-guide">
+      <div class="tp-puffbox" aria-hidden="true"><div class="tp-puff puff-art" id="tpPuff"></div><div class="tp-shadow"></div></div>
+      <div class="tp-bubble"><span class="who">Puff</span><p id="tpSay" aria-live="polite">Hi! Scroll down a little and I'll start.</p></div>
+      <ol class="tp-steps" id="tpSteps" aria-label="Tour chapters"></ol>
+      <div class="tp-ctrl">
+        <button type="button" id="tpPrev" aria-label="Previous chapter">←</button>
+        <button type="button" id="tpPlay" aria-pressed="false"><span class="ico">❚❚</span><span class="lbl">Pause</span></button>
+        <button type="button" id="tpNext" aria-label="Next chapter">→</button>
+      </div>
+    </aside>
+    <div class="tp-screen" id="tour-app">
+      <div class="dc" role="img" aria-label="Animated example: Sigh working in a Discord server">
+        <div class="dc-rail" aria-hidden="true"><span class="dc-srv on"><svg><use href="#logo"/></svg></span><span class="dc-srv">GG</span><span class="dc-srv">+</span></div>
+        <div class="dc-side" aria-hidden="true">
+          <div class="dc-sname"></div>
+          <div class="dc-chans"></div>
+          <div class="dc-me"><span class="dc-av" style="background:#8b5cf6">M</span><span>Mia<small>Admin</small></span></div>
+        </div>
+        <div class="dc-main" aria-hidden="true">
+          <div class="dc-head"><span class="cn"></span><small></small></div>
+          <div class="dc-feed"></div>
+          <div class="dc-in"></div>
+          <div class="dc-ty"></div>
+        </div>
+        <div class="dc-mem" aria-hidden="true"></div>
+        <div class="dc-toast" aria-hidden="true"></div>
+        <svg class="dc-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15.5 9.5-6.8 1.4 3.6 7.3-3 1.5-3.6-7.4L4.6 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div class="tp-end" id="tpEnd">
+        <div class="tp-end-in">
+          <span class="logo-tile" style="width:64px;height:64px;border-radius:18px"><svg style="width:40px;height:40px"><use href="#logo"/></svg></span>
+          <h2>Keep your server <span class="accent">safe.</span></h2>
+          <p>Free on every server. No Administrator needed. Undo on everything.</p>
+          <div class="row">
+            <a class="btn btn-primary btn-lg btn-shine" data-invite href="../#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
+            <button class="btn btn-ghost btn-lg" type="button" id="tpAgain">Watch again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tp-cta">
+    <div class="wrap" style="display:grid;justify-items:center;gap:14px">
+      <a class="btn btn-primary btn-lg btn-shine" data-invite href="../#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
+      <p>Free forever · No admin needed · <a href="../">Back to the homepage</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+  const SITE = {
+    botName: "Sigh",
+    clientId: "1579165709441826836", // Discord application ID → turns on the "Add to Discord" buttons
+    permissions: "564378566258422", // 29 exact permissions, no Administrator (tested live: npm run try-narrow-perms in the bot repo)
+    serverUrl: "https://discord.gg/AewDEmvzEK", // main Discord server invite (Sigh HQ) = the sign-up list (launch is announced there)
+    supportUrl: "",        // support server invite link (falls back to serverUrl)
+    premiumUrl: "https://discord.gg/AewDEmvzEK", // buying = a Buy ticket in Sigh HQ (#purchase, Revolut payment buttons)
+  };
+
+  document.documentElement.classList.add("js");
+
+  // Bot name everywhere
+  document.querySelectorAll("[data-bot-name]").forEach(el => el.textContent = SITE.botName);
+
+  // Add to Discord buttons: real invite link once clientId is set, otherwise "soon"
+  document.querySelectorAll("[data-invite]").forEach(a => {
+    if (SITE.clientId) {
+      a.href = `https://discord.com/oauth2/authorize?client_id=${SITE.clientId}&permissions=${SITE.permissions}&scope=bot+applications.commands`;
+      a.target = "_blank"; a.rel = "noopener";
+    } else {
+      a.classList.add("is-soon");
+      a.title = "Launching soon";
+      a.insertAdjacentHTML("beforeend", '<span class="soon">Soon</span>');
+    }
+  });
+  document.querySelectorAll("[data-buy]").forEach(a => {
+    if (SITE.premiumUrl) { a.href = SITE.premiumUrl; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.classList.add("is-soon"); a.insertAdjacentHTML("beforeend", '<span class="soon">Soon</span>'); }
+  });
+  document.querySelectorAll("[data-support]").forEach(a => {
+    const url = SITE.supportUrl || SITE.serverUrl;
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  });
+  // Sign-up list buttons/links: our Discord server once serverUrl is set
+  document.querySelectorAll("[data-server]").forEach(a => {
+    if (SITE.serverUrl) { a.href = SITE.serverUrl; a.target = "_blank"; a.rel = "noopener"; }
+    else if (a.classList.contains("btn")) { a.classList.add("is-soon"); a.title = "Link coming soon"; a.insertAdjacentHTML("beforeend", '<span class="soon">Soon</span>'); }
+  });
+
+
+  // Theme toggle
+  (() => {
+    const root = document.documentElement, themeBtn = document.getElementById("themeBtn");
+    const syncLabel = () => themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    syncLabel();
+    themeBtn.addEventListener("click", () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {} syncLabel(); });
+    const bar = document.getElementById("topbar"), btn = document.getElementById("menuBtn");
+    const onScroll = () => bar.classList.toggle("scrolled", scrollY > 8);
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    btn.addEventListener("click", () => { const open = bar.classList.toggle("open"); btn.setAttribute("aria-expanded", open); });
+  })();
+  // Puff drawing (same as the homepage)
+  (() => {
+    function draw(mood) {
+      const eyes = {
+        sigh: `<path class="pks" d="M62 96q12 13 24 0M114 96q12 13 24 0" stroke-width="6.5" stroke-linecap="round"/>`,
+        peek: `<path class="pks" d="M62 98q12 10 24 0" stroke-width="6.5" stroke-linecap="round"/>
+               <g class="eye-open"><ellipse class="pkf" cx="126" cy="96" rx="9" ry="10"/><circle class="pwf" cx="129" cy="92" r="3"/></g>
+               <path class="pks" d="M113 80q13-6 26 1" stroke-width="5" stroke-linecap="round"/>`,
+        nap:  `<path class="pks" d="M62 99h24M114 99h24" stroke-width="6.5" stroke-linecap="round"/>`,
+        done: `<path class="pks" d="M62 101q12-13 24 0M114 101q12-13 24 0" stroke-width="6.5" stroke-linecap="round"/>`,
+      }[mood];
+      const mouth = {
+        sigh: `<ellipse class="pkf" cx="100" cy="123" rx="6.5" ry="5.5"/>`,
+        peek: `<path class="pks" d="M91 124q9 3 18-3" stroke-width="5" stroke-linecap="round"/>`,
+        nap:  `<path class="pks" d="M94 123q6 4 12 0" stroke-width="5" stroke-linecap="round"/>`,
+        done: `<path class="pks" d="M88 119q12 12 24 0" stroke-width="5.5" stroke-linecap="round"/>`,
+      }[mood];
+      const arms = {
+        sigh: `<path class="pws" d="M33 110q-16 10-13 30M167 110q16 10 13 30" stroke-width="11" stroke-linecap="round"/>`,
+        peek: `<path class="pws" d="M33 110q-16 10-13 30" stroke-width="11" stroke-linecap="round"/>
+               <path class="pws" d="M167 104q20-4 24-24" stroke-width="11" stroke-linecap="round"/>`,
+        nap:  `<path class="pws" d="M36 128q-6 14 8 20M164 128q6 14-8 20" stroke-width="11" stroke-linecap="round"/>`,
+        done: `<path class="pws" d="M33 112q-16 10-13 30" stroke-width="11" stroke-linecap="round"/>
+               <g class="wave"><path class="pws" d="M167 108q18 0 26-18" stroke-width="11" stroke-linecap="round"/>
+               <path class="pws" d="M186 50l9 9 16-20" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+      }[mood];
+      const extra = {
+        sigh: `<g class="breath" stroke-width="5" stroke-linecap="round"><path class="pws" d="M170 62q10-10 21 0"/><path class="pws" d="M178 44q9-8 18 0"/></g>`,
+        peek: `<g><rect class="pwf" x="178" y="22" width="7" height="22" rx="3.5"/><circle class="pwf" cx="181.5" cy="53" r="4"/></g>`,
+        nap:  `<g class="zz" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700"><text class="pwf" x="168" y="46" font-size="34">z</text><text class="pwf" x="194" y="20" font-size="24" opacity=".7">z</text></g>`,
+        done: ``,
+      }[mood];
+      const blush = `<ellipse class="pkf" cx="56" cy="116" rx="9" ry="5" opacity=".07"/><ellipse class="pkf" cx="144" cy="116" rx="9" ry="5" opacity=".07"/>`;
+      return `<svg viewBox="0 0 220 200" aria-hidden="true">${arms}<g class="body">
+        <path class="pwf" d="M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z"/>
+        ${blush}${eyes}${mouth}</g>${extra}</svg>`;
+    }
+
+    window.PuffDraw = draw;
+  })();
+  // ===== The tour: same Discord look-alike engine as the homepage, narrated by Puff =====
+  (function () {
+    const app = document.getElementById("tour-app");
+    const q = sel => app.querySelector(sel);
+    const dc = q(".dc"), feed = q(".dc-feed"), box = q(".dc-in"), ty = q(".dc-ty"), chans = q(".dc-chans"), sname = q(".dc-sname"),
+      head = q(".dc-head"), mem = q(".dc-mem"), toastEl = q(".dc-toast"), cursor = q(".dc-cur");
+    const BOT = SITE.botName;
+    const fast = matchMedia("(prefers-reduced-motion: reduce)").matches; // no animation: each chapter shows its end state
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    const U = {
+      mia:  { n: "Mia", a: "M", c: "#8b5cf6" },
+      alex: { n: "Alex", a: "A", c: "#0ea5e9" },
+      noah: { n: "Noah", a: "N", c: "#f59e0b" },
+      zoe:  { n: "Zoe", a: "Z", c: "#ec4899" },
+      scam: { n: "fr33-nitro", a: "F", c: "#64748b" },
+      r1:   { n: "xX_raid_Xx", a: "X", c: "#dc2626" },
+      r2:   { n: "raid_bot_22", a: "R", c: "#b91c1c" },
+      sigh: { n: BOT, bot: true },
+    };
+    const SERVER = "Chill Corner";
+    const BASIC = ["INFO", "📜・rules", "📣・announcements", "CHAT", "💬・general", "😂・memes", "🎨・roles", "🎉・events", "STAFF", "🔒・admin-chat"];
+
+    // ---------- run control: a newer run token cancels everything older ----------
+    let run = 0, paused = false, visible = false, current = 0, elapsed = 0;
+    const STOP = Symbol("stop");
+    async function sleep(ms, tok) {
+      if (tok !== run) throw STOP;
+      if (fast) return;
+      let left = ms;
+      while (left > 0) {
+        await new Promise(r => setTimeout(r, Math.min(left, 100)));
+        if (tok !== run) throw STOP;
+        if (!paused && visible && !document.hidden) { left -= 100; elapsed += 100; progress(); }
+      }
+    }
+
+    // ---------- drawing helpers ----------
+    let minute = 2;
+    const time = () => `Today at 6:${String(minute++ % 60).padStart(2, "0")} PM`;
+    const av = u => u.bot ? '<span class="dc-av bot"><svg><use href="#logo"/></svg></span>' : `<span class="dc-av" style="background:${u.c}">${u.a}</span>`;
+    const men = name => `<span class="men">@${esc(name)}</span>`;
+    function post(u, body, above = "", opts = {}) {
+      const m = document.createElement("div");
+      m.className = "dm";
+      const color = opts.color ? ` style="color:${opts.color}"` : "";
+      m.innerHTML = `${av(u)}<div>${above}<div class="dm-who"><b${color}>${esc(u.n)}</b>${u.bot ? '<span class="dm-app">APP</span>' : ""}<time>${time()}</time></div>${body}</div>`;
+      feed.append(m);
+      if (fast) m.classList.add("show"); else requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add("show")));
+      while (feed.children.length > 12) feed.firstElementChild.remove();
+      return m;
+    }
+    const say = t => `<p class="dm-t">${t}</p>`;
+    const used = (u, cmd) => `<div class="dm-used">↳ <b>${esc(u.n)}</b> used <span class="dm-cmd">/${esc(cmd)}</span></div>`;
+    const replying = u => `<div class="dm-used">↪ replying to <b>${esc(u.n)}</b></div>`;
+    function divider(text) {
+      const d = document.createElement("div");
+      d.className = "dm-sys"; d.textContent = text; feed.append(d);
+    }
+    async function gone(tok, els) {
+      els.forEach(e => e.classList.add("gone"));
+      await sleep(380, tok);
+      els.forEach(e => e.remove());
+    }
+    function server(name, list, active) {
+      sname.textContent = name;
+      chans.innerHTML = list.map(c => /^[A-Z]/.test(c) ? `<div class="dc-cat">${esc(c)}</div>` : `<div class="dc-ch${c === active ? " on" : ""}">${esc(c)}</div>`).join("");
+      head.querySelector(".cn").textContent = active.includes("・") ? "# " + active.split("・")[1] : active;
+    }
+    function topic(t) { head.querySelector("small").textContent = t; }
+    function members(groups) {
+      mem.innerHTML = groups.map(([title, list]) => `<h4>${esc(title)} — ${list.length}</h4>` +
+        list.map(u => `<div class="m" data-u="${esc(u.n)}">${av(u)}<span>${esc(u.n)}</span></div>`).join("")).join("");
+    }
+    const placeholder = ch => `Message ${ch}`;
+    let boxHint = "";
+    function boxIdle(hint) { boxHint = hint; box.classList.remove("on"); box.textContent = placeholder(hint); }
+    async function type(tok, raw, formatted) {
+      box.classList.add("on");
+      if (!fast) {
+        for (let i = 1; i <= raw.length; i++) {
+          box.innerHTML = esc(raw.slice(0, i)) + '<span class="caret"></span>';
+          await sleep(raw[i - 1] === " " ? 55 : 32, tok);
+        }
+      }
+      if (formatted) box.innerHTML = formatted + '<span class="caret"></span>';
+      await sleep(500, tok);
+      boxIdle(boxHint);
+    }
+    function slash(name, opts = {}) {
+      const pairs = Object.entries(opts);
+      return {
+        raw: `/${name}${pairs.map(([k, v]) => ` ${k}: ${v}`).join("")}`,
+        fmt: `<span class="dm-cmd">/${esc(name)}</span>${pairs.map(([k, v]) => `<span class="dm-opt">${esc(k)}</span> ${esc(v)}`).join(" ")}`,
+      };
+    }
+    async function botTyping(tok, ms = 1000) {
+      ty.innerHTML = `<i></i><i></i><i></i><b>${esc(BOT)}</b>&nbsp;is typing…`;
+      ty.classList.add("on");
+      await sleep(ms, tok);
+      ty.classList.remove("on");
+    }
+    async function click(tok, target) {
+      if (!target) return;
+      if (fast) return;
+      const d = dc.getBoundingClientRect(), r = target.getBoundingClientRect();
+      if (!cursor.classList.contains("on")) {
+        cursor.style.transition = "none";
+        cursor.style.transform = `translate(${d.width * .62}px, ${d.height + 10}px)`;
+        void cursor.offsetWidth;
+        cursor.style.transition = "";
+        cursor.classList.add("on");
+      }
+      cursor.style.transform = `translate(${r.left - d.left + r.width * .5}px, ${r.top - d.top + r.height * .55}px)`;
+      await sleep(850, tok);
+      cursor.classList.add("click"); target.classList.add("pressed");
+      await sleep(170, tok);
+      cursor.classList.remove("click"); target.classList.remove("pressed");
+    }
+    const hideCursor = () => cursor.classList.remove("on");
+    async function toast(tok, html, ms = 1900) {
+      toastEl.innerHTML = html; toastEl.classList.add("on");
+      await sleep(ms, tok);
+      toastEl.classList.remove("on");
+    }
+    const emb = (title, lines, extra = "", cls = "") =>
+      `<div class="dm-emb ${cls}">${title ? `<h5>${title}</h5>` : ""}${lines.map(l => `<span class="ln${l.ok ? " ok" : ""}">${l.ok ?? l}</span>`).join("")}${extra}</div>`;
+    const ok = t => ({ ok: t });
+    const btns = list => `<div class="dm-btns">${list.map(([t, c = ""]) => `<span class="dm-btn ${c}">${t}</span>`).join("")}</div>`;
+
+
+    // ---------- Puff, the narrator ----------
+    const bubble = document.getElementById("tpSay"), puffEl = document.getElementById("tpPuff");
+    let mood = "";
+    function face(m) { if (m && m !== mood && window.PuffDraw) { mood = m; puffEl.innerHTML = PuffDraw(m); puffEl.classList.remove("hop"); void puffEl.offsetWidth; puffEl.classList.add("hop"); } }
+    async function talk(tok, html, m) {
+      face(m);
+      const plain = html.replace(/<[^>]+>/g, "");
+      bubble.parentElement.classList.add("on");
+      if (!fast) {
+        for (let i = 1; i <= plain.length; i += 2) { bubble.textContent = plain.slice(0, i); await sleep(22, tok); }
+      }
+      bubble.innerHTML = html;
+      await sleep(Math.min(3600, 1300 + plain.length * 26), tok);
+    }
+
+    // ---------- the chapters: the most useful, most impressive things, in Discord ----------
+    const STAFF = [["Admin", [U.mia]], ["Online", [U.sigh, U.alex, U.noah, U.zoe]]];
+    const CHAPTERS = [
+      {
+        tab: "Hacked account", em: "🛡️", ms: 31000,
+        async play(tok) {
+          server(SERVER, BASIC, "💬・general"); topic("talk about anything"); boxIdle("#general"); members(STAFF);
+          await talk(tok, "Hi, I'm <b>Puff</b>. Let me show you the scariest thing that happens to Discord servers.", "sigh");
+          post(U.alex, say("gg everyone, see you tomorrow 👋"));
+          await talk(tok, "This is <b>Alex</b>. Nice guy. Tonight, someone steals his account.", "peek");
+          const spam = [];
+          const scam = "🎁 I'm leaving Discord, giving away my Nitro → <u>steamcommunlty-gift.com/nitro</u>";
+          spam.push(post(U.alex, say(scam)));
+          await sleep(500, tok);
+          toast(tok, "Same message in <b>#memes</b> and <b>#events</b> · 3 channels in 4 seconds", 2600);
+          await talk(tok, "Same scam, <b>three channels, four seconds</b>. That's not Alex. That's a hacked account.", "peek");
+          await gone(tok, spam);
+          post(U.sigh, say(`🛡️ I removed a message from ${men("Alex")}. Their account looks hacked.`));
+          await talk(tok, "So I delete every copy, <b>pause his account for an hour</b>, and DM him how to get it back.", "sigh");
+          server(SERVER, [...BASIC, "📋・mod-log"], "📋・mod-log"); topic("Sigh posts here"); boxIdle("#mod-log");
+          feed.innerHTML = "";
+          const alert = post(U.sigh, emb("🛡️ Sigh Shield stopped a possible hacked account", [
+            `<b>Member:</b> ${men("Alex")} (alex)`,
+            "<b>Why:</b> the same message in 3 channels within 4 seconds.",
+            "<b>What I did:</b> deleted 3 messages, timed out for 1 hour (case #21), sent them steps to secure their account.",
+            "<b>Channels:</b> #general #memes #events",
+          ], "<small>Was this a real person posting on purpose? Press Undo.</small>", "red") + btns([["↩ Undo (remove timeout)"], ["Add Sigh to another server"]]));
+          await talk(tok, "Your staff gets the <b>why</b>, with an <b>Undo</b> button. Nothing happens in the dark.", "done");
+          await click(tok, alert.querySelector(".dm-btn"));
+          hideCursor();
+          await toast(tok, "↩ Only press Undo if it really was Alex. It's your call, always.", 2200);
+          await sleep(800, tok);
+        },
+      },
+      {
+        tab: "Scam links", em: "🎣", ms: 17000,
+        async play(tok) {
+          server(SERVER, BASIC, "💬・general"); topic("talk about anything"); boxIdle("#general");
+          members([["Admin", [U.mia]], ["Online", [U.sigh, U.alex, U.noah, U.zoe, U.scam]]]);
+          post(U.noah, say("anyone up for ranked tonight?"));
+          await talk(tok, "Scam links dress up. Watch this one.", "peek");
+          const scam = post(U.scam, say("FREE NITRO 🎁 claim before it's gone → <u>disc0rd-gift.ru/claim</u>"));
+          await talk(tok, "<b>disc0rd</b> with a zero. Not Discord. A fake gift page that steals logins.", "peek");
+          await gone(tok, [scam]);
+          post(U.sigh, say(`🛡️ ${men("fr33-nitro")}, I removed a scam link (fake Discord gift). If your account was hacked, change your password.`));
+          await talk(tok, "Gone before most people even saw it. No one in your server clicks it.", "done");
+          await sleep(600, tok);
+        },
+      },
+      {
+        tab: "Raids", em: "🚨", ms: 21000,
+        async play(tok) {
+          server(SERVER, BASIC, "💬・general"); topic("talk about anything"); boxIdle("#general"); members(STAFF);
+          post(U.zoe, say("quiet night huh"));
+          await talk(tok, "A raid is a lot of fake accounts joining at once to flood your server.", "peek");
+          const bots = ["xX_raid_Xx", "raid_bot_22", "spam4u", "r41d3r", "bot_8812", "join_now", "xx_spam", "raid_bot_23", "nuke_kid", "bot_8813", "free_drop", "raid_bot_24"];
+          const list = [...STAFF[1][1]];
+          for (const [n, name] of bots.entries()) {
+            divider(`→ ${name} joined the server`);
+            list.push({ n: name, a: name[0].toUpperCase(), c: n % 2 ? "#b91c1c" : "#dc2626" });
+            members([["Admin", [U.mia]], ["Online", list]]);
+            await sleep(170, tok);
+          }
+          await talk(tok, "Twelve accounts in a few seconds. I don't wait for a mod to wake up.", "peek");
+          const alert = post(U.sigh, emb("🚨 Raid detected", ["<b>12 members joined in 30 seconds.</b> Locking the server…"], "", "red"));
+          await sleep(1300, tok);
+          alert.querySelector(".dm-emb").innerHTML = "<h5>🚨 Raid detected</h5><span class=\"ln\"><b>12 members joined in 30 seconds.</b></span><span class=\"ln\">🔒 Locked 9 channels. End it with <span class=\"dm-cmd\">/lockdown end</span>.</span><small>Check the newest members, then end it with /lockdown end.</small>";
+          await talk(tok, "Server <b>locked</b> in seconds. Your members are safe, your staff decides what's next.", "done");
+          await sleep(600, tok);
+        },
+      },
+      {
+        tab: "Safety score", em: "🩺", ms: 20000,
+        async play(tok) {
+          server(SERVER, BASIC, "🔒・admin-chat"); topic("staff only"); boxIdle("#admin-chat"); members(STAFF);
+          await talk(tok, "Most servers are less safe than their owners think. One command shows you.", "sigh");
+          const c = slash("checkup");
+          await type(tok, c.raw, c.fmt);
+          await botTyping(tok, 1100);
+          const rep = post(U.sigh, emb("🩺 Chill Corner: 54/100 · 🟠 Needs work", [
+            "🔴 <b>Everyone has staff permissions</b><br><small>@everyone can mention everyone and manage messages.</small>",
+            "🟠 <b>Lots of people have Administrator</b><br><small>4 roles. Every admin is one stolen password from a nuked server.</small>",
+            "🟡 <b>Scam link filter is off</b>",
+          ], "<small>Fix only changes the things marked “Fix”. You can undo it for 30 minutes.</small>", "amber") +
+            btns([["🔧 Fix 3 things", "pri"], ["📣 Share score"]]) + '<div class="dm-only">👁 Only you can see this</div>', used(U.mia, "checkup"));
+          await talk(tok, "A score out of 100, in plain English. And one button to fix it.", "peek");
+          await click(tok, rep.querySelector(".dm-btn.pri"));
+          hideCursor();
+          await botTyping(tok, 900);
+          post(U.sigh, emb("🩺 Chill Corner: 92/100 · 💚 Great", [ok("Removed staff permissions from @everyone"), ok("Admin kept on 1 role, removed from 3"), ok("Scam link filter on")], "<small>Changed your mind? Undo works for 30 minutes.</small>", "green"));
+          await talk(tok, "<b>54 → 92</b> in one click. You can share the score card too.", "done");
+          await sleep(500, tok);
+        },
+      },
+      {
+        tab: "Just say it", em: "💬", ms: 17000,
+        async play(tok) {
+          server(SERVER, BASIC, "🔒・admin-chat"); topic("staff only"); boxIdle("#admin-chat"); members(STAFF);
+          await talk(tok, "No dashboard to learn. Tell me what you want, like you'd tell a friend.", "sigh");
+          const ask = `@${BOT} lock everything if we get raided and slow down #memes`;
+          await type(tok, ask, `${men(BOT)} lock everything if we get raided and slow down #memes`);
+          post(U.mia, say(`${men(BOT)} lock everything if we get raided and slow down #memes`));
+          await botTyping(tok, 1200);
+          post(U.sigh, say("Done. Here's what I changed:") +
+            emb("", [ok("Raid protection on: if 10+ accounts join within 30 seconds, I lock the server"), ok("Slow mode in #memes: 10 seconds")]) + btns([["↩ Undo"]]));
+          await talk(tok, "I show you exactly what changed. <b>Undo</b> is always one click away.", "done");
+          await sleep(600, tok);
+        },
+      },
+    ];
+
+    // ---------- steps list, progress, controls ----------
+    const steps = document.getElementById("tpSteps"), playBtn = document.getElementById("tpPlay"), end = document.getElementById("tpEnd");
+    steps.innerHTML = CHAPTERS.map((c, k) => `<li><button type="button" data-k="${k}"><span class="n">${k + 1}</span><span class="t"><span class="em">${c.em}</span>${c.tab}</span><span class="bar"></span></button></li>`).join("");
+    const stepEls = [...steps.querySelectorAll("button")];
+    function progress() { stepEls[current]?.style.setProperty("--p", Math.min(100, (elapsed / CHAPTERS[current].ms) * 100).toFixed(1) + "%"); }
+    function select(k) {
+      current = k; elapsed = 0;
+      stepEls.forEach((b, j) => { b.classList.toggle("on", j === k); b.classList.toggle("seen", j < k); b.style.setProperty("--p", j < k ? "100%" : "0%"); });
+    }
+    async function playFrom(k) {
+      const tok = ++run;
+      feed.innerHTML = ""; hideCursor(); toastEl.classList.remove("on"); ty.classList.remove("on"); end.classList.remove("on");
+      select(k);
+      try {
+        await CHAPTERS[k].play(tok);
+        if (fast) return;
+        stepEls[k].style.setProperty("--p", "100%");
+        await sleep(900, tok);
+        if (k + 1 < CHAPTERS.length) return playFrom(k + 1);
+        // the end: Puff hands over to the button
+        stepEls.forEach(b => b.classList.add("seen"));
+        await talk(tok, "That's me. <b>Free</b>, no admin needed. Add me and I'll take the night shift.", "done");
+        end.classList.add("on");
+      } catch (e) { if (e !== STOP) console.error(e); }
+    }
+    stepEls.forEach(b => b.addEventListener("click", () => playFrom(+b.dataset.k)));
+    document.getElementById("tpPrev").addEventListener("click", () => playFrom(Math.max(0, current - 1)));
+    document.getElementById("tpNext").addEventListener("click", () => playFrom(Math.min(CHAPTERS.length - 1, current + 1)));
+    document.getElementById("tpAgain").addEventListener("click", () => playFrom(0));
+    function setPaused(v) {
+      paused = v;
+      playBtn.setAttribute("aria-pressed", String(v));
+      playBtn.querySelector(".ico").textContent = v ? "▶" : "❚❚";
+      playBtn.querySelector(".lbl").textContent = v ? "Play" : "Pause";
+    }
+    playBtn.addEventListener("click", () => setPaused(!paused));
+    addEventListener("keydown", e => { if (e.key === " " && !/INPUT|TEXTAREA|BUTTON|A/.test(document.activeElement.tagName)) { e.preventDefault(); setPaused(!paused); } });
+    if (fast) playBtn.hidden = true;
+    face("sigh");
+    let started = false;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !started) { started = true; playFrom(0); }
+    }, { threshold: .3 }).observe(dc);
+
+  })();
+</script>
+<script src="../assets/lenis.min.js"></script>
+<script>
+  if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches && !matchMedia("(pointer: coarse)").matches) {
+    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9 });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  }
+</script>
+</body>
+</html>

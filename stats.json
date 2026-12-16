@@ -1,8 +1,8 @@
 {
   "servers": 15,
-  "members": 253,
+  "members": 255,
   "commands": 51,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "showcase": [],
   "hero": [
     {
@@ -20,6 +20,22 @@
     {
       "name": "Sigh Support",
       "icon": "https://cdn.discordapp.com/icons/1579164931863875584/8abb11d16845eaab5376d1755c7711b9.png?size=128"
+    },
+    {
+      "name": "1889",
+      "icon": "https://cdn.discordapp.com/icons/1524501606836601013/7fcd5913c16fbb089d1cd49d00a5d0b6.png?size=128"
+    },
+    {
+      "name": "الناس الفاضيه 🥵🥵🥵",
+      "icon": "https://cdn.discordapp.com/icons/1530656842232102943/690d3e4fac1cb1d911c8613fd41ee4cc.png?size=128"
+    },
+    {
+      "name": "Cybersecurity/hacking",
+      "icon": "https://cdn.discordapp.com/icons/1574120750582079528/f74cdd11227df88204a811e8d756db25.png?size=128"
+    },
+    {
+      "name": "KaiPlayz Group",
+      "icon": "https://cdn.discordapp.com/icons/1476162392290365440/f22acc54166ed34bec4cd96de9edd870.png?size=128"
     }
   ]
 }
