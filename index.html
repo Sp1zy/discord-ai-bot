@@ -6,7 +6,6 @@
 <title>Sigh — The AI security bot for Discord</title>
 <meta name="description" content="Your verification bot checks who gets in. Sigh guards what happens next: hacked accounts, scam links, raids and risky settings, with AI that explains every action. Free on every server. No Administrator needed.">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Sigh — The AI security bot for Discord">
 <meta property="og:description" content="Sigh stops hacked accounts, scam links and raids, fixes risky settings, and explains everything it does. Free on every server. No admin needed.">
 <meta property="og:type" content="website">
@@ -22,26 +21,16 @@
 <link rel="canonical" href="https://sigh.rest/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 
-<!-- Set the theme before the page draws (no flash of the wrong theme) -->
-<script>
-  (function () {
-    var saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (e) {}
-    var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    document.documentElement.setAttribute("data-theme", theme);
-  })();
-</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2.css?v=1">
 </head>
 <body>
 <!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
 <script>document.documentElement.classList.add("is-loading");</script>
-<noscript><style>.loader{display:none}html.is-loading main,html.is-loading .topbar{opacity:1;transform:none}</style></noscript>
+<noscript><style>.loader{display:none}html.is-loading main,html.is-loading nav{opacity:1;transform:none}</style></noscript>
 <div class="loader" id="loader" role="status" aria-label="Loading Sigh">
   <div class="loader-in">
     <div class="loader-puff puff-art"><svg viewBox="0 0 220 200" aria-hidden="true"><path class="pws" d="M33 110q-16 10-13 30M167 110q16 10 13 30" stroke-width="11" stroke-linecap="round"/><g class="body"><path class="pwf" d="M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z"/><path class="pks" d="M62 96q12 13 24 0M114 96q12 13 24 0" stroke-width="6.5" stroke-linecap="round"/><ellipse class="pkf" cx="100" cy="123" rx="6.5" ry="5.5"/></g><g class="breath" stroke-width="5" stroke-linecap="round"><path class="pws" d="M170 62q10-10 21 0"/><path class="pws" d="M178 44q9-8 18 0"/></g></svg></div>
@@ -51,639 +40,64 @@
   </div>
 </div>
 
-<!-- Icons -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="0 0 48 48">
-    <!-- chat bubble with relaxed, closed eyes and a little breath: "sigh" -->
-    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
-    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent-strong)" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M41.5 10q2.2-2 4.5 0M42.5 5q1.8-1.6 3.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-  </symbol>
-  <symbol id="discord" viewBox="0 0 24 24">
-    <path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/>
-  </symbol>
-  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
-  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
+<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--eye,#000)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.2-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></symbol></svg>
 
-<!-- ================= NAV ================= -->
-<header class="topbar" id="topbar">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Sigh, back to top">
-      <span class="logo-tile"><svg><use href="#logo"/></svg></span>
-      <span class="brand-name" data-bot-name>Sigh</span>
-      <span class="brand-tag">Security</span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#features">Shield</a>
-      <a href="#layers">Why Sigh</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="tour/" data-loader-link>Tour</a>
-      <a href="docs/">Docs</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="nav-text" data-server href="#waitlist">Support</a>
-      <span class="nav-sep" aria-hidden="true"></span>
-      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to light mode">
-        <svg class="icon-sun"><use href="#sun"/></svg>
-        <svg class="icon-moon"><use href="#moon"/></svg>
-      </button>
-      <a class="btn btn-primary btn-sm" data-invite href="#waitlist"><svg><use href="#discord"/></svg><span class="btn-label-long">Add to Discord</span><span class="btn-label-short" hidden>Add</span></a>
-      <button class="menu-btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+<nav aria-label="Main"><a class="logo" href="./" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="tour/" data-loader-link>Tour</a><a class="l" href="pricing/">Pricing</a><a class="l docs" href="docs/">Docs</a><a class="add" data-invite href="pricing/">Add to Discord</a></nav>
+<main>
+
+<header class="hero">
+  <div class="beam"></div>
+  <div class="in w">
+    <h1>Keep your Discord<br>server <span>safe.</span></h1>
+    <div class="row">
+      <p>Sigh stops hacked accounts, scam links and raids, and tells you why. In plain English, with Undo.</p>
+      <div class="acts"><a class="btn" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add to Discord</a><a class="tl" href="tour/" data-loader-link>Watch the 90s tour</a></div>
+    </div>
+    <div class="stage">
+      <div class="alert">
+        <div class="who"><i><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></i><b>Sigh</b> · #mod-log<em>● just now</em></div>
+        <div class="emb">
+          <h4>Stopped a possible hacked account</h4>
+          <span><b>Why</b> — the same message in 3 channels within 4 seconds.</span>
+          <span><b>What I did</b> — deleted 3 messages, paused the account for 1 hour, sent recovery steps.</span>
+          <div class="bts"><span>Undo</span><span>Add Sigh to another server</span></div>
+        </div>
+      </div>
     </div>
   </div>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-    <a href="#features">Shield</a>
-    <a href="#layers">Why Sigh</a>
-    <a href="#how">How it works</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#faq">FAQ</a>
-    <a href="tour/" data-loader-link>Watch the tour</a>
-    <a href="docs/">Docs</a>
-    <a data-server href="#waitlist">Support server</a>
-  </nav>
 </header>
 
-<main id="top">
+<section class="tourp w"><div class="in">
+  <svg class="pf" viewBox="0 0 220 200" aria-hidden="true"><path d="M33 112q-16 10-13 30" stroke="#fff" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M167 108q18 0 26-18" stroke="#fff" fill="none" stroke-width="11" stroke-linecap="round"/><path fill="#fff" d="M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z"/><path d="M62 101q12-13 24 0M114 101q12-13 24 0" stroke="#000" fill="none" stroke-width="6.5" stroke-linecap="round"/><path d="M88 119q12 12 24 0" stroke="#000" fill="none" stroke-width="5.5" stroke-linecap="round"/></svg>
+  <div><h2>Rather watch <span>than read?</span></h2><p>Puff walks you through a hacked account, a scam, a raid and a safety check. 90 seconds, sound on.</p></div>
+  <a class="play" href="tour/" data-loader-link><i>▶</i>Watch the tour</a>
+</div></section>
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap hero-split">
-    <div class="hero-copy">
-      <a class="pill" href="#features"><span class="dot">🛡️</span>New: Sigh Shield</a>
-      <h1>Keep your Discord server <span class="accent">safe.</span></h1>
-      <p class="sub">An AI bot that stops <strong>hacked accounts, scam links and raids</strong>, and explains every action in plain English.</p>
-      <div class="ctas">
-        <a class="btn btn-primary btn-lg btn-shine" data-invite href="#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
-        <a class="btn btn-ghost btn-lg" href="tour/" data-loader-link>Watch the tour<svg><use href="#arrow"/></svg></a>
-      </div>
-      <ul class="trust">
-        <li>Free forever</li>
-        <li>No admin needed</li>
-        <li>Undo on everything</li>
-      </ul>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <svg class="net" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
-        <path d="M50 50 L21 8"/><path d="M50 50 L79 14"/><path d="M50 50 L21 90"/><path d="M50 50 L79 87"/><path d="M50 50 L11 50"/><path d="M50 50 L89 50"/></g></svg>
-      <div class="core">
-        <span class="logo-tile core-tile"><svg><use href="#logo"/></svg></span>
-        <b>Sigh Shield</b>
-        <span class="live"><i></i>Protecting</span>
-        <div class="core-stats"><div><b data-stat="servers">15</b><span>servers</span></div><div><b data-stat="members">253</b><span>members</span></div><div><b>24/7</b><span>on guard</span></div></div>
-      </div>
-      <div class="srv-card s-a" hidden></div>
-      <div class="srv-card s-b" hidden></div>
-      <div class="srv-card s-c" hidden></div>
-      <div class="srv-card s-d" hidden></div>
-      <div class="srv-card s-r" hidden></div>
-      <a class="srv-card srv-add s-l" data-invite href="#waitlist" aria-hidden="false" title="Add Sigh to your server">
-        <span class="add-ic">+</span>
-        <div class="srv-meta"><b>Your server</b><span>Add Sigh, free</span></div>
-      </a>
-    </div>
-  </div>
-  <!-- Filled from stats.json; stays hidden until enough servers qualify (see SHOWCASE_MIN_SERVERS below) -->
-  <div class="showcase" hidden aria-label="Servers using Sigh"><div class="showcase-track"></div></div>
+<section class="does w">
+  <p class="k">What it does</p>
+  <div class="item"><em>01</em><h3>Hacked accounts</h3><p>Same scam in every channel? Deleted everywhere, account paused, owner told how to recover it.</p></div>
+  <div class="item"><em>02</em><h3>Scam links</h3><p>Fake Nitro, fake Steam, "disc0rd". Gone before anyone clicks.</p></div>
+  <div class="item"><em>03</em><h3>Raids</h3><p>Dozens of fake joins at once. The server locks itself until your staff says otherwise.</p></div>
+  <div class="item"><em>04</em><h3>A safety score</h3><p>/checkup rates your setup out of 100 and fixes what's risky in one click.</p></div>
 </section>
 
-<!-- ================= ATTACK: what Sigh does in the seconds after a hacked account posts ================= -->
-<section id="attack">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">How Sigh sees an attack</span>
-      <h2>A hacked account, <span class="accent">stopped in seconds.</span></h2>
-      <p class="lead">A member's account gets stolen and posts a scam everywhere. This is what happens next, step by step.</p>
-    </div>
-    <div class="atk" id="atk">
-      <ol class="atk-steps">
-        <li data-s="0"><span class="atk-n">1</span><div><b>Spot it</b><span>The same message in 3 channels in 4 seconds. People don't type like that.</span></div></li>
-        <li data-s="1"><span class="atk-n">2</span><div><b>Clean it up</b><span>Every copy is deleted, in every channel, before most people see it.</span></div></li>
-        <li data-s="2"><span class="atk-n">3</span><div><b>Pause the account</b><span>A 1 hour timeout, plus a DM to the member on how to get their account back.</span></div></li>
-        <li data-s="3"><span class="atk-n">4</span><div><b>Tell your staff why</b><span>A plain-English alert with an Undo button. Nothing happens in the dark.</span></div></li>
-      </ol>
-      <div class="atk-screen" aria-hidden="true">
-        <div class="atk-chans">
-          <div class="atk-ch" data-c="general"><div class="atk-ch-top"><span># general</span><em class="atk-gone">🛡️ scam removed</em></div><p class="atk-msg"><i style="background:#0ea5e9">A</i><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
-          <div class="atk-ch" data-c="memes"><div class="atk-ch-top"><span># memes</span><em class="atk-gone">🛡️ scam removed</em></div><p class="atk-msg"><i style="background:#0ea5e9">A</i><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
-          <div class="atk-ch" data-c="events"><div class="atk-ch-top"><span># events</span><em class="atk-gone">🛡️ scam removed</em></div><p class="atk-msg"><i style="background:#0ea5e9">A</i><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
-        </div>
-        <div class="atk-badge"><span>⏸</span> Alex is timed out for 1 hour · DM sent</div>
-        <div class="atk-alert">
-          <div class="atk-who"><span class="logo-tile"><svg><use href="#logo"/></svg></span><b>Sigh</b><em>APP</em><small>#mod-log</small></div>
-          <div class="atk-emb">
-            <h5>🛡️ Sigh Shield stopped a possible hacked account</h5>
-            <p><b>Why:</b> the same message in 3 channels within 4 seconds.</p>
-            <p><b>What I did:</b> deleted 3 messages, timed out for 1 hour, sent them steps to secure their account.</p>
-            <div class="atk-btns"><span>↩ Undo (remove timeout)</span><span>Add Sigh to another server</span></div>
-          </div>
-        </div>
-        <div class="atk-clock"><b>🛡️ Sigh Shield</b><em style="font-style:normal">t = <span>0.0</span>s</em></div>
-      </div>
-    </div>
-  </div>
+<div class="used w" id="used"><span>Protecting servers like</span><div class="ic" id="usedIcons"></div><span>· <b data-stat="servers">15</b> servers · no Administrator permission needed</span></div>
+
+<section class="price w" id="pricing">
+  <div><h3>Free<small>forever</small></h3><p>Everything above, on every server. No card, no trial.</p><a class="go line" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add for free</a></div>
+  <div><h3>$19.99<small>a year, Pro</small></h3><p>1,000 AI credits a year and your own bot name, avatar and personality. One payment, no auto-billing.</p><a class="go solid" data-buy href="pricing/">Get Pro</a></div>
+  <div class="founder"><div><b>Founder price: Pro for one server, $4.99 once.</b><span id="founderCountdown">Until our public launch, end of January 2027.</span></div><a class="go solid" data-buy href="pricing/">Get Founder price</a></div>
+  <a class="more" href="pricing/">Full pricing, AI credits and FAQ →</a>
 </section>
 
-<!-- ================= TOUR INVITE: Puff waves you over to the tour page ================= -->
-<section id="tour" class="tour-invite-sec">
-  <div class="wrap">
-    <a class="tour-invite" href="tour/" data-loader-link>
-      <span class="ti-puff puff-art" data-puff-art="done" aria-hidden="true"></span>
-      <span class="ti-txt">
-        <small>Puff here 👋</small>
-        <b>Don't feel like reading? I'll show you in 90 seconds.</b>
-        <span>Sound on. A hacked account, a scam, a raid, and a safety score.</span>
-      </span>
-      <span class="ti-go"><svg><use href="#arrow"/></svg>Watch the tour</span>
-    </a>
-  </div>
+<section class="end w">
+  <h2>Sleep through<br>the next raid.</h2>
+  <a class="btn" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add Sigh to Discord</a>
 </section>
-
-<!-- ================= JUST SAY IT ================= -->
-<section id="say">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Just say it</span>
-      <h2>Secure your server <span class="accent">in one sentence.</span></h2>
-      <p class="lead">No security dashboard to learn. Tell Sigh what you want. It <strong>shows you the plan</strong>, sets it up, and gives you an Undo.</p>
-    </div>
-    <div class="say-grid swipe">
-      <div class="say"><span class="em">🩺</span><div><small>Checkup</small>“What's risky in my server?”</div></div>
-      <div class="say"><span class="em">🚨</span><div><small>Security</small>“Lock all channels if we get raided.”</div></div>
-      <div class="say"><span class="em">🛡️</span><div><small>Scams</small>“Delete scam links and fake Nitro giveaways.”</div></div>
-      <div class="say"><span class="em">🍯</span><div><small>Raid bots</small>“Make #do-not-type a trap that bans.”</div></div>
-      <div class="say"><span class="em">🔐</span><div><small>Permissions</small>“Remove admin from roles that don't need it.”</div></div>
-      <div class="say"><span class="em">🧹</span><div><small>Cleanup</small>“Delete the last 200 messages from the spammer.”</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FEATURES ================= -->
-<section id="features">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Sigh Shield</span>
-      <h2>Security that <span class="accent">explains itself.</span></h2>
-      <p class="lead">Fast rules catch the obvious. AI handles the rest, and tells your staff <strong>why</strong>.</p>
-    </div>
-    <div class="puff-host">
-    <button class="puff puff-features" type="button" data-puff="peek"></button>
-    <div class="features swipe">
-      <article class="card glow wide">
-        <span class="badge-new">New</span>
-        <div class="ic">🛡️</div>
-        <h3>Hacked-account guard</h3>
-        <p>A trusted member's account gets stolen and posts "free Nitro" in every channel. Verification can't stop that: the account is real. Sigh <strong>deletes every copy within seconds</strong>, pauses the account, DMs them how to recover it, and tells staff why.</p>
-      </article>
-      <article class="card glow">
-        <div class="ic">🎣</div>
-        <h3>Scam links, even disguised</h3>
-        <p>Fake Nitro, fake Steam gifts, look-alike domains. Caught and removed, <strong>even when reworded</strong>.</p>
-      </article>
-      <article class="card glow">
-        <div class="ic">🚨</div>
-        <h3>Raids, handled</h3>
-        <p>10+ joins in seconds locks the server by itself. <strong>Honeypot channels</strong> ban raid bots on their first message.</p>
-      </article>
-      <article class="card glow wide">
-        <div class="ic">🩺</div>
-        <h3>Server checkup</h3>
-        <p>A <strong>safety score out of 100</strong>: risky permissions, missing 2FA, weak verification, no raid protection. <strong>Fixed in one click</strong>, with Undo.</p>
-      </article>
-      <article class="card glow wide">
-        <div class="ic">💬</div>
-        <h3>Every action explained</h3>
-        <p>No silent bans. Each alert says <strong>what happened, why, and what Sigh did</strong>, with an Undo button. Your staff never has to guess.</p>
-      </article>
-      <article class="card glow">
-        <div class="ic">🤖</div>
-        <h3>AI moderation</h3>
-        <p>Threats and harassment that keyword filters miss. Rules run first, AI only for the unclear ones.</p>
-      </article>
-      <article class="card glow">
-        <span class="badge-prem">Business · soon</span>
-        <div class="ic">🕸️</div>
-        <h3>Shared scam network</h3>
-        <p>A scam caught in one Sigh server is <strong>blocked in all of them</strong>. Every new server makes everyone safer.</p>
-      </article>
-      <article class="card glow wide">
-        <span class="badge-prem">Business · soon</span>
-        <div class="ic">📊</div>
-        <h3>Weekly security report</h3>
-        <p>Every week: <strong>what was blocked, what's still risky, and what to fix.</strong> Plus an incident timeline for every attack.</p>
-      </article>
-    </div>
-    </div><!-- /.puff-host -->
-
-    <p class="tags-title">Also included: the everyday tools your server already needs, free: <span class="swipe-hint" style="margin:0 0 0 4px">swipe →</span></p>
-    <div class="tags swipe">
-      <span class="tag-chip">👋 Welcome messages</span>
-      <span class="tag-chip">🏷️ Auto roles</span>
-      <span class="tag-chip">🎭 Reaction roles</span>
-      <span class="tag-chip">⭐ Leaderboard &amp; activity roles</span>
-      <span class="tag-chip">🎫 Tickets</span>
-      <span class="tag-chip">🎁 Giveaways</span>
-      <span class="tag-chip">🗳️ Polls</span>
-      <span class="tag-chip">⏰ Reminders</span>
-      <span class="tag-chip">💤 AFK status</span>
-      <span class="tag-chip">📌 Starboard</span>
-      <span class="tag-chip">🔗 Spam &amp; link filter</span>
-      <span class="tag-chip">🤖 AI moderation</span>
-      <span class="tag-chip">📜 Basic logs</span>
-      <span class="tag-chip">🌍 Translation</span>
-      <span class="tag-chip">🚨 Raid lockdown</span>
-      <span class="tag-chip">🚫 Blocked words</span>
-      <span class="tag-chip">📺 Channel tools</span>
-      <span class="tag-chip">🩺 Server checkup</span>
-      <span class="tag-chip">🔊 Join to Create voice</span>
-      <span class="tag-chip">🍯 Honeypot trap channel</span>
-      <span class="tag-chip">🏷️ Give &amp; take roles</span>
-      <span class="tag-chip">📜 Answers from your rules</span>
-      <span class="tag-chip">📋 Server info card</span>
-    </div>
-    <p class="tags-soon">Coming soon: mini-games.</p>
-  </div>
-</section>
-
-<!-- ================= HOW IT WORKS ================= -->
-<section id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">How it works</span>
-      <h2>Ready in about <span class="accent">one minute.</span></h2>
-    </div>
-    <div class="steps swipe">
-      <article class="card step">
-        <div class="num">1</div>
-        <h3>Add the bot</h3>
-        <p>Click <strong>Add to Discord</strong> and pick your server.</p>
-      </article>
-      <article class="card step">
-        <div class="num">2</div>
-        <h3>Tell it what you want</h3>
-        <p>Mention the bot and write in normal English.</p>
-        <code>@<span data-bot-name>Sigh</span> welcome new people and give them the Member role</code>
-      </article>
-      <article class="card step">
-        <div class="num">3</div>
-        <h3>Check and confirm</h3>
-        <p>The bot shows you the plan. <strong>Nothing big happens without your OK.</strong></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= LAYERS: companion to verification bots ================= -->
-<section id="layers">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Two layers</span>
-      <h2>Keep your bot at the door. <span class="accent">Add Sigh inside.</span></h2>
-      <p class="lead">Verification bots are great at stopping alts and raiders <strong>before</strong> they join. But a hacked member, a scam link or a bad permission is already inside. That's where Sigh works.</p>
-    </div>
-    <div class="compare swipe">
-      <div class="card old door">
-        <h3>🚪 At the door</h3>
-        <div class="meta">Double Counter, Wick &amp; other verification bots</div>
-        <ul>
-          <li><span><b>Alt accounts</b>One person, one account.</span></li>
-          <li><span><b>VPN and ban evaders</b>Blocked before they see a channel.</span></li>
-          <li><span><b>Raiders at join</b>Stopped at verification.</span></li>
-        </ul>
-      </div>
-      <div class="card glow new">
-        <h3><span class="logo-tile" style="width:28px;height:28px;border-radius:8px"><svg style="width:18px;height:18px"><use href="#logo"/></svg></span>Inside, with <span data-bot-name>Sigh</span></h3>
-        <div class="meta">Everything after the join</div>
-        <ul>
-          <li><span><b>Hacked real accounts</b>Trusted members whose accounts got stolen.</span></li>
-          <li><span><b>Scams in chat</b>Fake giveaways, phishing links, fake support.</span></li>
-          <li><span><b>Raids in progress</b>Auto lockdown and honeypot traps.</span></li>
-          <li><span><b>Risky settings</b>Bad permissions found and fixed.</span></li>
-          <li><span><b>Plain-English why</b>Every action explained, with Undo.</span></li>
-        </ul>
-      </div>
-    </div>
-    <p class="layers-note">Sigh isn't affiliated with Double Counter or Wick. We just think they're great at the door.</p>
-  </div>
-</section>
-
-<!-- ================= WHO IT'S FOR ================= -->
-<section id="servers">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Who it's for</span>
-      <h2>Any server that <span class="accent">can't afford a bad day.</span></h2>
-    </div>
-    <div class="two swipe">
-      <article class="card glow aud">
-        <div class="ic">🏠</div>
-        <h3>Small servers</h3>
-        <div class="meta">Friend groups · 5–200 members</div>
-        <blockquote>“One friend got hacked and spammed scams to all of us.”</blockquote>
-        <ul class="ticks">
-          <li><span><strong>Protected in one minute.</strong> Shield is on the moment you add Sigh.</span></li>
-          <li><span><strong>One checkup</strong> finds what's risky, one click fixes it.</span></li>
-          <li><span><strong>Free</strong>, plus giveaways, polls and roles when you want them.</span></li>
-        </ul>
-      </article>
-      <article class="card glow aud">
-        <div class="ic">🏟️</div>
-        <h3>Big servers</h3>
-        <div class="meta">Creators, games &amp; paid communities · 1,000+ members</div>
-        <blockquote>“A raid or a scam wave costs us members and trust. Our mods can't watch every channel.”</blockquote>
-        <ul class="ticks">
-          <li><span><strong>Scam, spam and raid protection</strong> around the clock.</span></li>
-          <li><span><strong>Tickets, logs and case history</strong> so staff stay on top.</span></li>
-          <li><span><strong>Weekly security reports</strong> for your staff team <em class="soon">(coming soon)</em>.</span></li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PRICING ================= -->
-<section id="pricing">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">Pricing</span>
-      <h2>Protection is free. <span class="accent">Always.</span></h2>
-      <p class="lead">Every server gets Sigh Shield, the checkup and raid protection for free, because safety shouldn't depend on budget. Pay for more AI, your own brand, or tools for a staff team.</p>
-    </div>
-
-    <div class="card founder-bar founder">
-      <div>
-        <span class="eyebrow">Founder price · until launch</span>
-        <h3>Everything in Pro for one server, <span class="accent">$4.99 once</span>. Keep it forever.</h3>
-        <div class="small founder-countdown" id="founderCountdown" aria-live="polite"></div>
-      </div>
-      <a class="btn btn-primary" data-buy="founder" href="#faq">Get Founder price</a>
-    </div>
-
-    <div class="plans swipe">
-      <article class="card plan">
-        <div class="name">Free</div>
-        <div class="for">Full protection, every server</div>
-        <div class="price"><span class="amount">$0</span><span class="per">forever</span></div>
-        <div class="small">No card needed. On the moment you add Sigh.</div>
-        <ul class="ticks">
-          <li><span><strong>Sigh Shield</strong>: hacked-account guard</span></li>
-          <li><span>Scam, spam &amp; AI moderation</span></li>
-          <li><span>Raid lockdown + honeypot traps</span></li>
-          <li><span>Server checkup with one-click fixes</span></li>
-          <li><span>Every action explained, with Undo</span></li>
-          <li><span>Plain-English setup (<strong>30 free AI replies/day</strong>)</span></li>
-          <li><span>Everyday tools: welcome, roles, tickets, giveaways, polls</span></li>
-        </ul>
-        <a class="btn btn-ghost" data-invite href="#waitlist"><svg><use href="#discord"/></svg>Add for free</a>
-      </article>
-
-      <article class="card glow plan premium">
-        <span class="ribbon">No auto-billing</span>
-        <div class="name">Sigh Pro</div>
-        <div class="for">For one server, for a year</div>
-        <div class="price"><span class="amount">$39.99</span><span class="per">/ year</span></div>
-        <div class="small">One payment. To keep it, pay again next year. We remind you a week before it ends.</div>
-        <ul class="ticks">
-          <li><span><strong>Everything in Free</strong></span></li>
-          <li><span><strong>1,000 AI credits</strong> included every year</span></li>
-          <li><span>Custom bot name, avatar, banner &amp; personality</span></li>
-          <li><span>Weekly security summary <em class="soon">(coming soon)</em></span></li>
-          <li><span>Answers from your own docs <em class="soon">(coming soon)</em></span></li>
-        </ul>
-        <a class="btn btn-primary" data-buy="pro" href="#faq">Get Pro</a>
-      </article>
-
-      <article class="card plan business">
-        <span class="ribbon soon-ribbon">Coming 2027</span>
-        <div class="name">Business</div>
-        <div class="for">Creators, games &amp; paid communities</div>
-        <div class="price"><span class="amount">Early access</span></div>
-        <div class="small">We're building it with the first servers that need it. Tell us what you need and get the early price.</div>
-        <ul class="ticks">
-          <li><span><strong>Everything in Pro</strong></span></li>
-          <li><span>Full security reports + incident timeline for every attack</span></li>
-          <li><span>Staff dashboard &amp; custom rules / allow-lists</span></li>
-          <li><span>AI support agent trained on your docs</span></li>
-          <li><span>Priority support, several servers</span></li>
-        </ul>
-        <a class="btn btn-ghost" data-server href="#waitlist">Get early access</a>
-      </article>
-    </div>
-
-    <div class="card credits">
-      <div>
-        <span class="eyebrow">AI credits</span>
-        <h3>Need more AI? Top up.</h3>
-        <p style="margin-top:8px">When the free daily AI replies run out, credits keep the AI going. <strong>Credits never expire.</strong> Classic tools always work, with or without credits.</p>
-      </div>
-      <div class="packs">
-        <div class="pack"><div class="n">500</div><div class="l">credits</div><div class="p">$1.99</div></div>
-        <div class="pack best"><span class="flag">Popular</span><div class="n">1,500</div><div class="l">credits</div><div class="p">$4.99</div></div>
-        <div class="pack"><span class="flag">Best value</span><div class="n">5,000</div><div class="l">credits</div><div class="p">$12.99</div></div>
-      </div>
-    </div>
-    <p class="fineprint">1 credit = 1 AI reply past the free daily limit. Buy Pro, the Founder price or credits in a ticket in our Discord server (card, Apple Pay, Google Pay or Revolut). Prices in USD. Or earn free credits by inviting friends: <code>/credits</code>.</p>
-  </div>
-</section>
-
-<!-- ================= WAITLIST (sign-up list = our Discord server) ================= -->
-<section id="waitlist">
-  <div class="wrap">
-    <div class="puff-host">
-      <button class="puff puff-wait" type="button" data-puff="done"></button>
-      <div class="card glow waitlist">
-        <div>
-          <span class="eyebrow">Community</span>
-          <h2>Join the <span class="accent">Sigh server.</span></h2>
-          <p class="lead">Questions, ideas and news live in our Discord server. <span data-bot-name>Sigh</span> lives there too, so you can see it work before you add it.</p>
-          <ol class="wl-steps">
-            <li><span class="n">1</span><span>Join the <span data-bot-name>Sigh</span> Discord server</span></li>
-            <li><span class="n">2</span><span>Ask questions or watch <strong>#announcements</strong></span></li>
-            <li><span class="n">3</span><span>Add it to your own server when you're ready</span></li>
-          </ol>
-          <a class="btn btn-primary btn-lg" data-server href="#waitlist"><svg><use href="#discord"/></svg>Join the Discord</a>
-          <p class="wl-note">Free. No email needed. Leave any time.</p>
-        </div>
-        <div class="chat wl-preview" aria-label="Example: an announcement in our Discord server">
-          <div class="chat-top"><span class="hash">#</span>announcements<span class="live">example</span></div>
-          <div class="wl-body">
-            <div class="msg">
-              <div class="av bot"><svg><use href="#logo"/></svg></div>
-              <div>
-                <div class="who"><span data-bot-name>Sigh</span> <span class="tag">BOT</span></div>
-                <p>…morning. Questions go in the support channel. New features show up here first.</p>
-                <div class="done"><span>Invite link is pinned above</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">FAQ</span>
-      <h2>Questions? <span class="accent">Answers.</span></h2>
-    </div>
-    <div class="faq puff-host">
-      <button class="puff puff-faq left" type="button" data-puff="nap"></button>
-      <details open>
-        <summary>Can I add the bot to my server?</summary>
-        <div class="a">Right now. <span data-bot-name>Sigh</span> is in <strong>open beta</strong> and free to add: press <strong>Add to Discord</strong>. Questions or ideas? Join our <a data-server href="#waitlist">Discord server</a>.</div>
-      </details>
-      <details>
-        <summary>Is it really free?</summary>
-        <div class="a">Yes. <strong>All protection is free forever</strong>: Sigh Shield, scam and raid protection, the checkup and every everyday tool. Every server also gets <strong>free AI replies every day</strong>. You only pay for Pro, more AI credits, or Business when it launches.</div>
-      </details>
-      <details>
-        <summary>Is Pro a subscription?</summary>
-        <div class="a">Not an automatic one. <strong>Sigh Pro is $39.99 per server per year</strong>, paid once. Nothing is billed automatically: a week before the year ends we send a reminder, and you renew by paying again. If you don't, your server simply goes back to the free version (custom name and look are removed, everything free keeps working). Until our public launch (end of January 2027) you can get Premium for one server for <strong>$4.99 once</strong> at the Founder price instead, and keep it forever. Everyone who already paid $4.99 keeps it.</div>
-      </details>
-      <details>
-        <summary>What are AI credits?</summary>
-        <div class="a">AI replies cost us real money, so the free AI has a daily limit. <strong>1 credit = 1 normal AI reply.</strong> Pro (each year) and the Founder price include 1,000 credits, and you can buy more any time. Credits never expire.</div>
-      </details>
-      <details>
-        <summary>What happens when the free AI runs out?</summary>
-        <div class="a">The AI takes a break until the next day, unless your server has credits. <strong>Everything else keeps working</strong>: moderation, filters, roles, welcome messages, giveaways, tickets and all other classic tools. On very busy days, free AI may pause earlier.</div>
-      </details>
-      <details>
-        <summary>I already use Double Counter. Do I need Sigh?</summary>
-        <div class="a">They do different jobs. Double Counter checks people <strong>when they join</strong>. Sigh watches <strong>what happens after</strong>: a long-time member's account getting hacked, scam links in chat, a raid in progress, risky permissions. Run both. Sigh never touches verification.</div>
-      </details>
-      <details>
-        <summary>Why doesn't Sigh need Administrator?</summary>
-        <div class="a">A security bot shouldn't ask for more than it uses. Sigh asks for specific permissions only, and you can see every one on the invite screen before adding it.</div>
-      </details>
-      <details>
-        <summary>Can the AI ban people by itself?</summary>
-        <div class="a">No. For big actions like bans, kicks or deleting channels, the bot <strong>asks a moderator first</strong>.</div>
-      </details>
-      <details>
-        <summary>What happens to our messages?</summary>
-        <div class="a">Messages that need the AI are sent to our AI provider to create a reply. We store as little as possible and never sell your data. The full details will be in our Privacy Policy before launch.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
-<section>
-  <div class="wrap">
-    <div class="cta">
-      <div>
-        <h2>Keep your door bot. Add the inside layer.</h2>
-        <p>Sigh Shield is free on every server and on the moment you add it.</p>
-      </div>
-      <a class="btn btn-white btn-lg" data-invite href="#waitlist"><svg><use href="#discord"/></svg>Add to Discord</a>
-    </div>
-  </div>
-</section>
-
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="brand" href="#top"><span class="logo-tile"><svg><use href="#logo"/></svg></span><span data-bot-name>Sigh</span></a>
-        <p>The AI security bot for Discord.</p>
-      </div>
-      <div>
-        <h4>Product</h4>
-        <ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li></ul>
-      </div>
-      <div>
-        <h4>Help</h4>
-        <ul><li><a href="docs/">Docs</a></li><li><a href="tour/" data-loader-link>Tour</a></li><li><a href="brand/">Brand kit</a></li><li><a href="#faq">FAQ</a></li><li><a data-support href="#faq">Support server</a></li></ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul><li><a href="terms/">Terms of Service</a></li><li><a href="privacy/">Privacy Policy</a></li></ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="year">2026</span> <span data-bot-name>Sigh</span></span>
-      <span>Not affiliated with Discord Inc.</span>
-    </div>
-  </div>
-</footer>
-
+<footer class="w"><span>© <span id="year">2026</span> Sigh</span><a href="pricing/">Pricing</a><a href="docs/">Docs</a><a href="brand/">Brand</a><a data-server href="https://discord.gg/AewDEmvzEK">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></footer>
 <script>
-  /* ===== POWERING LINE + SERVER SHOWCASE: numbers and servers from stats.json ===== */
-  (() => {
-    const SHOWCASE_MIN_SERVERS = 3; // fewer qualifying servers than this → no row (an almost-empty row looks worse than none)
-    const fmt = (n) => Math.round(n).toLocaleString("en");
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-    fetch("stats.json?nc=" + Date.now()).then((r) => r.ok ? r.json() : null).then((d) => {
-      if (!d) return;
-      for (const el of document.querySelectorAll("[data-stat]")) {
-        const to = Number(d[el.dataset.stat]);
-        if (!Number.isFinite(to)) continue;
-        if (still) { el.textContent = fmt(to); continue; }
-        const t0 = performance.now();
-        const step = (t) => { const p = Math.min(1, (t - t0) / 1200); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step);
-      }
-      // Hero network: real servers with an icon (name + icon only). Fewer than 2 → keep just the Shield card.
-      const hero = (Array.isArray(d.hero) ? d.hero : []).filter((h) => h && h.name && /^https:\/\/cdn\.discordapp\.com\//.test(h.icon || ""));
-      const slots = [...document.querySelectorAll(".hero-visual .srv-card:not(.srv-add)")];
-      // Shuffle on every visit; with more servers than cards, swap one card every few seconds.
-      for (let n = hero.length - 1; n > 0; n--) { const k = Math.floor(Math.random() * (n + 1)); [hero[n], hero[k]] = [hero[k], hero[n]]; }
-      const fill = (el, h) => {
-        el.textContent = "";
-        const img = Object.assign(document.createElement("img"), { className: "srv-ic", src: h.icon, alt: "", loading: "lazy", width: 38, height: 38 });
-        const meta = document.createElement("div"); meta.className = "srv-meta";
-        const b = document.createElement("b"); b.textContent = h.name;
-        const sp = document.createElement("span"); sp.textContent = "Uses Sigh";
-        meta.append(b, sp);
-        const ev = document.createElement("span"); ev.className = "srv-ev"; ev.innerHTML = "<i></i>Protected";
-        el.append(img, meta, ev); el.hidden = false;
-      };
-      if (hero.length >= 2) {
-        const shown = hero.slice(0, slots.length), queue = hero.slice(slots.length);
-        shown.forEach((h, n) => fill(slots[n], h));
-        if (queue.length && !still) {
-          let slot = 0;
-          setInterval(() => {
-            if (document.hidden) return;
-            const k = slot % shown.length, el = slots[k], next = queue.shift();
-            queue.push(shown[k]); shown[k] = next;
-            el.classList.add("swap");
-            setTimeout(() => { fill(el, next); el.classList.remove("swap"); }, 450);
-            slot++;
-          }, 4000);
-        }
-      }
-      const list = Array.isArray(d.showcase) ? d.showcase : [];
-      if (list.length < SHOWCASE_MIN_SERVERS) return;
-      const card = (s) => `<div class="srv">${s.icon
-          ? `<img class="srv-icon" src="${esc(s.icon)}" alt="" width="52" height="52">`
-          : `<span class="srv-icon">${esc([...s.name].filter((c) => /\p{L}|\p{N}/u.test(c)).slice(0, 2).join("").toUpperCase() || "#")}</span>`}
-        <div><span class="srv-name">${esc(s.name)}${s.partnered ? '<span class="badge" title="Discord Partner">∞</span>' : s.verified ? '<span class="badge" title="Verified">✓</span>' : ""}</span>
-        <span class="srv-count">${fmt(s.members)} members</span></div></div>`;
-      // Repeat the list until it's wide enough, then twice more so the loop is seamless.
-      let row = list.map(card).join("");
-      while (row.split('class="srv"').length - 1 < 8) row += list.map(card).join("");
-      const box = document.querySelector(".showcase");
-      const track = box.querySelector(".showcase-track");
-      track.innerHTML = row + `<div style="display:contents" aria-hidden="true">${row}</div>`;
-      track.style.setProperty("--showcase-dur", `${Math.max(30, (row.split('class="srv"').length - 1) * 5)}s`);
-      box.hidden = false;
-    }).catch(() => {});
-  })();
-
-  /* ===== SITE SETTINGS — change these in one place ===== */
   const SITE = {
     botName: "Sigh",
     clientId: "1579165709441826836", // Discord application ID → turns on the "Add to Discord" buttons
@@ -693,254 +107,26 @@
     premiumUrl: "https://discord.gg/AewDEmvzEK", // buying = a Buy ticket in Sigh HQ (#purchase, Revolut payment buttons)
   };
 
-  document.documentElement.classList.add("js");
-
-  // Bot name everywhere
-  document.querySelectorAll("[data-bot-name]").forEach(el => el.textContent = SITE.botName);
   document.getElementById("year").textContent = new Date().getFullYear();
-
-  // Add to Discord buttons: real invite link once clientId is set, otherwise "soon"
-  document.querySelectorAll("[data-invite]").forEach(a => {
-    if (SITE.clientId) {
-      a.href = `https://discord.com/oauth2/authorize?client_id=${SITE.clientId}&permissions=${SITE.permissions}&scope=bot+applications.commands`;
-      a.target = "_blank"; a.rel = "noopener";
-    } else {
-      a.classList.add("is-soon");
-      a.title = "Launching soon";
-      a.insertAdjacentHTML("beforeend", '<span class="soon">Soon</span>');
-    }
-  });
-  document.querySelectorAll("[data-buy]").forEach(a => {
-    if (SITE.premiumUrl) { a.href = SITE.premiumUrl; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.classList.add("is-soon"); a.insertAdjacentHTML("beforeend", '<span class="soon">Soon</span>'); }
-  });
-  document.querySelectorAll("[data-support]").forEach(a => {
-    const url = SITE.supportUrl || SITE.serverUrl;
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-  });
-  // Sign-up list buttons/links: our Discord server once serverUrl is set
-  document.querySelectorAll("[data-server]").forEach(a => {
-    if (SITE.serverUrl) { a.href = SITE.serverUrl; a.target = "_blank"; a.rel = "noopener"; }
-    else if (a.classList.contains("btn")) { a.classList.add("is-soon"); a.title = "Link coming soon"; a.insertAdjacentHTML("beforeend", '<span class="soon">Soon</span>'); }
-  });
-
-  // ===== Puff, the mascot: peeks out from behind cards here and there =====
-  // Same drawing as brand/brand-sheet.html, but coloured by the theme (white in dark mode, ink in light mode).
-  (function () {
-    const QUOTES = {
-      sigh: ["…fine. I got it.", "take a breath.", "one sentence. that's all I need.", "no dashboards. you're welcome."],
-      peek: ["someone said @everyone?", "I saw that scam link.", "…I'm watching. calmly."],
-      nap:  ["huh? …oh. still quiet.", "five more minutes.", "wake me when it's launch day."],
-      done: ["sorted. you're welcome.", "join the server. I'll ping you.", "the list is the Discord. easy."],
-    };
-    function draw(mood) {
-      const eyes = {
-        sigh: `<path class="pks" d="M62 96q12 13 24 0M114 96q12 13 24 0" stroke-width="6.5" stroke-linecap="round"/>`,
-        peek: `<path class="pks" d="M62 98q12 10 24 0" stroke-width="6.5" stroke-linecap="round"/>
-               <g class="eye-open"><ellipse class="pkf" cx="126" cy="96" rx="9" ry="10"/><circle class="pwf" cx="129" cy="92" r="3"/></g>
-               <path class="pks" d="M113 80q13-6 26 1" stroke-width="5" stroke-linecap="round"/>`,
-        nap:  `<path class="pks" d="M62 99h24M114 99h24" stroke-width="6.5" stroke-linecap="round"/>`,
-        done: `<path class="pks" d="M62 101q12-13 24 0M114 101q12-13 24 0" stroke-width="6.5" stroke-linecap="round"/>`,
-      }[mood];
-      const mouth = {
-        sigh: `<ellipse class="pkf" cx="100" cy="123" rx="6.5" ry="5.5"/>`,
-        peek: `<path class="pks" d="M91 124q9 3 18-3" stroke-width="5" stroke-linecap="round"/>`,
-        nap:  `<path class="pks" d="M94 123q6 4 12 0" stroke-width="5" stroke-linecap="round"/>`,
-        done: `<path class="pks" d="M88 119q12 12 24 0" stroke-width="5.5" stroke-linecap="round"/>`,
-      }[mood];
-      const arms = {
-        sigh: `<path class="pws" d="M33 110q-16 10-13 30M167 110q16 10 13 30" stroke-width="11" stroke-linecap="round"/>`,
-        peek: `<path class="pws" d="M33 110q-16 10-13 30" stroke-width="11" stroke-linecap="round"/>
-               <path class="pws" d="M167 104q20-4 24-24" stroke-width="11" stroke-linecap="round"/>`,
-        nap:  `<path class="pws" d="M36 128q-6 14 8 20M164 128q6 14-8 20" stroke-width="11" stroke-linecap="round"/>`,
-        done: `<path class="pws" d="M33 112q-16 10-13 30" stroke-width="11" stroke-linecap="round"/>
-               <g class="wave"><path class="pws" d="M167 108q18 0 26-18" stroke-width="11" stroke-linecap="round"/>
-               <path class="pws" d="M186 50l9 9 16-20" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`,
-      }[mood];
-      const extra = {
-        sigh: `<g class="breath" stroke-width="5" stroke-linecap="round"><path class="pws" d="M170 62q10-10 21 0"/><path class="pws" d="M178 44q9-8 18 0"/></g>`,
-        peek: `<g><rect class="pwf" x="178" y="22" width="7" height="22" rx="3.5"/><circle class="pwf" cx="181.5" cy="53" r="4"/></g>`,
-        nap:  `<g class="zz" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700"><text class="pwf" x="168" y="46" font-size="34">z</text><text class="pwf" x="194" y="20" font-size="24" opacity=".7">z</text></g>`,
-        done: ``,
-      }[mood];
-      const blush = `<ellipse class="pkf" cx="56" cy="116" rx="9" ry="5" opacity=".07"/><ellipse class="pkf" cx="144" cy="116" rx="9" ry="5" opacity=".07"/>`;
-      return `<svg viewBox="0 0 220 200" aria-hidden="true">${arms}<g class="body">
-        <path class="pwf" d="M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z"/>
-        ${blush}${eyes}${mouth}</g>${extra}</svg>`;
-    }
-
-    window.PuffDraw = draw; // the tour's narrator uses the same drawing
-    document.querySelectorAll("[data-puff-art]").forEach((el) => { el.innerHTML = draw(el.dataset.puffArt); });
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pick = list => list[Math.floor(Math.random() * list.length)];
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    const name = SITE.botName;
-
-    function setup(btn) {
-      const mood = btn.dataset.puff;
-      btn.innerHTML = `<span class="puff-fig">${draw(mood)}<span class="puff-say" role="status"></span></span>`;
-      btn.setAttribute("aria-label", `Puff, the ${name} mascot. Click for a word from Puff.`);
-      const fig = btn.querySelector(".puff-fig"), say = btn.querySelector(".puff-say");
-      let timer, last = "";
-      btn.addEventListener("click", async () => {
-        let q = pick(QUOTES[mood]);
-        if (q === last) q = pick(QUOTES[mood]);
-        last = q;
-        say.textContent = q;
-        btn.classList.remove("hop"); void btn.offsetWidth; btn.classList.add("hop", "talk");
-        // the napping one opens an eye for a moment, then dozes off again
-        if (mood === "nap") fig.querySelector("svg").outerHTML = draw("peek");
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          btn.classList.remove("talk");
-          if (mood === "nap") fig.querySelector("svg").outerHTML = draw("nap");
-        }, 2800);
-      });
-      return btn;
-    }
-
-    const spots = [...document.querySelectorAll(".puff[data-puff]")].map(setup);
-    if (calm || !("IntersectionObserver" in window)) return;
-
-    // He ducks behind the card and pops up when you scroll to him…
-    spots.forEach(b => b.classList.add("is-down"));
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      e.target.classList.toggle("in-view", e.isIntersecting);
-      if (e.isIntersecting && e.target.classList.contains("is-down")) {
-        setTimeout(() => e.target.classList.remove("is-down"), 450);
-      } else if (!e.isIntersecting) e.target.classList.add("is-down");
-    }), { threshold: .6 });
-    spots.forEach(b => io.observe(b));
-
-    // …and now and then one on screen ducks and comes back up, as if he moved.
-    setInterval(async () => {
-      const seen = spots.filter(b => b.classList.contains("in-view") && !b.classList.contains("is-down") && !b.classList.contains("talk"));
-      if (!seen.length || document.hidden) return;
-      const b = pick(seen);
-      b.classList.add("is-down");
-      await wait(1800 + Math.random() * 1500);
-      if (b.classList.contains("in-view")) b.classList.remove("is-down");
-    }, 9000);
-
-    // A Puff that sneaks in from the right edge of the screen a few times per visit (wide screens only).
-    if (!matchMedia("(min-width: 981px)").matches) return;
-    const edge = Object.assign(document.createElement("button"), { type: "button", className: "puff puff-edge" });
-    edge.dataset.puff = "peek";
-    setup(edge);
-    document.body.append(edge);
-    let shown = 0, hover = false;
-    edge.addEventListener("mouseenter", () => hover = true);
-    edge.addEventListener("mouseleave", () => hover = false);
-    async function sneak() {
-      if (shown >= 3) return;
-      if (!document.hidden && scrollY > 400) {
-        shown++;
-        edge.classList.add("out");
-        await wait(6000);
-        while (hover || edge.classList.contains("talk")) await wait(800);
-        edge.classList.remove("out");
-      }
-      setTimeout(sneak, 40000 + Math.random() * 30000);
-    }
-    setTimeout(sneak, 15000);
-  })();
-
-  // Theme toggle
-  const root = document.documentElement, themeBtn = document.getElementById("themeBtn");
-  const syncLabel = () => themeBtn.setAttribute("aria-label",
-    root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-  syncLabel();
-  themeBtn.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    syncLabel();
-  });
-  matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
-    let saved = null; try { saved = localStorage.getItem("theme"); } catch (_) {}
-    if (!saved) { root.dataset.theme = e.matches ? "light" : "dark"; syncLabel(); }
-  });
-
-  // Scroll reveal: sections fade in as you scroll to them
-  (function () {
-    const els = document.querySelectorAll(".sec-head, .swipe, .say-grid, .credits, .fineprint, .faq details, .cta, #how .card");
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    els.forEach(el => el.classList.add("reveal"));
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    els.forEach(el => io.observe(el));
-  })();
-
-  // Swipe rows (phone): dots under each row show where you are
-  document.querySelectorAll(".swipe:not(.tags)").forEach(row => {
-    const items = [...row.children];
-    const dots = document.createElement("div");
-    dots.className = "dots";
-    dots.innerHTML = items.map((_, i) => `<button type="button" aria-label="Show item ${i + 1} of ${items.length}"></button>`).join("");
-    row.after(dots);
-    const btns = [...dots.children];
-    const update = () => {
-      const step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 1;
-      const atEnd = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4;
-      const i = atEnd ? items.length - 1 : Math.min(items.length - 1, Math.round(row.scrollLeft / step));
-      btns.forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
-    };
-    btns.forEach((b, i) => b.addEventListener("click", () =>
-      row.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: "smooth" })));
-    row.addEventListener("scroll", update, { passive: true });
-    update();
-  });
-
-</script>
-
-<script>
-  /* ===== FOUNDER PRICE COUNTDOWN: days left until public launch ends the $4.99 price ===== */
-  (() => {
-    const el = document.getElementById("founderCountdown");
-    if (!el) return;
-    const FOUNDER_ENDS = Date.UTC(2027, 1, 1); // 1 Feb 2027 00:00 UTC — keep in sync with the bot's FOUNDER_ENDS
-    const days = Math.ceil((FOUNDER_ENDS - Date.now()) / 86400000);
-    if (days > 1) el.textContent = `⏳ ${days} days left at this price`;
-    else if (days === 1) el.textContent = "⏳ Last day at this price";
-    else { el.textContent = ""; el.closest(".founder")?.classList.add("ended"); }
-  })();
-</script>
-<script>
-/* Nav: solid background after scrolling, active section underline, mobile menu */
-(() => {
-  const bar = document.getElementById("topbar"), btn = document.getElementById("menuBtn"), menu = document.getElementById("mobileMenu");
-  const onScroll = () => bar.classList.toggle("scrolled", scrollY > 8);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  btn.addEventListener("click", () => { const open = bar.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); });
-  menu.addEventListener("click", (e) => { if (e.target.closest("a")) { bar.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
-  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-  const secs = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
-  secs.forEach((x) => io.observe(x));
-})();
-</script>
-<script>
-  /* ===== ATTACK: steps light up one by one while the section is on screen, then loop ===== */
-  (() => {
-    const box = document.getElementById("atk"); if (!box) return;
-    const steps = [...box.querySelectorAll(".atk-steps li")], clock = box.querySelector(".atk-clock span");
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const at = [0.4, 1.1, 1.6, 2.3]; // seconds shown on the little clock for each step
-    let k = -1, timer = null;
-    const show = (n) => {
-      k = n; box.dataset.step = n;
-      steps.forEach((li, j) => { li.classList.toggle("on", j === n); li.classList.toggle("past", j < n); });
-      clock.textContent = at[n].toFixed(1);
-    };
-    steps.forEach((li, j) => li.addEventListener("click", () => { show(j); restart(); }));
-    const tick = () => show(k + 1 > 3 ? 0 : k + 1);
-    const restart = () => { clearInterval(timer); timer = setInterval(tick, k === 3 ? 4200 : 2600); };
-    if (calm) { show(3); return; }
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { if (k < 0) show(0); clearInterval(timer); timer = setInterval(() => { tick(); }, 2600); }
-      else clearInterval(timer);
-    }, { threshold: .4 }).observe(box);
-  })();
+  const inviteUrl = `https://discord.com/oauth2/authorize?client_id=${SITE.clientId}&permissions=${SITE.permissions}&scope=bot+applications.commands`;
+  const ext = (a, url) => { a.href = url; a.target = "_blank"; a.rel = "noopener"; };
+  document.querySelectorAll("[data-invite]").forEach((a) => ext(a, inviteUrl));
+  document.querySelectorAll("[data-buy]").forEach((a) => ext(a, SITE.premiumUrl)); // buying = a Buy ticket in Sigh HQ
+  document.querySelectorAll("[data-server]").forEach((a) => ext(a, SITE.serverUrl));
+  // Founder countdown (keep FOUNDER_ENDS in sync with the bot)
+  (() => { const el = document.getElementById("founderCountdown"); if (!el) return;
+    const days = Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 864e5);
+    if (days > 1) el.textContent = `${days} days left. Keep it forever.`; else if (days === 1) el.textContent = "Last day. Keep it forever."; else el.closest(".founder").remove(); })();
+  // Real numbers + approved server icons (stats.json is written by the bot's npm run site-stats)
+  fetch("stats.json?nc=" + Date.now()).then((r) => r.ok ? r.json() : null).then((d) => {
+    if (!d) return;
+    document.querySelectorAll("[data-stat]").forEach((el) => { const n = Number(d[el.dataset.stat]); if (Number.isFinite(n)) el.textContent = n.toLocaleString("en"); });
+    const box = document.getElementById("usedIcons");
+    (d.hero || []).filter((h) => /^https:\/\/cdn\.discordapp\.com\//.test(h.icon || "")).slice(0, 6).forEach((h) => {
+      box.append(Object.assign(document.createElement("img"), { src: h.icon.replace("size=128", "size=64"), alt: h.name, title: h.name, width: 34, height: 34, loading: "lazy" }));
+    });
+    if (!box.children.length) document.getElementById("used").querySelector("span").textContent = "Protecting servers";
+  }).catch(() => {});
 </script>
 <script src="assets/lenis.min.js"></script>
 <script>
@@ -981,7 +167,7 @@
 
     // Heavy, smooth wheel scrolling on desktop (touch keeps the phone's own scrolling).
     if (calm || !window.Lenis || matchMedia("(pointer: coarse)").matches) return;
-    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: { offset: -84 } });
+    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: true });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   })();
 </script>
@@ -1008,6 +194,5 @@
     // coming back with the browser's Back button: don't stay stuck on the loader
     addEventListener("pageshow", (e) => { if (e.persisted) document.querySelectorAll(".loader.leaving").forEach((l) => l.remove()); });
   })();
-</script>
-</body>
+</script></body>
 </html>
