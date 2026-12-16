@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
@@ -150,6 +150,43 @@
   </div>
   <!-- Filled from stats.json; stays hidden until enough servers qualify (see SHOWCASE_MIN_SERVERS below) -->
   <div class="showcase" hidden aria-label="Servers using Sigh"><div class="showcase-track"></div></div>
+</section>
+
+<!-- ================= ATTACK: what Sigh does in the seconds after a hacked account posts ================= -->
+<section id="attack">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How Sigh sees an attack</span>
+      <h2>A hacked account, <span class="accent">stopped in seconds.</span></h2>
+      <p class="lead">A member's account gets stolen and posts a scam everywhere. This is what happens next, step by step.</p>
+    </div>
+    <div class="atk" id="atk">
+      <ol class="atk-steps">
+        <li data-s="0"><span class="atk-n">1</span><div><b>Spot it</b><span>The same message in 3 channels in 4 seconds. People don't type like that.</span></div></li>
+        <li data-s="1"><span class="atk-n">2</span><div><b>Clean it up</b><span>Every copy is deleted, in every channel, before most people see it.</span></div></li>
+        <li data-s="2"><span class="atk-n">3</span><div><b>Pause the account</b><span>A 1 hour timeout, plus a DM to the member on how to get their account back.</span></div></li>
+        <li data-s="3"><span class="atk-n">4</span><div><b>Tell your staff why</b><span>A plain-English alert with an Undo button. Nothing happens in the dark.</span></div></li>
+      </ol>
+      <div class="atk-screen" aria-hidden="true">
+        <div class="atk-chans">
+          <div class="atk-ch" data-c="general"><span># general</span><p class="atk-msg"><i style="background:#0ea5e9">A</i><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
+          <div class="atk-ch" data-c="memes"><span># memes</span><p class="atk-msg"><i style="background:#0ea5e9">A</i><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
+          <div class="atk-ch" data-c="events"><span># events</span><p class="atk-msg"><i style="background:#0ea5e9">A</i><b>Alex</b> 🎁 giving away my Nitro → <u>steamcommunlty-gift.com</u></p></div>
+        </div>
+        <div class="atk-badge"><span>⏸</span> Alex is timed out for 1 hour · DM sent</div>
+        <div class="atk-alert">
+          <div class="atk-who"><span class="logo-tile"><svg><use href="#logo"/></svg></span><b>Sigh</b><em>APP</em><small>#mod-log</small></div>
+          <div class="atk-emb">
+            <h5>🛡️ Sigh Shield stopped a possible hacked account</h5>
+            <p><b>Why:</b> the same message in 3 channels within 4 seconds.</p>
+            <p><b>What I did:</b> deleted 3 messages, timed out for 1 hour, sent them steps to secure their account.</p>
+            <div class="atk-btns"><span>↩ Undo (remove timeout)</span><span>Add Sigh to another server</span></div>
+          </div>
+        </div>
+        <div class="atk-clock"><span>0.0</span>s</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ================= TOUR: animated walkthrough of real commands ================= -->
@@ -588,7 +625,7 @@
       </div>
       <div>
         <h4>Help</h4>
-        <ul><li><a href="docs/">Docs</a></li><li><a href="#faq">FAQ</a></li><li><a data-support href="#faq">Support server</a></li></ul>
+        <ul><li><a href="docs/">Docs</a></li><li><a href="tour/" data-loader-link>Tour</a></li><li><a href="brand/">Brand kit</a></li><li><a href="#faq">FAQ</a></li><li><a data-support href="#faq">Support server</a></li></ul>
       </div>
       <div>
         <h4>Legal</h4>
@@ -1276,6 +1313,29 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
   secs.forEach((x) => io.observe(x));
 })();
+</script>
+<script>
+  /* ===== ATTACK: steps light up one by one while the section is on screen, then loop ===== */
+  (() => {
+    const box = document.getElementById("atk"); if (!box) return;
+    const steps = [...box.querySelectorAll(".atk-steps li")], clock = box.querySelector(".atk-clock span");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const at = [0.4, 1.1, 1.6, 2.3]; // seconds shown on the little clock for each step
+    let k = -1, timer = null;
+    const show = (n) => {
+      k = n; box.dataset.step = n;
+      steps.forEach((li, j) => { li.classList.toggle("on", j === n); li.classList.toggle("past", j < n); });
+      clock.textContent = at[n].toFixed(1);
+    };
+    steps.forEach((li, j) => li.addEventListener("click", () => { show(j); restart(); }));
+    const tick = () => show(k + 1 > 3 ? 0 : k + 1);
+    const restart = () => { clearInterval(timer); timer = setInterval(tick, k === 3 ? 4200 : 2600); };
+    if (calm) { show(3); return; }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (k < 0) show(0); clearInterval(timer); timer = setInterval(() => { tick(); }, 2600); }
+      else clearInterval(timer);
+    }, { threshold: .4 }).observe(box);
+  })();
 </script>
 <script src="assets/lenis.min.js"></script>
 <script>

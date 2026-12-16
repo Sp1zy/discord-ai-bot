@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigh brand kit: logo, colours and descriptions</title>
+<meta name="description" content="Logo, colours, screenshots and ready-made descriptions for writing about Sigh, the AI security bot for Discord.">
+<meta property="og:title" content="Sigh brand kit">
+<meta property="og:description" content="Logo, colours and descriptions for writing about Sigh.">
+<meta property="og:url" content="https://sigh.rest/brand/">
+<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+<link rel="canonical" href="https://sigh.rest/brand/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- Set the theme before the page draws (no flash of the wrong theme) -->
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=4">
+<style>
+  .bk { padding: 104px 0 110px; }
+  .bk h1 { font-size: clamp(36px, 4.4vw, 54px); letter-spacing: -.045em; line-height: 1.04; }
+  .bk .lead { margin-top: 12px; }
+  .bk h2 { font-size: 24px; letter-spacing: -.03em; margin: 56px 0 16px; }
+  .bk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .bk-card { border: 1px solid var(--border-2); border-radius: 18px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column; }
+  .bk-card .art { display: grid; place-items: center; min-height: 170px; background: #09090b; border-bottom: 1px solid var(--border); }
+  .bk-card .art.light { background: #f5f5f7; }
+  .bk-card .art img { max-width: 100%; display: block; }
+  .bk-card .meta { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+  .bk-card .meta span { color: var(--dim); font-size: 12.5px; display: block; }
+  .bk-card .meta a { flex: none; font-weight: 600; font-size: 13.5px; color: var(--text); text-decoration: none; border: 1px solid var(--border-2); padding: 6px 11px; border-radius: 9px; }
+  .bk-card .meta a:hover { border-color: var(--accent-line); }
+  .tile { width: 104px; height: 104px; border-radius: 28px; display: grid; place-items: center; background: #fff; color: #09090b; box-shadow: 0 0 30px rgba(255,255,255,.3); }
+  .tile svg { width: 66px; height: 66px; --accent-strong: #fff; }
+  .art.light .tile { background: #111113; color: #fff; box-shadow: none; } .art.light .tile svg { --accent-strong: #111113; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .sw button { all: unset; cursor: pointer; border: 1px solid var(--border-2); border-radius: 14px; overflow: hidden; background: var(--surface); }
+  .sw i { display: block; height: 74px; border-bottom: 1px solid var(--border); }
+  .sw div { padding: 10px 12px; font-size: 14px; font-weight: 600; } .sw small { display: block; color: var(--dim); font: 500 12.5px ui-monospace, Menlo, monospace; margin-top: 2px; }
+  .copy { display: grid; gap: 12px; }
+  .copy-item { border: 1px solid var(--border-2); border-radius: 14px; background: var(--surface); padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: start; }
+  .copy-item small { grid-column: 1 / -1; color: var(--dim); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .copy-item p { color: var(--text); line-height: 1.5; }
+  .copy-item button, .sw button { font: inherit; }
+  .copy-item button { cursor: pointer; border: 1px solid var(--border-2); background: transparent; color: var(--text); border-radius: 9px; padding: 6px 11px; font-weight: 600; font-size: 13.5px; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rules ul { list-style: none; display: grid; gap: 8px; border: 1px solid var(--border-2); border-radius: 16px; padding: 16px 18px; background: var(--surface); color: var(--muted); }
+  .rules h3 { font-size: 15px; color: var(--text); margin-bottom: 4px; }
+  @media (max-width: 720px) { .rules { grid-template-columns: 1fr; } }
+  .tp-back { position: fixed; top: 18px; left: 18px; z-index: 60; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px 0 14px; border-radius: 14px; color: var(--text); text-decoration: none;
+    font: 600 15px var(--font-body); border: 1px solid var(--border-2); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  [data-theme="light"] .tp-back { background: rgba(255,255,255,.8); }
+  .tp-back svg { width: 20px; height: 20px; transform: scaleX(-1); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <!-- chat bubble with relaxed, closed eyes and a little breath: "sigh" -->
+    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
+    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent-strong)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M41.5 10q2.2-2 4.5 0M42.5 5q1.8-1.6 3.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <symbol id="discord" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.7 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="tp-back" href="../"><svg><use href="#arrow"/></svg><span>Home</span></a>
+<main class="bk"><div class="wrap">
+  <span class="eyebrow">Brand kit</span>
+  <h1>Writing about Sigh? <span class="accent">Use these.</span></h1>
+  <p class="lead">Logo, colours and ready-made descriptions for bot lists, creators and press. Free to use when you talk about Sigh. Please don't change the logo or make it look like Sigh endorses you.</p>
+
+  <h2>Logo and images</h2>
+  <div class="bk-grid">
+    <div class="bk-card"><div class="art"><span class="tile"><svg><use href="#logo"/></svg></span></div><div class="meta"><div>Logo, dark<span>SVG</span></div><a href="#" data-dl="dark">Download</a></div></div>
+    <div class="bk-card"><div class="art light"><span class="tile"><svg><use href="#logo"/></svg></span></div><div class="meta"><div>Logo, light<span>SVG</span></div><a href="#" data-dl="light">Download</a></div></div>
+    <div class="bk-card"><div class="art"><img src="assets/sigh-avatar-1024.png" alt="Sigh avatar" width="170" height="170" loading="lazy"></div><div class="meta"><div>Avatar<span>PNG · 1024×1024</span></div><a href="assets/sigh-avatar-1024.png" download>Download</a></div></div>
+    <div class="bk-card"><div class="art"><img src="assets/sigh-discord-banner-680x240.png" alt="Sigh banner" loading="lazy"></div><div class="meta"><div>Banner<span>PNG · 680×240</span></div><a href="assets/sigh-discord-banner-680x240.png" download>Download</a></div></div>
+    <div class="bk-card"><div class="art"><img src="assets/sigh-og-1200x630.png" alt="Sigh share image" loading="lazy"></div><div class="meta"><div>Share image<span>PNG · 1200×630</span></div><a href="assets/sigh-og-1200x630.png" download>Download</a></div></div>
+  </div>
+
+  <h2>Colours</h2>
+  <p class="lead" style="margin:-6px 0 16px">White glow on near-black. Colour only ever means status: green is safe, orange needs a look, red is a threat.</p>
+  <div class="sw">
+    <button type="button" data-copy="#09090B"><i style="background:#09090b"></i><div>Night<small>#09090B</small></div></button>
+    <button type="button" data-copy="#FFFFFF"><i style="background:#fff"></i><div>Glow white<small>#FFFFFF</small></div></button>
+    <button type="button" data-copy="#A1A1AA"><i style="background:#a1a1aa"></i><div>Muted<small>#A1A1AA</small></div></button>
+    <button type="button" data-copy="#3ECF8E"><i style="background:#3ecf8e"></i><div>Safe<small>#3ECF8E</small></div></button>
+    <button type="button" data-copy="#F5A524"><i style="background:#f5a524"></i><div>Needs a look<small>#F5A524</small></div></button>
+    <button type="button" data-copy="#ED4245"><i style="background:#ed4245"></i><div>Threat<small>#ED4245</small></div></button>
+  </div>
+  <p class="lead" style="margin-top:14px">Font: <b>Inter</b>. 800 for headlines with tight letter-spacing, 500 for text.</p>
+
+  <h2>Descriptions</h2>
+  <div class="copy">
+    <div class="copy-item"><small>One-liner</small><p>The AI security bot for Discord.</p><button type="button">Copy</button></div>
+    <div class="copy-item"><small>Short (bot lists)</small><p>AI security for Discord: stops hacked accounts, scam links and raids, fixes risky settings and explains every action with Undo. Free, no admin needed.</p><button type="button">Copy</button></div>
+    <div class="copy-item"><small>Long</small><p>Sigh is an AI security bot for Discord. When a member's account gets hacked and posts scams in every channel, Sigh deletes every copy within seconds, pauses the account, DMs them how to recover it and tells your staff why, with an Undo button. It also catches scam links, locks the server during raids, and gives your server a safety score out of 100 with one-click fixes. Free on every server, no Administrator permission needed. sigh.rest</p><button type="button">Copy</button></div>
+  </div>
+
+  <h2>How we talk</h2>
+  <div class="rules">
+    <ul><h3>Do</h3><li>Calm, plain, exact. Say what happened, why, and what you can do.</li><li>Call it Sigh, and the protection Sigh Shield.</li><li>Link to sigh.rest.</li></ul>
+    <ul><h3>Don't</h3><li>Panic or hype ("insane", "#1", "best").</li><li>Joke about real attacks, or use words like "nuke".</li><li>Change the logo's shape or colours.</li></ul>
+  </div>
+</div></main>
+<script>
+  (() => {
+    const flash = (b, t) => { const o = b.innerHTML; b.textContent = t; setTimeout(() => (b.innerHTML = o), 1200); };
+    document.querySelectorAll(".copy-item button").forEach((b) => b.addEventListener("click", () => navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => flash(b, "Copied ✓"))));
+    document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.copy).then(() => { const s = b.querySelector("small"), o = s.textContent; s.textContent = "Copied ✓"; setTimeout(() => (s.textContent = o), 1200); })));
+    const path = document.querySelector("#logo").innerHTML;
+    document.querySelectorAll("[data-dl]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const dark = a.dataset.dl === "dark", tile = dark ? "#ffffff" : "#111113", ink = dark ? "#09090b" : "#ffffff";
+      const body = path.replace(/<!--.*?-->/g, "").replaceAll("currentColor", ink).replaceAll("var(--accent-strong)", tile);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="${tile}"/><g transform="translate(4 4) scale(.83)">${body}</g></svg>`;
+      const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      Object.assign(document.createElement("a"), { href: url, download: `sigh-logo-${a.dataset.dl}.svg` }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }));
+  })();
+</script>
+</body>
+</html>
