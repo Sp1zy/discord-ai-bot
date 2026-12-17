@@ -1,5 +1,5 @@
 // /inside/: the night film on its own page (same film as the homepage hero).
-import { mountNightFilm } from '../assets/night-film.js?v=1';
+import { mountNightFilm } from '../assets/night-film.js?v=2';
 
 const SITE = {
     clientId: '1579165709441826836',

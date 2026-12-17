@@ -20,8 +20,8 @@ const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / 
 const mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
 const RED = [239, 68, 68];
-const GREEN = [34, 197, 94];
-const AMBER = [245, 158, 11];
+const GREEN = [62, 207, 142]; // #3ecf8e, same green as the bot and the score card
+const AMBER = [245, 165, 36]; // #f5a524
 const WHITE = [255, 255, 255];
 const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 
