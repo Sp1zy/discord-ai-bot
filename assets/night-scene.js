@@ -3,8 +3,8 @@
 // rooms, members as dots, and the four attacks from the tour (hacked account, scam
 // link, raid, checkup) played out by scroll progress p (0..1).
 //
-// This is the stand-in for AI footage (see SHOT-LIST.md in Sigh Business/drafts/
-// inside-film). It is also good enough to ship on its own: white light on black,
+// Used by night-film.js (homepage hero + /inside/). This is the stand-in for AI footage
+// (see SHOT-LIST.md in Sigh Business/drafts/inside-film). It is also good enough to ship on its own: white light on black,
 // colour only for status (red = threat, green = safe, amber = needs work).
 
 export const FRAME = { w: 1600, h: 900 };
@@ -127,21 +127,23 @@ export const T = {
 // The picture is centred a little right of the middle, so the clock and captions on the
 // left never sit on top of the action.
 const CX = FRAME.w * 0.6;
-function makeCamera(pos, target, fov, cx = CX) {
+function makeCamera(pos, target, fov, cx = CX, cy = FRAME.h / 2) {
     const f = norm(sub(target, pos));
     const r = norm(cross(f, [0, 1, 0]));
     const u = cross(r, f);
-    return { pos, f, r, u, cx, focal: FRAME.h / 2 / Math.tan((fov * Math.PI) / 360) };
+    return { pos, f, r, u, cx, cy, focal: FRAME.h / 2 / Math.tan((fov * Math.PI) / 360) };
 }
 function project(cam, p) {
     const d = sub(p, cam.pos);
     const z = dot(d, cam.f);
     if (z < 0.2) return null;
-    return [cam.cx + (dot(d, cam.r) * cam.focal) / z, FRAME.h / 2 - (dot(d, cam.u) * cam.focal) / z, z];
+    return [cam.cx + (dot(d, cam.r) * cam.focal) / z, cam.cy - (dot(d, cam.u) * cam.focal) / z, z];
 }
 
+// Opening shot sits under the headline (phones: lower, the headline is taller there).
+const OPEN_CY = window.matchMedia('(max-width: 760px)').matches ? 0.93 : 0.74;
 const KEYS = [
-    { p: 0.0, pos: [50, 27, 55], tgt: [10, -1, 11], fov: 30 },
+    { p: 0.0, pos: [50, 27, 55], tgt: [10, -1, 11], fov: 34, cy: OPEN_CY },
     { p: 0.12, pos: [40, 24, 46], tgt: [15, 0, 8], fov: 36 },
     { p: 0.23, pos: [24, 21, 38], tgt: [12, 0, 10], fov: 42 },
     { p: 0.39, pos: [36, 13, 22], tgt: [24, 0, 4], fov: 42 },
@@ -160,7 +162,8 @@ export function cameraAt(p) {
     while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
     const a = KEYS[Math.max(0, i - 1)], b = KEYS[i], c = KEYS[i + 1], d = KEYS[Math.min(KEYS.length - 1, i + 2)];
     const t = smooth(clamp((p - b.p) / (c.p - b.p)));
-    return makeCamera(catmull(a.pos, b.pos, c.pos, d.pos, t), catmull(a.tgt, b.tgt, c.tgt, d.tgt, t), lerp(b.fov, c.fov, t));
+    const cy = lerp(b.cy ?? 0.5, c.cy ?? 0.5, t) * FRAME.h; // opening shot sits low, under the headline
+    return makeCamera(catmull(a.pos, b.pos, c.pos, d.pos, t), catmull(a.tgt, b.tgt, c.tgt, d.tgt, t), lerp(b.fov, c.fov, t), CX, cy);
 }
 const FINAL_CAM = cameraAt(1);
 /** Frame-space position of a world point on the final (floor plan) frame. */

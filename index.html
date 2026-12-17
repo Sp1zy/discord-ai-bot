@@ -26,6 +26,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/v2.css?v=8">
+<link rel="stylesheet" href="assets/night-film.css?v=1">
+<script type="module">
+  import { mountNightFilm } from "./assets/night-film.js?v=1";
+  mountNightFilm(document.querySelector("[data-nf]"), { main: document.querySelector("main") });
+</script>
 </head>
 <body>
 <!-- Loader: Puff floats while the page loads (hidden without JavaScript) -->
@@ -46,30 +51,47 @@
 <nav aria-label="Main"><a class="logo" href="./" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="#tour">Tour</a><a class="l" href="pricing/">Pricing</a><a class="l docs" href="docs/">Docs</a><a class="add" data-invite href="pricing/">Add to Discord</a></nav>
 <main>
 
-<header class="hero">
-  <div class="beam"></div>
-  <div class="in w">
-    <h1>Keep your Discord<br>server <span>safe.</span></h1>
-    <div class="row">
-      <p>Sigh stops hacked accounts, scam links and raids, and tells you why. In plain English, with Undo.</p>
-      <div class="acts"><a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add to Discord</a></div>
+<!-- ===== FILM: the hero is the first shot of a scroll film (one night in a made-up server). assets/night-film.js -->
+<section class="nf-film nf-home" id="tour" data-film data-nf aria-label="Watch Sigh work: one night in a Discord server">
+  <div class="nf-stage" data-stage>
+    <canvas class="nf-film-canvas" data-film-canvas aria-hidden="true"></canvas>
+    <div class="nf-stage-shade" aria-hidden="true"></div>
+
+    <header class="hero nf-home-hero" data-hero>
+      <div class="in w">
+        <h1>Keep your Discord<br>server <span>safe.</span></h1>
+        <div class="row">
+          <p>Sigh stops hacked accounts, scam links and raids, and tells you why. In plain English, with Undo.</p>
+          <div class="acts"><a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add to Discord</a></div>
+        </div>
+        <p class="nf-hint"><span class="nf-scroll-cue" aria-hidden="true"></span>Scroll to watch one night in a Discord server</p>
+      </div>
+    </header>
+
+    <div class="nf-clock" aria-hidden="true">
+      <span class="nf-clock-label">Chill Corner · tonight</span>
+      <span class="nf-clock-num" data-clock>21:00</span>
+      <span class="nf-status" data-status><i></i><b>Quiet</b></span>
     </div>
+    <p class="nf-caption" data-caption aria-live="polite"><span data-cap-kicker></span><strong data-cap-title></strong></p>
+    <div class="nf-rail" aria-hidden="true"><span data-rail></span></div>
+
+    <div class="nf-plan" data-plan aria-hidden="true">
+      <div class="nf-plan-head">
+        <h2>Morning. Nothing to clean up.</h2>
+        <p>Choose a room to see what Sigh did there.</p>
+        <a class="nf-narrated" href="tour/" data-loader-link>Prefer it narrated? Watch Puff's 90-second tour →</a>
+      </div>
+      <div class="spots" data-spots></div>
+    </div>
+
+    <a class="nf-skip" href="#used">Skip<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
-</header>
+</section>
 
 <section class="srvs" id="used" aria-label="Servers protected by Sigh">
   <p class="srvs-k w">Protecting <b data-stat="members">255</b> members across <b data-stat="servers">15</b> communities</p>
   <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
-</section>
-
-<section class="tourv w" id="tour">
-  <div class="tourv-head">
-    <p class="k">The 90-second tour</p>
-    <h2>Watch Puff show you Sigh.<br><span>90 seconds, sound on.</span></h2>
-  </div>
-  <div class="tourv-frame">
-    <iframe id="tourFrame" src="tour/?embed=1" title="Puff's 90-second tour of Sigh" loading="lazy" allow="autoplay"></iframe>
-  </div>
 </section>
 
 <section class="extras" aria-label="Everything else">
@@ -100,6 +122,27 @@
   <a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add Sigh to Discord</a>
 </section>
 </main>
+
+<!-- Room viewer for the film's floor plan (filled by assets/night-film.js) -->
+<div class="nf-room" data-room role="dialog" aria-modal="true" aria-labelledby="room-title" data-lenis-prevent hidden>
+  <canvas class="nf-room-canvas" data-room-canvas aria-hidden="true"></canvas>
+  <button class="nf-back" type="button" data-back>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    Back to the server
+  </button>
+  <div class="nf-room-panel">
+    <p class="nf-room-kicker" data-room-kicker></p>
+    <h2 id="room-title" data-room-title></h2>
+    <p class="nf-room-blurb" data-room-blurb></p>
+    <div class="nf-dc" data-room-msg></div>
+    <p class="nf-room-cmd" data-room-cmd></p>
+  </div>
+  <div class="nf-room-nav">
+    <button class="nf-arrow" type="button" data-prev aria-label="Previous room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="nf-thumbs" data-thumbs></div>
+    <button class="nf-arrow" type="button" data-next aria-label="Next room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
 <footer class="w"><span>© <span id="year">2026</span> Sigh</span><a href="pricing/">Pricing</a><a href="docs/">Docs</a><a data-server href="https://discord.gg/AewDEmvzEK">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></footer>
 <script>
   const SITE = {
@@ -135,15 +178,6 @@
     const reps = Math.max(2, Math.ceil(12 / list.length));
     for (let k = 0; k < reps * 2; k++) list.forEach((h) => box.append(card(h)));
   }).catch(() => {});
-</script>
-<script>
-  /* The tour runs inline: keep the frame as tall as its content */
-  (() => {
-    const f = document.getElementById("tourFrame"); if (!f) return;
-    const fit = () => { try { const d = f.contentDocument; if (d && d.body) { const m = d.querySelector("main"); f.style.height = Math.ceil((m || d.body).getBoundingClientRect().height) + 24 + "px"; } } catch {} };
-    f.addEventListener("load", () => { fit(); try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch {} });
-    addEventListener("resize", fit);
-  })();
 </script>
 <script src="assets/lenis.min.js"></script>
 <script>
