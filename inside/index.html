@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inside your server · Sigh</title>
+<meta name="description" content="Scroll through one night in a Discord server and watch Sigh stop a hacked account, a scam link and a raid, then fix the server's settings.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="Inside your server · Sigh">
+<meta property="og:description" content="One night in a Discord server, from the inside. Watch Sigh stop a hacked account, a scam link and a raid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sigh.rest/inside/">
+<meta property="og:site_name" content="Sigh">
+<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sigh.rest/inside/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Raise ?v= on inside.css and inside.js (and the imports at the top of inside.js) after editing them. -->
+<link rel="stylesheet" href="inside.css?v=1">
+<script type="module" src="inside.js?v=1"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--eye,#000)" stroke-width="2.4" stroke-linecap="round"/></symbol></svg>
+
+<a class="back-home" href="../">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  Home
+</a>
+
+<main id="main">
+  <section id="film" class="film" aria-label="One night in a Discord server">
+    <div class="stage" data-stage>
+      <canvas class="film-canvas" data-film-canvas aria-hidden="true"></canvas>
+      <div class="stage-shade" aria-hidden="true"></div>
+
+      <div class="hero" data-hero>
+        <h1>See what Sigh sees.</h1>
+        <p class="lede">One night in a Discord server, from the inside. Scroll.</p>
+        <span class="scroll-cue" aria-hidden="true"></span>
+      </div>
+
+      <div class="clock" aria-hidden="true">
+        <span class="clock-label">Chill Corner · tonight</span>
+        <span class="clock-num" data-clock>21:00</span>
+        <span class="status" data-status><i></i><b>Quiet</b></span>
+      </div>
+      <p class="caption" data-caption aria-live="polite"><span data-cap-kicker></span><strong data-cap-title></strong></p>
+      <div class="rail" aria-hidden="true"><span data-rail></span></div>
+
+      <div class="plan" data-plan aria-hidden="true">
+        <div class="plan-head">
+          <h2>Morning. Nothing to clean up.</h2>
+          <p>Choose a room to see what Sigh did there.</p>
+        </div>
+        <div class="spots" data-spots></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="outro">
+    <h2>Sleep through the next raid.</h2>
+    <p>Free on every server. No Administrator needed.</p>
+    <div class="outro-cta">
+      <a class="btn glow" data-invite href="../pricing/">Add Sigh to Discord</a>
+      <a class="quiet" href="../tour/">Or watch Puff's 90-second tour</a>
+    </div>
+    <p class="fine">Chill Corner is made up. Every message from Sigh on this page is the bot's real wording.</p>
+  </section>
+</main>
+
+<div class="room" data-room role="dialog" aria-modal="true" aria-labelledby="room-title" hidden>
+  <canvas class="room-canvas" data-room-canvas aria-hidden="true"></canvas>
+  <button class="back" type="button" data-back>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    Back to the server
+  </button>
+  <div class="room-panel">
+    <p class="room-kicker" data-room-kicker></p>
+    <h2 id="room-title"></h2>
+    <p class="room-blurb" data-room-blurb></p>
+    <div class="dc" data-room-msg></div>
+    <p class="room-cmd" data-room-cmd></p>
+  </div>
+  <div class="room-nav">
+    <button class="arrow" type="button" data-prev aria-label="Previous room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="thumbs" data-thumbs></div>
+    <button class="arrow" type="button" data-next aria-label="Next room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+</body>
+</html>
