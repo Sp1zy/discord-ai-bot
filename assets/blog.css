@@ -1,0 +1,52 @@
+/* Blog (/blog/ index + posts). Loaded after legal.css, which supplies the
+   topbar, footer, colours and base type. Every class here is .blog-* so it
+   can't collide with legal.css or v2.css. Bump ?v=N in blog pages after edits. */
+
+.blog-body { min-height: 100vh; display: flex; flex-direction: column; }
+.blog-body > main { flex: 1 0 auto; width: 100%; padding-bottom: 96px; }
+.blog-head { padding: 64px 0 12px; }
+.blog-head p { margin-top: 14px; max-width: 520px; font-size: 18px; }
+
+/* Index: one row per post, thin dividers */
+.blog-list { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--border); }
+.blog-list > li { margin: 0; border-bottom: 1px solid var(--border); }
+.blog-item { display: block; padding: 28px 0 30px; text-decoration: none; min-width: 0; }
+.blog-item h2 { color: var(--text); margin: 6px 0 8px; font-size: clamp(22px, 3.2vw, 28px); transition: text-shadow .2s; }
+.blog-item p { margin: 0; }
+.blog-item:hover h2 { text-shadow: 0 0 18px rgba(255,255,255,.35); }
+[data-theme="light"] .blog-item:hover h2 { text-shadow: none; text-decoration: underline; text-underline-offset: 5px; }
+.blog-read { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--text); }
+.blog-item:hover .blog-read { text-decoration: underline; text-underline-offset: 3px; }
+
+.blog-meta { color: var(--dim); font-size: 14px; }
+.blog-meta span + span::before { content: "·"; margin: 0 8px; }
+.blog-feed { margin-top: 26px; font-size: 14px; color: var(--dim); }
+.blog-feed a { color: var(--muted); }
+
+/* Post */
+.blog-crumb { display: inline-block; margin-top: 40px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.blog-crumb:hover { color: var(--text); }
+.blog-post header.page { padding-top: 18px; }
+.blog-post h2 { margin-bottom: 8px; }
+
+/* Numbered checklist: one continuous count across sections */
+.blog-check { list-style: none; padding: 0; margin: 16px 0 0; counter-reset: blogc var(--blog-start, 0); }
+.blog-check > li { counter-increment: blogc; position: relative; padding: 16px 0 16px 48px; margin: 0; border-top: 1px solid var(--border); color: var(--muted); }
+.blog-check > li::before { content: counter(blogc); position: absolute; left: 0; top: 16px; width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border-2); display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--text); line-height: 1; }
+.blog-check > li > strong:first-child { display: block; margin-bottom: 2px; }
+.blog-path { color: var(--text); white-space: normal; }
+
+.blog-post code { font: 600 .9em ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1px 6px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text); overflow-wrap: anywhere; }
+
+.blog-table td:first-child { white-space: nowrap; color: var(--text); }
+
+.blog-end { margin-top: 48px; padding: 24px; border: 1px solid var(--border-2); border-radius: 16px; background: var(--surface); }
+.blog-end p { margin: 0; }
+.blog-end a.blog-btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; margin-top: 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; text-decoration: none; }
+
+@media (max-width: 600px) {
+  .blog-head { padding-top: 44px; }
+  .blog-head p { font-size: 16px; }
+  .blog-check > li { padding-left: 42px; }
+  .blog-table td:first-child { white-space: normal; }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog · Sigh, the AI security bot for Discord</title>
+<meta name="description" content="Plain guides to keeping a Discord server safe from hacked accounts, scam links and raids, from the maker of Sigh.">
+<link rel="canonical" href="https://sigh.rest/blog/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sigh.rest/blog/">
+<meta property="og:site_name" content="Sigh">
+<meta property="og:title" content="Blog · Sigh, the AI security bot for Discord">
+<meta property="og:description" content="Plain guides to keeping a Discord server safe from hacked accounts, scam links and raids, from the maker of Sigh.">
+<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sigh, the AI security bot for Discord">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog · Sigh, the AI security bot for Discord">
+<meta name="twitter:description" content="Plain guides to keeping a Discord server safe from hacked accounts, scam links and raids, from the maker of Sigh.">
+<meta name="twitter:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<link rel="alternate" type="application/rss+xml" title="Sigh blog" href="https://sigh.rest/blog/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Sigh blog",
+  "url": "https://sigh.rest/blog/",
+  "description": "Plain guides to keeping a Discord server safe from hacked accounts, scam links and raids, from the maker of Sigh.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sigh",
+    "url": "https://sigh.rest/"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Discord server security checklist",
+      "url": "https://sigh.rest/blog/discord-server-security-checklist/",
+      "datePublished": "2026-12-17"
+    }
+  ]
+}
+</script>
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/legal.css?v=3">
+<link rel="stylesheet" href="../assets/blog.css?v=1">
+</head>
+<body class="blog-body">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
+    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="logo-tile"><svg><use href="#logo"/></svg></span>Sigh</a>
+    <div class="top-actions">
+      <a class="back" href="../">← <span>Back to site</span></a>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch theme">
+        <svg class="icon-sun"><use href="#sun"/></svg><svg class="icon-moon"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="blog-head">
+    <h1>Blog</h1>
+    <p>Plain guides to keeping a Discord server safe from hacked accounts, scam links and raids.</p>
+  </header>
+
+  <ul class="blog-list">
+    <li>
+      <a class="blog-item" href="discord-server-security-checklist/">
+        <p class="blog-meta"><span><time datetime="2026-12-17">17 December 2026</time></span><span>6 min read</span></p>
+        <h2>Discord server security checklist</h2>
+        <p>16 free checks against hacked accounts, scam links and raids, with where each setting lives in Discord.</p>
+        <span class="blog-read">Read the checklist →</span>
+      </a>
+    </li>
+  </ul>
+
+  <p class="blog-feed">New posts also go out by <a href="feed.xml">RSS</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sigh · Not affiliated with Discord Inc.</span>
+    <nav>
+      <a href="../">Home</a>
+      <a href="../docs/">Docs</a>
+      <a href="../blog/" aria-current="page">Blog</a>
+      <a href="../terms/">Terms</a>
+      <a href="../privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sigh blog</title>
+    <link>https://sigh.rest/blog/</link>
+    <atom:link href="https://sigh.rest/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Plain guides to keeping a Discord server safe from hacked accounts, scam links and raids, from the maker of Sigh.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Discord server security checklist</title>
+      <link>https://sigh.rest/blog/discord-server-security-checklist/</link>
+      <guid isPermaLink="true">https://sigh.rest/blog/discord-server-security-checklist/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 +0100</pubDate>
+      <description>A practical Discord server security checklist: 16 free checks for hacked accounts, scam links, raids, roles and permissions, with where each setting lives in Discord.</description>
+    </item>
+  </channel>
+</rss>
