@@ -9,8 +9,8 @@
     --nf-line: rgba(255, 255, 255, 0.12);
     --nf-glass: rgba(18, 18, 22, 0.6);
     --nf-red: #ef4444;
-    --nf-green: #22c55e;
-    --nf-amber: #f59e0b;
+    --nf-green: #3ecf8e;
+    --nf-amber: #f5a524;
     --nf-glow: 0 0 18px rgba(255, 255, 255, 0.35), 0 0 48px rgba(255, 255, 255, 0.14);
     --nf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

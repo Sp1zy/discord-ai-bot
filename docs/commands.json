@@ -1,5 +1,272 @@
 [
  {
+  "category": "Keep it safe",
+  "commands": [
+   {
+    "name": "shield",
+    "description": "Sigh Shield: stops hacked accounts that spam the same message across channels",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "status",
+      "description": "Is Shield on, and what does it do?",
+      "options": []
+     },
+     {
+      "name": "on",
+      "description": "Turn Shield on (default)",
+      "options": []
+     },
+     {
+      "name": "off",
+      "description": "Turn Shield off",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "checkup",
+    "description": "Check your server's safety and setup, and fix problems in one click",
+    "permission": "Manage Server",
+    "subcommands": [],
+    "options": []
+   },
+   {
+    "name": "filter",
+    "description": "Automatic filters: links, spam, scam links, bad words",
+    "permission": "Manage Messages",
+    "subcommands": [
+     {
+      "name": "links",
+      "description": "Delete messages with links",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "spam",
+      "description": "Delete spam bursts and mute the sender briefly",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "scam",
+      "description": "Delete only scam/phishing links (fake Discord, Steam, Nitro gifts…)",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "badwords",
+      "description": "Block Discord's built-in lists of swear words, sexual words and slurs",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "aimod",
+      "description": "AI moderation for harassment/threats the other filters miss (rules run first)",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "words add",
+      "description": "Block words (common spellings are blocked too)",
+      "options": [
+       {
+        "name": "words",
+        "description": "Separate with commas, e.g. word1, word2",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "words remove",
+      "description": "Unblock words",
+      "options": [
+       {
+        "name": "words",
+        "description": "Separate with commas",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "words list",
+      "description": "Show blocked words",
+      "options": []
+     },
+     {
+      "name": "words clear",
+      "description": "Remove all blocked words",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "lockdown",
+    "description": "Stop everyone from talking during a raid, then put it all back",
+    "permission": "Manage Channels",
+    "subcommands": [
+     {
+      "name": "start",
+      "description": "Lock this channel or the whole server",
+      "options": [
+       {
+        "name": "reason",
+        "description": "Why? (shown in the notice and the audit log)",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "scope",
+        "description": "This channel (default) or every public channel",
+        "required": false,
+        "type": "text",
+        "choices": [
+         "This channel",
+         "Whole server"
+        ]
+       },
+       {
+        "name": "announce",
+        "description": "Post a 🔒 notice in the locked channel(s) (default: yes for one channel, no for server)",
+        "required": false,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "end",
+      "description": "Unlock what Sigh locked, exactly as it was before",
+      "options": [
+       {
+        "name": "scope",
+        "description": "Everything (default) or only this channel",
+        "required": false,
+        "type": "text",
+        "choices": [
+         "Everything Sigh locked",
+         "Only this channel"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "status",
+      "description": "Show which channels are locked",
+      "options": []
+     },
+     {
+      "name": "auto",
+      "description": "Lock the server automatically when 10+ people join within 30 seconds",
+      "options": [
+       {
+        "name": "enabled",
+        "description": "On or off",
+        "required": true,
+        "type": "true/false"
+       }
+      ],
+      "permission": "Manage Server"
+     }
+    ],
+    "options": []
+   },
+   {
+    "name": "honeypot",
+    "description": "Trap channel: anyone who writes there is banned/kicked/timed out (stops spam bots)",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "add",
+      "description": "Make a channel a honeypot",
+      "options": [
+       {
+        "name": "channel",
+        "description": "The trap channel (e.g. #staff-trap)",
+        "required": true,
+        "type": "channel"
+       },
+       {
+        "name": "punishment",
+        "description": "What happens to whoever writes there",
+        "required": true,
+        "type": "text",
+        "choices": [
+         "Ban (also deletes their last hour of messages)",
+         "Kick",
+         "Timeout"
+        ]
+       },
+       {
+        "name": "duration",
+        "description": "Timeout length, like 10m, 1h, 1d (default 1d, max 28d)",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "warning",
+        "description": "Post a \"don't write here\" warning in the channel (default: yes)",
+        "required": false,
+        "type": "true/false"
+       }
+      ]
+     },
+     {
+      "name": "remove",
+      "description": "Stop using a channel as a honeypot",
+      "options": [
+       {
+        "name": "channel",
+        "description": "The honeypot channel",
+        "required": true,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Show the honeypot channels",
+      "options": []
+     }
+    ],
+    "options": []
+   }
+  ]
+ },
+ {
   "category": "Set up your server",
   "commands": [
    {
@@ -15,13 +282,6 @@
       "type": "text"
      }
     ]
-   },
-   {
-    "name": "checkup",
-    "description": "Check your server's safety and setup, and fix problems in one click",
-    "permission": "Manage Server",
-    "subcommands": [],
-    "options": []
    },
    {
     "name": "layout",
@@ -962,159 +1222,6 @@
      }
     ],
     "options": []
-   },
-   {
-    "name": "lockdown",
-    "description": "Stop everyone from talking during a raid, then put it all back",
-    "permission": "Manage Channels",
-    "subcommands": [
-     {
-      "name": "start",
-      "description": "Lock this channel or the whole server",
-      "options": [
-       {
-        "name": "reason",
-        "description": "Why? (shown in the notice and the audit log)",
-        "required": false,
-        "type": "text"
-       },
-       {
-        "name": "scope",
-        "description": "This channel (default) or every public channel",
-        "required": false,
-        "type": "text",
-        "choices": [
-         "This channel",
-         "Whole server"
-        ]
-       },
-       {
-        "name": "announce",
-        "description": "Post a 🔒 notice in the locked channel(s) (default: yes for one channel, no for server)",
-        "required": false,
-        "type": "true/false"
-       }
-      ]
-     },
-     {
-      "name": "end",
-      "description": "Unlock what Sigh locked, exactly as it was before",
-      "options": [
-       {
-        "name": "scope",
-        "description": "Everything (default) or only this channel",
-        "required": false,
-        "type": "text",
-        "choices": [
-         "Everything Sigh locked",
-         "Only this channel"
-        ]
-       }
-      ]
-     },
-     {
-      "name": "status",
-      "description": "Show which channels are locked",
-      "options": []
-     },
-     {
-      "name": "auto",
-      "description": "Lock the server automatically when 10+ people join within 30 seconds",
-      "options": [
-       {
-        "name": "enabled",
-        "description": "On or off",
-        "required": true,
-        "type": "true/false"
-       }
-      ],
-      "permission": "Manage Server"
-     }
-    ],
-    "options": []
-   },
-   {
-    "name": "honeypot",
-    "description": "Trap channel: anyone who writes there is banned/kicked/timed out (stops spam bots)",
-    "permission": "Manage Server",
-    "subcommands": [
-     {
-      "name": "add",
-      "description": "Make a channel a honeypot",
-      "options": [
-       {
-        "name": "channel",
-        "description": "The trap channel (e.g. #staff-trap)",
-        "required": true,
-        "type": "channel"
-       },
-       {
-        "name": "punishment",
-        "description": "What happens to whoever writes there",
-        "required": true,
-        "type": "text",
-        "choices": [
-         "Ban (also deletes their last hour of messages)",
-         "Kick",
-         "Timeout"
-        ]
-       },
-       {
-        "name": "duration",
-        "description": "Timeout length, like 10m, 1h, 1d (default 1d, max 28d)",
-        "required": false,
-        "type": "text"
-       },
-       {
-        "name": "warning",
-        "description": "Post a \"don't write here\" warning in the channel (default: yes)",
-        "required": false,
-        "type": "true/false"
-       }
-      ]
-     },
-     {
-      "name": "remove",
-      "description": "Stop using a channel as a honeypot",
-      "options": [
-       {
-        "name": "channel",
-        "description": "The honeypot channel",
-        "required": true,
-        "type": "channel"
-       }
-      ]
-     },
-     {
-      "name": "list",
-      "description": "Show the honeypot channels",
-      "options": []
-     }
-    ],
-    "options": []
-   },
-   {
-    "name": "shield",
-    "description": "Sigh Shield: stops hacked accounts that spam the same message across channels",
-    "permission": "Manage Server",
-    "subcommands": [
-     {
-      "name": "status",
-      "description": "Is Shield on, and what does it do?",
-      "options": []
-     },
-     {
-      "name": "on",
-      "description": "Turn Shield on (default)",
-      "options": []
-     },
-     {
-      "name": "off",
-      "description": "Turn Shield off",
-      "options": []
-     }
-    ],
-    "options": []
    }
   ]
  },
@@ -1588,113 +1695,6 @@
     "description": "Forget this channel's deleted messages so nobody can snipe them",
     "permission": "Manage Messages",
     "subcommands": [],
-    "options": []
-   }
-  ]
- },
- {
-  "category": "Auto-moderation",
-  "commands": [
-   {
-    "name": "filter",
-    "description": "Automatic filters: links, spam, scam links, bad words",
-    "permission": "Manage Messages",
-    "subcommands": [
-     {
-      "name": "links",
-      "description": "Delete messages with links",
-      "options": [
-       {
-        "name": "enabled",
-        "description": "On or off",
-        "required": true,
-        "type": "true/false"
-       }
-      ]
-     },
-     {
-      "name": "spam",
-      "description": "Delete spam bursts and mute the sender briefly",
-      "options": [
-       {
-        "name": "enabled",
-        "description": "On or off",
-        "required": true,
-        "type": "true/false"
-       }
-      ]
-     },
-     {
-      "name": "scam",
-      "description": "Delete only scam/phishing links (fake Discord, Steam, Nitro gifts…)",
-      "options": [
-       {
-        "name": "enabled",
-        "description": "On or off",
-        "required": true,
-        "type": "true/false"
-       }
-      ]
-     },
-     {
-      "name": "badwords",
-      "description": "Block Discord's built-in lists of swear words, sexual words and slurs",
-      "options": [
-       {
-        "name": "enabled",
-        "description": "On or off",
-        "required": true,
-        "type": "true/false"
-       }
-      ]
-     },
-     {
-      "name": "aimod",
-      "description": "AI moderation for harassment/threats the other filters miss (rules run first)",
-      "options": [
-       {
-        "name": "enabled",
-        "description": "On or off",
-        "required": true,
-        "type": "true/false"
-       }
-      ]
-     },
-     {
-      "name": "words add",
-      "description": "Block words (common spellings are blocked too)",
-      "options": [
-       {
-        "name": "words",
-        "description": "Separate with commas, e.g. word1, word2",
-        "required": true,
-        "type": "text"
-       }
-      ]
-     },
-     {
-      "name": "words remove",
-      "description": "Unblock words",
-      "options": [
-       {
-        "name": "words",
-        "description": "Separate with commas",
-        "required": true,
-        "type": "text"
-       }
-      ]
-     },
-     {
-      "name": "words list",
-      "description": "Show blocked words",
-      "options": []
-     },
-     {
-      "name": "words clear",
-      "description": "Remove all blocked words",
-      "options": []
-     }
-    ],
     "options": []
    }
   ]

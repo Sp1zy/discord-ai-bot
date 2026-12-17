@@ -8,7 +8,7 @@
 //   The room dialog is the page's [data-room] element (sibling of main).
 
 import { createScrollFilm, fitFrame } from './scroll-film.js?v=1';
-import { FRAME, T, drawScene, drawRoomView, planRect, projectPlan, roomCentre } from './night-scene.js?v=1';
+import { FRAME, T, drawScene, drawRoomView, planRect, projectPlan, roomCentre } from './night-scene.js?v=2';
 
 const SMALL_SCREEN = window.matchMedia('(max-width: 760px)').matches;
 const NIGHT_FRAMES = {
