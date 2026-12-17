@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Server Security Checklist (2027) — Sigh</title>
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sigh.rest/guides/discord-server-security-checklist/">
+<meta property="og:site_name" content="Sigh">
+<meta property="og:title" content="Discord Server Security Checklist — Sigh">
+<meta property="og:description" content="12 free checks that stop most Discord server attacks: hacked accounts, scam links, raids and risky permissions. No app needed, with exact click paths.">
+<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sigh, the AI security bot for Discord">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta name="theme-color" content="#09090b">
+<link rel="canonical" href="https://sigh.rest/guides/discord-server-security-checklist/">
+<meta name="description" content="A practical checklist for securing a Discord server in 2027: hacked accounts, scam links, raids, risky roles and permissions — with exact Server Settings click paths.">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Discord Server Security Checklist",
+  "description": "A practical checklist for securing a Discord server: hacked accounts, scam links, raids, risky roles and permissions.",
+  "author": { "@type": "Person", "name": "Christian Stråhle" },
+  "publisher": { "@type": "Organization", "name": "Sigh", "url": "https://sigh.rest/" },
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://sigh.rest/guides/discord-server-security-checklist/"
+}
+</script>
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/legal.css?v=3">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/>
+    <path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../"><span class="logo-tile"><svg><use href="#logo"/></svg></span>Sigh</a>
+    <div class="top-actions">
+      <a class="back" href="../../">← <span>Back to site</span></a>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch theme">
+        <svg class="icon-sun"><use href="#sun"/></svg><svg class="icon-moon"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="page">
+    <h1>Discord Server Security <em>Checklist</em></h1>
+    <p class="updated">Last updated: 17 December 2026</p>
+  </header>
+
+  <div class="summary">
+    <h2>The short version</h2>
+    <ul>
+      <li>Most Discord server break-ins aren't a hack of Discord itself — they're a <strong>hacked member account</strong> posting a scam link, or a <strong>raid</strong> of new accounts joining at once.</li>
+      <li>12 checks below are free and take under 10 minutes total. You don't need a bot for most of them — exact click paths are included.</li>
+      <li>The checks that benefit from automation (catching a hacked account in seconds, a shared list of already-reported scam links) are what <a href="../../">Sigh</a>, a free Discord bot, does — <code>/checkup</code> runs this whole list on your server and shows what's already on, what isn't, and a one-click fix for most of it.</li>
+    </ul>
+  </div>
+
+  <ul class="toc">
+    <li><a href="#accounts">1–3. Hacked accounts</a></li>
+    <li><a href="#scams">4–6. Scam links</a></li>
+    <li><a href="#raids">7–9. Raids and new members</a></li>
+    <li><a href="#roles">10–12. Roles and permissions</a></li>
+    <li><a href="#checkup">Run the whole list automatically</a></li>
+  </ul>
+
+  <section id="accounts">
+    <h2>1–3. Hacked accounts</h2>
+    <p>A hacked account is a <strong>real, trusted member</strong> — that's why it does more damage than a stranger joining. It usually posts the same scam message in several channels within seconds, because the attacker is running a script, not typing by hand.</p>
+    <ol>
+      <li><strong>Turn on 2FA requirement for moderators.</strong> Server Settings → Safety Setup → "Require 2FA for moderation" (or Server Settings → Moderation on older clients). This doesn't stop a member's account from being hacked, but it stops a hacked <em>moderator</em> account from touching server settings.</li>
+      <li><strong>Watch for the real pattern, not just "a bad word."</strong> The giveaway sign is the <em>same message in multiple channels within seconds</em> — a real person typing by hand never does that. If you see it, timeout the account immediately (right-click → Timeout) and tell the member to change their password and turn on 2FA, even if you can't prove it was them.</li>
+      <li><strong>Know your undo.</strong> Before you ban anyone for this, remember the message pattern above is what gets faked by false alarms too (e.g. someone pasting the same link twice on purpose). A timeout is reversible; a ban removes their history. Prefer timeout first.</li>
+    </ol>
+  </section>
+
+  <section id="scams">
+    <h2>4–6. Scam links</h2>
+    <p>Fake "free Nitro" and look-alike domains (<code>dlscord.com</code>, <code>steamcommunlty.ru</code>) are still the most common scam shape on Discord, years after Discord started warning about them.</p>
+    <ol start="4">
+      <li><strong>Turn on Discord's own link warnings.</strong> They catch some known-bad domains automatically, but new copycat domains appear faster than any single list can keep up.</li>
+      <li><strong>Teach members the two tells</strong>: a domain that's almost-but-not-quite right (<code>discorcl.com</code>, <code>steam-community.org</code>), and bait text ("free Nitro", "claim your gift", "airdrop") paired with any link that isn't the official site. Pin a short note about this in your rules channel — most people have never been told what to look for.</li>
+      <li><strong>A domain caught in one server is often reused in many others</strong> the same week, because scammers buy lists of domains in bulk and spray them everywhere. If your community is part of a server network or shares members with other servers, a quick heads-up in a mod chat when you catch one helps everyone, not just your own server.</li>
+    </ol>
+  </section>
+
+  <section id="raids">
+    <h2>7–9. Raids and new members</h2>
+    <p>A raid is a burst of new accounts joining at once, usually to spam or to mass-DM your members. It's loud and easy to notice, but fast — by the time a human moderator reacts, the damage is often already posted.</p>
+    <ol start="7">
+      <li><strong>Turn on a join gate.</strong> Server Settings → Safety Setup → Verification Level: at least <em>Medium</em> (email verified, registered for 5+ minutes) stops most throwaway-account raids on its own.</li>
+      <li><strong>Give new members a quiet first hour.</strong> A "new member" role with no permission to post links or mention @everyone, auto-removed after a short wait or a few genuine messages, limits what a raid account can do even if it gets past the join gate.</li>
+      <li><strong>Have a one-click "lock the server" plan before you need it</strong> — deciding which channels to lock and who keeps access <em>during</em> a raid wastes the minutes that matter. Write it down (even just a note to yourself) so the lockdown is a reflex, not a debate.</li>
+    </ol>
+  </section>
+
+  <section id="roles">
+    <h2>10–12. Roles and permissions</h2>
+    <p>The checks nobody does until something goes wrong — because they only matter the one time a role or a channel is set up slightly wrong.</p>
+    <ol start="10">
+      <li><strong>Audit who has Administrator.</strong> Server Settings → Roles → check every role's permissions list. Administrator bypasses every other permission and channel restriction — it should be rare, ideally just you.</li>
+      <li><strong>Check for channels @everyone can't see that staff assume are private.</strong> A channel that looks hidden in your own view (because you have a role that's blocked from it) can still be wide open to @everyone if the override was set on the wrong role.</li>
+      <li><strong>Re-check after every bot you add.</strong> A bot asking for Administrator "to be safe" is a bigger risk than almost any single feature it offers — it can do anything any role can do, including things the bot's own commands never mention. Prefer bots whose invite link lists specific permissions (Manage Messages, Timeout Members, etc.) instead of Administrator.</li>
+    </ol>
+  </section>
+
+  <section id="checkup">
+    <h2>Run the whole list automatically</h2>
+    <p><a href="../../">Sigh</a> is a free Discord bot built around exactly this list. <code>/checkup</code> reads your server's current settings, roles and channel permissions and reports what's already protected, what isn't, and a one-click <strong>Fix</strong> for most findings (with <strong>Undo</strong>). <strong>Sigh Shield</strong> catches the hacked-account pattern from checks 1–2 automatically (same message, several channels, seconds apart) and times the account out before a human notices. A shared list of scam domains caught across every server running Sigh covers check 6 without you doing anything.</p>
+    <p>Everything above — Shield, the scam filter, <code>/checkup</code>, raid protection — is <strong>free</strong>, on every server, forever. <a href="../../pricing/">What's paid is extras</a> (AI credits, branding), never the safety features.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sigh · Not affiliated with Discord Inc.</span>
+    <nav>
+      <a href="../../">Home</a>
+      <a href="../../docs/">Docs</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+  document.getElementById("year") && (document.getElementById("year").textContent = new Date().getFullYear());
+</script>
+</body>
+</html>
