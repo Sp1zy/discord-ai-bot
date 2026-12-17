@@ -1112,6 +1112,22 @@
       "name": "off",
       "description": "Turn Shield off",
       "options": []
+     },
+     {
+      "name": "network",
+      "description": "Share scam links your server catches with every other Sigh server (on by default)",
+      "options": [
+       {
+        "name": "share",
+        "description": "Keep sharing what this server catches?",
+        "required": true,
+        "type": "text",
+        "choices": [
+         "on",
+         "off"
+        ]
+       }
+      ]
      }
     ],
     "options": []
