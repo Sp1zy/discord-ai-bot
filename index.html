@@ -90,7 +90,7 @@
 </section>
 
 <section class="srvs" id="used" aria-label="Servers protected by Sigh">
-  <p class="srvs-k w">Protecting <b data-stat="members">255</b> members across <b data-stat="servers">15</b> communities</p>
+  <p class="srvs-k w">Protecting <b data-stat="members">255</b> members across <b data-stat="servers">15</b> communities<span data-threats hidden> · <b data-threat-n></b> <span data-threat-what></span> stopped this week</span></p>
   <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
 </section>
 
@@ -185,6 +185,15 @@
   (() => { const el = document.getElementById("founderCountdown"); if (!el) return;
     const days = Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 864e5);
     if (days > 1) el.textContent = `${days} days left. Keep it forever.`; else if (days === 1) el.textContent = "Last day. Keep it forever."; else el.closest(".founder").remove(); })();
+  // Live protection numbers from the bot (counts only). Hidden until there's something real worth showing (10+ this week).
+  fetch("https://admin.sigh.rest/api/public/stats").then((r) => r.ok ? r.json() : null).then((d) => {
+    const s = Number(d?.week?.scams) || 0, h = Number(d?.week?.hacked) || 0;
+    if (s + h < 10) return;
+    const box = document.querySelector("[data-threats]");
+    box.querySelector("[data-threat-n]").textContent = (s + h).toLocaleString("en");
+    box.querySelector("[data-threat-what]").textContent = s && h ? "scam links and hacked accounts" : s ? "scam links" : "hacked accounts";
+    box.hidden = false;
+  }).catch(() => {});
   // Real numbers + approved server icons (stats.json is written by the bot's npm run site-stats)
   fetch("stats.json?nc=" + Date.now()).then((r) => r.ok ? r.json() : null).then((d) => {
     if (!d) return;
