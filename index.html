@@ -25,10 +25,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css?v=9">
-<link rel="stylesheet" href="assets/night-film.css?v=2">
+<link rel="stylesheet" href="assets/v2.css?v=10">
+<link rel="stylesheet" href="assets/night-film.css?v=3">
 <script type="module">
-  import { mountNightFilm } from "./assets/night-film.js?v=2";
+  import { mountNightFilm } from "./assets/night-film.js?v=3";
   mountNightFilm(document.querySelector("[data-nf]"), { main: document.querySelector("main") });
 </script>
 </head>
@@ -65,6 +65,7 @@
           <div class="acts"><a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add to Discord</a></div>
         </div>
         <p class="nf-hint"><span class="nf-scroll-cue" aria-hidden="true"></span>Scroll to watch one night in a Discord server</p>
+        <a class="nf-tour-btn nf-tour-hero" href="tour/" data-loader-link><span class="nf-tour-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>Or watch the narrated tour<small>1:30</small></a>
       </div>
     </header>
 
@@ -79,10 +80,17 @@
     <div class="nf-plan" data-plan aria-hidden="true">
       <div class="nf-plan-head">
         <h2>Morning. Nothing to clean up.</h2>
-        <p>Choose a room to see what Sigh did there.</p>
-        <a class="nf-narrated" href="tour/" data-loader-link>Prefer it narrated? Watch Puff's 90-second tour →</a>
+        <p>Sigh worked all night. Open a room to see what it caught.</p>
+        <ol class="nf-rooms" data-room-list></ol>
+        <div class="nf-progress" data-progress><i><b></b></i><span>0 of 5 seen</span></div>
+        <div class="nf-done" data-done hidden>
+          <p><b>All done.</b> That was a whole night with Sigh. Want it in your server?</p>
+          <a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add Sigh to Discord</a>
+        </div>
+        <a class="nf-tour-btn" href="tour/" data-loader-link><span class="nf-tour-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="nf-tour-t"><b>Watch Puff's narrated tour</b><small>Prefer a guide? 90 seconds, with sound</small></span></a>
       </div>
       <div class="spots" data-spots></div>
+      <span class="nf-start" data-start aria-hidden="true">Start here</span>
     </div>
 
     <a class="nf-skip" href="#used">Skip<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -94,7 +102,7 @@
   <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
 </section>
 
-<section class="talk w" id="talk" aria-label="Talk to Sigh">
+<section class="talk-scroll" id="talk" data-talk aria-label="Talk to Sigh"><div class="talk-stage"><div class="talk w">
   <p class="k">The AI part</p>
   <h2>Just tell Sigh what you want. <span>It does it.</span></h2>
   <p class="talk-sub">Mention @Sigh and say it in your own words. No commands to learn. Sigh replies with exactly what it changed, and an Undo button.</p>
@@ -112,8 +120,9 @@
       <div class="talk-sigh"><p class="talk-name">Sigh</p><p>Done. Here's what I changed:</p><p class="talk-ok">✓ Raid protection <b>on</b>: if 10+ accounts join within 30 seconds, I lock the server and alert you</p><span class="talk-undo">Undo</span></div>
     </div>
   </div>
+  <div class="talk-rail" aria-hidden="true"><b data-talk-rail></b></div>
   <p class="talk-note">Admins with Manage Server can change things this way. Members can chat with Sigh too. Deleting anything always waits for a confirm click.</p>
-</section>
+</div></div></section>
 
 <section class="extras" aria-label="Everything else">
   <div class="w"><p class="k">And the rest</p><h2>Everything else your server needs. <span>Free.</span></h2></div>
@@ -138,11 +147,43 @@
   <a class="more" href="pricing/">Full pricing, AI credits and FAQ →</a>
 </section>
 
-<section class="end w">
-  <h2>Sleep through<br>the next raid.</h2>
-  <a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add Sigh to Discord</a>
+<!-- ===== Bedtime checklist: ticks itself when it scrolls in; "Lights out" dims the page and glides into the ending (assets/day.js) -->
+<section class="bed-sec w" aria-label="Before you sleep">
+  <div class="bed-copy">
+    <p class="k">Before you sleep</p>
+    <h2>Your server's <span>bedtime checklist.</span></h2>
+    <p>Everything on it is already on when you add Sigh to a new server.</p>
+  </div>
+  <div class="bed" data-bed>
+    <p class="bed-h">Tonight</p>
+    <div class="bed-li"><i></i>Raid lock on</div>
+    <div class="bed-li"><i></i>Scam links get deleted</div>
+    <div class="bed-li"><i></i>Hacked accounts get paused</div>
+    <div class="bed-li"><i></i>Everything comes with Undo</div>
+    <button type="button" class="lights" data-lights aria-pressed="false"><span class="sw" aria-hidden="true"><b></b></span>Lights out</button>
+  </div>
+</section>
+
+<!-- ===== The ending: night again. Stars come from the sky canvas; Puff falls asleep -->
+<section class="end" id="end">
+  <div class="end-plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="end-in w">
+    <div class="end-puff puff-art" aria-hidden="true"><svg viewBox="0 0 220 200"><g class="body"><path class="pwf" d="M66 40H134A36 36 0 0 1 170 76V114A36 36 0 0 1 134 150H98L70 174V150H66A36 36 0 0 1 30 114V76A36 36 0 0 1 66 40Z"/><path class="pks" d="M62 96q12 13 24 0M114 96q12 13 24 0" stroke-width="6.5" stroke-linecap="round"/><ellipse class="pkf" cx="100" cy="123" rx="6.5" ry="5.5"/></g><g class="zz" font-family="Inter, sans-serif" font-weight="700"><text class="pwf" x="168" y="46" font-size="34">z</text><text class="pwf" x="194" y="20" font-size="24" opacity=".7">z</text></g></svg></div>
+    <h2>Sleep through<br>the next raid.</h2>
+    <a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add Sigh to Discord</a>
+    <p class="end-sub">Free on every server. No Administrator permission.</p>
+  </div>
 </section>
 </main>
+
+<!-- Sky behind everything after the film: stars at night, fading by day, back at the end (assets/day.js) -->
+<canvas class="sky" data-sky aria-hidden="true"></canvas>
+<!-- Puff in the corner: the time of day while you scroll, dozes off when you stop (assets/day.js) -->
+<div class="buddy" data-buddy aria-hidden="true">
+  <svg viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#fff"/><g class="b-open" fill="#09090b"><circle cx="18" cy="22" r="2"/><circle cx="28" cy="22" r="2"/></g><path class="b-shut" d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="#09090b" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <span class="b-z">z</span>
+  <span class="b-meta"><b data-buddy-time>08:00</b><small data-buddy-say>Good morning</small></span>
+</div>
 
 <!-- Room viewer for the film's floor plan (filled by assets/night-film.js) -->
 <div class="nf-room" data-room role="dialog" aria-modal="true" aria-labelledby="room-title" data-lenis-prevent hidden>
@@ -157,6 +198,8 @@
     <p class="nf-room-blurb" data-room-blurb></p>
     <div class="nf-dc" data-room-msg></div>
     <p class="nf-room-cmd" data-room-cmd></p>
+    <button class="nf-room-next" type="button" data-room-next hidden></button>
+    <a class="nf-room-done" data-invite data-room-done href="pricing/" hidden>All done. Add Sigh to Discord →</a>
   </div>
   <div class="nf-room-nav">
     <button class="nf-arrow" type="button" data-prev aria-label="Previous room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -215,6 +258,7 @@
     for (let k = 0; k < reps * 2; k++) list.forEach((h) => box.append(card(h)));
   }).catch(() => {});
 </script>
+<script src="assets/day.js?v=1" defer></script>
 <script src="assets/lenis.min.js"></script>
 <script>
   // ===== Loader + heavy smooth scroll =====
@@ -255,6 +299,7 @@
     // Heavy, smooth wheel scrolling on desktop (touch keeps the phone's own scrolling).
     if (calm || !window.Lenis || matchMedia("(pointer: coarse)").matches) return;
     const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: true });
+    window.sighLenis = lenis; // day.js "Lights out" glides with it
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   })();
 </script>

@@ -132,18 +132,70 @@ export function mountNightFilm(root, { main }) {
     const rail = $('[data-rail]');
     const plan = $('[data-plan]');
     const spots = $('[data-spots]');
+    // Homepage extras (optional, /inside/ doesn't have them): numbered room list, "x of 5 seen", "Start here", All done.
+    const roomList = $('[data-room-list]');
+    const progress = $('[data-progress]');
+    const doneBox = $('[data-done]');
+    const startTag = $('[data-start]');
+    const seen = new Set();
 
     ROOMS.forEach((r, i) => {
         const b = document.createElement('button');
         b.className = 'nf-spot';
         b.type = 'button';
         b.dataset.index = String(i);
-        b.setAttribute('aria-label', `${r.name}: see what Sigh did`);
+        b.setAttribute('aria-label', `Room ${i + 1}, ${r.name}: see what Sigh did`);
         b.innerHTML = '<span class="nf-spot-dot" aria-hidden="true"></span><span class="nf-spot-label"><strong></strong><small></small></span>';
+        b.querySelector('.nf-spot-dot').textContent = String(i + 1);
         b.querySelector('strong').textContent = SMALL_SCREEN ? r.short : r.name;
         b.querySelector('small').textContent = r.where.split(' · ')[1];
         spots.append(b);
+        if (roomList) {
+            const li = document.createElement('li');
+            li.innerHTML = '<button type="button" class="nf-room-btn"><span class="nf-room-n" aria-hidden="true"></span><span class="nf-room-t"><strong></strong><small></small></span><span class="nf-room-go" aria-hidden="true">→</span></button>';
+            const rb = li.querySelector('button');
+            rb.dataset.index = String(i);
+            li.querySelector('.nf-room-n').textContent = String(i + 1);
+            li.querySelector('strong').textContent = r.name;
+            li.querySelector('small').textContent = r.where;
+            roomList.append(li);
+        }
     });
+    // Hovering a list item highlights its pin on the plan, and the other way round.
+    const highlight = (i, on) => {
+        spots.children[i]?.classList.toggle('is-hl', on);
+        roomList?.querySelectorAll('.nf-room-btn')[i]?.classList.toggle('is-hl', on);
+    };
+    [spots, roomList].forEach((box) => box?.addEventListener('pointerover', (e) => {
+        const b = e.target.closest('[data-index]');
+        if (b) highlight(+b.dataset.index, true);
+    }));
+    [spots, roomList].forEach((box) => box?.addEventListener('pointerout', (e) => {
+        const b = e.target.closest('[data-index]');
+        if (b) highlight(+b.dataset.index, false);
+    }));
+    const nextUnseen = () => ROOMS.findIndex((r, i) => !seen.has(i));
+    function markSeen(i) {
+        seen.add(i);
+        spots.children[i]?.classList.add('is-seen');
+        roomList?.querySelectorAll('.nf-room-btn')[i]?.classList.add('is-seen');
+        const all = seen.size === ROOMS.length;
+        if (progress) {
+            progress.querySelector('b').style.width = `${(seen.size / ROOMS.length) * 100}%`;
+            progress.querySelector('span').textContent = all ? `All ${ROOMS.length} seen ✓` : `${seen.size} of ${ROOMS.length} seen`;
+        }
+        if (doneBox) { doneBox.hidden = !all; doneBox.parentElement.classList.toggle('is-done', all); }
+        if (startTag) {
+            startTag.textContent = 'Next room';
+            const n = nextUnseen();
+            startTag.classList.toggle('is-on', n >= 0 && stage.classList.contains('is-plan'));
+            if (n >= 0 && lastFit) {
+                const [x, y] = lastFit.toScreen(...ROOMS[n].spot);
+                startTag.style.left = `${x}px`;
+                startTag.style.top = `${y}px`;
+            }
+        }
+    }
 
     const mins = (s) => { const [h, m] = s.split(':').map(Number); return ((h + 3) % 24) * 60 + m; }; // 21:00 = 0
     const fmt = (v) => { const h = (Math.floor(v / 60) + 21) % 24; return `${String(h).padStart(2, '0')}:${String(Math.round(v) % 60).padStart(2, '0')}`; };
@@ -188,6 +240,16 @@ export function mountNightFilm(root, { main }) {
             el.style.left = `${x}px`;
             el.style.top = `${y}px`;
         });
+        if (startTag) {
+            const n = nextUnseen();
+            startTag.classList.toggle('is-on', planOn && n >= 0);
+            if (n >= 0) {
+                const [x, y] = fit.toScreen(...ROOMS[n].spot);
+                startTag.style.left = `${x}px`;
+                startTag.style.top = `${y}px`;
+            }
+        }
+        roomList?.querySelectorAll('button').forEach((el) => (el.tabIndex = planOn ? 0 : -1));
         plan.setAttribute('aria-hidden', String(!planOn));
         lastFit = fit;
     }
@@ -284,6 +346,19 @@ export function mountNightFilm(root, { main }) {
         $('[data-room-msg]').innerHTML = r.msg; // static copy from this file, no user input
         const cmd = $('[data-room-cmd]');
         cmd.replaceChildren('Free on every server · ', Object.assign(document.createElement('code'), { textContent: r.cmd }));
+        markSeen(current);
+        // Guide through all five: "Next room" until every room is seen, then the call to action.
+        const nextBtn = $('[data-room-next]');
+        const doneLink = $('[data-room-done]');
+        if (nextBtn && doneLink) {
+            const n = nextUnseen();
+            nextBtn.hidden = n < 0;
+            doneLink.hidden = n >= 0;
+            if (n >= 0) {
+                nextBtn.dataset.index = String(n);
+                nextBtn.textContent = `Next room: ${ROOMS[n].name} →`;
+            }
+        }
         [...thumbs.children].forEach((b, k) => b.setAttribute('aria-current', String(k === current)));
         room.classList.remove('swap');
         void room.offsetWidth;
@@ -293,7 +368,7 @@ export function mountNightFilm(root, { main }) {
 
     function openRoom(i, fromEl) {
         opener = fromEl || document.activeElement;
-        if (lastFit) {
+        if (lastFit) { // zoom into the room's pin (also when opened from the list)
             const [x, y] = lastFit.toScreen(...ROOMS[i].spot);
             stage.style.transformOrigin = `${x}px ${y}px`;
         }
@@ -327,6 +402,12 @@ export function mountNightFilm(root, { main }) {
         const b = e.target.closest('.nf-spot');
         if (b) openRoom(+b.dataset.index, b);
     });
+    roomList?.addEventListener('click', (e) => {
+        const b = e.target.closest('.nf-room-btn');
+        if (b) openRoom(+b.dataset.index, b);
+    });
+    $('[data-room-next]')?.addEventListener('click', (e) => showRoom(+e.currentTarget.dataset.index));
+    $('[data-room-done]')?.addEventListener('click', () => setTimeout(closeRoom, 300));
     thumbs.addEventListener('click', (e) => {
         const b = e.target.closest('.nf-thumb');
         if (b) showRoom(+b.dataset.index);
