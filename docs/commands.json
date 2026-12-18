@@ -917,6 +917,115 @@
     "options": []
    },
    {
+    "name": "application",
+    "description": "Staff applications: an Apply button, a form, and Accept / Deny for staff",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "create",
+      "description": "Make an application form and post its Apply button",
+      "options": [
+       {
+        "name": "name",
+        "description": "Like: Mod application",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "channel",
+        "description": "Where the Apply button goes (default: here)",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "review_channel",
+        "description": "Where staff see the answers (default: I make a private one)",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "questions",
+        "description": "Up to 5 questions, split with | (default: 5 standard mod questions)",
+        "required": false,
+        "type": "text"
+       },
+       {
+        "name": "role",
+        "description": "Role to give when someone is accepted",
+        "required": false,
+        "type": "role"
+       },
+       {
+        "name": "link",
+        "description": "Use an outside form instead (Melonly, Google Forms…): the button opens this link",
+        "required": false,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "panel",
+      "description": "Post the Apply button again",
+      "options": [
+       {
+        "name": "form",
+        "description": "Which application",
+        "required": true,
+        "type": "text"
+       },
+       {
+        "name": "channel",
+        "description": "Where (default: here)",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Your application forms",
+      "options": []
+     },
+     {
+      "name": "open",
+      "description": "Let people apply again",
+      "options": [
+       {
+        "name": "form",
+        "description": "Which application",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "close",
+      "description": "Stop new applications (the button stays, but says closed)",
+      "options": [
+       {
+        "name": "form",
+        "description": "Which application",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "delete",
+      "description": "Delete a form, its Apply button and its saved answers",
+      "options": [
+       {
+        "name": "form",
+        "description": "Which application",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     }
+    ],
+    "options": []
+   },
+   {
     "name": "starboard",
     "description": "Repost the best messages (with enough ⭐ reactions) in a starboard channel",
     "permission": "Manage Server",
