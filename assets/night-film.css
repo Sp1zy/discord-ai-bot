@@ -263,8 +263,11 @@ html.nf-room-open { overflow: hidden; }
     .nf-spot { padding: 5px 10px 5px 5px; }
     .nf-spot-label small { display: none; }
     .nf-rooms { display: none; } /* phones: the pins are the buttons */
-    .nf-progress { margin-top: 10px; max-width: 260px; }
-    .nf-plan-head .nf-tour-btn { margin-top: 12px; }
+    .nf-progress { margin-top: 10px; max-width: 260px; align-self: stretch; }
+    /* phones: the head runs to the bottom of the screen and the tour / Add Sigh button sits there, under the plan, not on top of it */
+    .nf-plan-head { bottom: max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; }
+    .nf-plan-head .nf-tour-btn, .nf-plan-head .nf-done { margin-top: auto; align-self: center; }
+    .nf-plan-head .nf-done:not([hidden]) + .nf-tour-btn { margin-top: 0; }
     .nf-plan-head .nf-tour-t small { display: none; }
     .nf-done { margin-top: 12px; padding: 0; border: 0; background: none; } .nf-done p { display: none; } /* phones: just the button, in the tour button's place */
     .nf-start { font-size: 11px; padding: 4px 8px; transform: translate(-50%, calc(-100% - 22px)); }
@@ -274,6 +277,11 @@ html.nf-room-open { overflow: hidden; }
     .nf-room-blurb { font-size: 14px; margin: 8px 0 12px; }
     .nf-thumb { width: 96px; }
     .nf-thumb canvas { height: 54px; }
+}
+@media (max-width: 760px) and (max-height: 720px) { /* short phones: a smaller heading so the text ends above the plan */
+    .nf-plan-head h2 { font-size: 28px; }
+    .nf-plan-head p { font-size: 15px; margin-top: 8px; }
+    .nf-progress { margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
