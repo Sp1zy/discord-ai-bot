@@ -412,6 +412,11 @@
   /* daylight: white frosted glass, navy buttons, darker purple */
   html.is-day :is(.talk-ex, .bed, .founder, .pills span) { background: var(--card); border-color: rgba(14,20,34,.12); box-shadow: 0 10px 30px rgba(30,60,120,.10); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   html.is-day .trust { background: rgba(255,255,255,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  /* with a glass background the strip is a card: border all round, rounded, and the same inner padding in every column
+     (at night it's just two lines, where the first column sitting flush left is right) */
+  html:is(.is-day, .is-dusk) .trust { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  html:is(.is-day, .is-dusk) .trust .tr { padding: 34px 28px; }
+  @media (max-width: 560px) { html:is(.is-day, .is-dusk) .trust .tr { padding: 24px 22px; } }
   html.is-day .talk-you { background: rgba(14,20,34,.07); }
   html.is-day .talk-you b { color: #5b3fd1; }
   html.is-day .talk-you .caret { background: #0e1422; }
