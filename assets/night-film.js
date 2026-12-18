@@ -360,6 +360,7 @@ export function mountNightFilm(root, { main }) {
             }
         }
         [...thumbs.children].forEach((b, k) => b.setAttribute('aria-current', String(k === current)));
+        $('.nf-room-panel').scrollTop = 0; // phones: every room starts at the top of the sheet
         room.classList.remove('swap');
         void room.offsetWidth;
         room.classList.add('swap');

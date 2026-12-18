@@ -271,12 +271,39 @@ html.nf-room-open { overflow: hidden; }
     .nf-plan-head .nf-tour-t small { display: none; }
     .nf-done { margin-top: 12px; padding: 0; border: 0; background: none; } .nf-done p { display: none; } /* phones: just the button, in the tour button's place */
     .nf-start { font-size: 11px; padding: 4px 8px; transform: translate(-50%, calc(-100% - 22px)); }
-    .nf-room::after { background: linear-gradient(0deg, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.85) 55%, rgba(9, 9, 11, 0) 75%); }
-    .nf-room-panel { top: auto; bottom: 112px; right: 16px; left: 16px; width: auto; transform: none; max-height: 62svh; }
+    /* Room view on phones: the animated room on top, the story in a bottom sheet that scrolls on its own,
+       "Next room" pinned at the bottom of the sheet, and the thumbnails shrink to tappable dots under it. */
+    .nf-room-canvas { height: calc(34svh + 30px); padding-top: 40px; box-sizing: border-box; } /* the room is drawn in the strip above the sheet */
+    .nf-room::after { background: none; }
+    .nf-back { top: max(14px, env(safe-area-inset-top)); left: 14px; padding: 8px 14px 8px 10px; }
+    .nf-room-panel {
+        top: 34svh; left: 0; right: 0; bottom: 0; width: auto; transform: none;
+        max-height: none; overflow-y: auto; overscroll-behavior: contain;
+        padding: 22px 20px calc(70px + env(safe-area-inset-bottom));
+        background: rgba(12, 12, 15, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px 24px 0 0;
+        box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .nf-room-panel::before { content: ""; display: block; width: 38px; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); margin: -10px auto 14px; }
+    .nf-room-kicker { font-size: 12px; margin-bottom: 4px; }
     .nf-room-panel h2 { font-size: 28px; }
-    .nf-room-blurb { font-size: 14px; margin: 8px 0 12px; }
-    .nf-thumb { width: 96px; }
-    .nf-thumb canvas { height: 54px; }
+    .nf-room-blurb { font-size: 14.5px; line-height: 1.5; margin: 8px 0 14px; }
+    .nf-room-cmd { margin-top: 12px; }
+    .nf-room-next, .nf-room-done {
+        position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: center; width: 100%; margin-top: 16px; padding: 14px 18px; font-size: 15px;
+        box-shadow: 0 -14px 20px rgba(12, 12, 15, 0.96);
+    }
+    .nf-room-done { box-shadow: 0 -14px 20px rgba(12, 12, 15, 0.96), 0 0 26px rgba(62, 207, 142, 0.4); }
+    .nf-room-nav {
+        left: 0; right: 0; bottom: 0; transform: none; max-width: none; justify-content: center; gap: 18px;
+        padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(12, 12, 15, 0.98);
+    }
+    .nf-arrow { width: 36px; height: 36px; }
+    .nf-thumbs { gap: 6px; align-items: center; padding: 8px 0; overflow: visible; }
+    .nf-thumb { width: 9px; height: 9px; border-radius: 99px; opacity: 1; border: 0; background: rgba(255, 255, 255, 0.25); transition: width 0.3s var(--nf-ease), background 0.3s; }
+    .nf-thumb canvas, .nf-thumb span { display: none; }
+    .nf-thumb::after { content: ""; position: absolute; inset: -12px -4px; } /* bigger tap area */
+    .nf-thumb[aria-current="true"] { width: 26px; background: #fff; }
+    .nf-thumb:hover { border: 0; }
 }
 @media (max-width: 760px) and (max-height: 720px) { /* short phones: a smaller heading so the text ends above the plan */
     .nf-plan-head h2 { font-size: 28px; }
