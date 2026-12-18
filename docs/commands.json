@@ -1026,6 +1026,72 @@
     "options": []
    },
    {
+    "name": "verify",
+    "description": "Verification: members pick the matching emoji to get in",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "setup",
+      "description": "Post the Verify button",
+      "options": [
+       {
+        "name": "role",
+        "description": "Role people get when they pass (default: I make a Verified role)",
+        "required": false,
+        "type": "role"
+       },
+       {
+        "name": "channel",
+        "description": "Where the Verify button goes (default: here)",
+        "required": false,
+        "type": "channel"
+       },
+       {
+        "name": "hide",
+        "description": "Hide every other channel until people verify (default: no)",
+        "required": false,
+        "type": "true/false"
+       },
+       {
+        "name": "min_account_age",
+        "description": "Accounts younger than this many days must ask staff (default: 0)",
+        "required": false,
+        "type": "whole number"
+       },
+       {
+        "name": "unverified_role",
+        "description": "A role to take away when they pass (optional)",
+        "required": false,
+        "type": "role"
+       }
+      ]
+     },
+     {
+      "name": "panel",
+      "description": "Post the Verify button again",
+      "options": [
+       {
+        "name": "channel",
+        "description": "Where (default: here)",
+        "required": false,
+        "type": "channel"
+       }
+      ]
+     },
+     {
+      "name": "status",
+      "description": "How verification is set up",
+      "options": []
+     },
+     {
+      "name": "off",
+      "description": "Turn verification off and show hidden channels again",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
     "name": "starboard",
     "description": "Repost the best messages (with enough ⭐ reactions) in a starboard channel",
     "permission": "Manage Server",
