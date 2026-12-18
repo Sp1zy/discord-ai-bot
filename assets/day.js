@@ -19,7 +19,7 @@
   const NIGHT = "#050506";
   // starts as night at the film's last frame (no hard line under the film), dawn fades in right after
   const KEYS = [[-9, NIGHT, NIGHT, 0, 1], [0, NIGHT, NIGHT, 0, 1], [.06, "#141a36", "#3a2f52", 0, .55], [.13, "#7196d6", "#f6c09a", .65, 0], [.21, "#5ea6e8", "#d3e9f8", 1, 0],
-    [.62, "#5ea6e8", "#d3e9f8", 1, 0], [.72, "#6a73b8", "#f3a873", .6, 0], [.8, "#2c2d63", "#b8605a", .2, .1], [.88, "#0c0e1e", "#1d1631", 0, .7], [1, NIGHT, NIGHT, 0, 1], [99, NIGHT, NIGHT, 0, 1]];
+    [.62, "#5ea6e8", "#d3e9f8", 1, 0], [.72, "#6a73b8", "#e0956a", .6, 0], [.8, "#2c2d63", "#9a4f55", .2, .1], [.88, "#0c0e1e", "#1d1631", 0, .7], [1, NIGHT, NIGHT, 0, 1], [99, NIGHT, NIGHT, 0, 1]];
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
@@ -41,13 +41,13 @@
     root.classList.toggle("is-day", day);
     root.classList.toggle("is-dusk", !day && sk.stars < .6);
     if (day) {
-      r.setProperty("--text", "#0e1422"); r.setProperty("--muted", "#344054"); r.setProperty("--dim", "#607088");
+      r.setProperty("--text", "#0e1422"); r.setProperty("--muted", "#344054"); r.setProperty("--dim", "#46546b");
       r.setProperty("--line", "rgba(14,20,34,.14)"); r.setProperty("--card", "rgba(255,255,255,.68)");
     } else {
       // real night = the normal dark colours; dawn/sunset = see-through white text and sky-tinted glass
       r.setProperty("--text", "#f4f4f5");
-      r.setProperty("--muted", rgb(mix([139, 139, 148], [255, 255, 255], dusk), 1 - .25 * dusk));
-      r.setProperty("--dim", rgb(mix([85, 85, 93], [255, 255, 255], dusk), 1 - .5 * dusk));
+      r.setProperty("--muted", rgb(mix([139, 139, 148], [255, 255, 255], dusk), 1 - .08 * dusk));
+      r.setProperty("--dim", rgb(mix([85, 85, 93], [255, 255, 255], dusk), 1 - .25 * dusk));
       r.setProperty("--line", `rgba(255,255,255,${(.08 + .12 * dusk).toFixed(3)})`);
       r.setProperty("--card", rgb(mix([12, 12, 15], [30, 14, 40], dusk), .8 - .55 * dusk));
     }

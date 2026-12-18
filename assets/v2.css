@@ -81,7 +81,7 @@
 
   .end { padding: 160px 0 120px; text-align: center; border-top: 1px solid var(--line); }
   .end h2 { font-size: clamp(48px, 7vw, 104px); font-weight: 600; letter-spacing: -.06em; line-height: .95; margin-bottom: 44px; }
-  footer { padding: 40px 0; color: var(--dim); font-size: 14px; display: flex; gap: 28px; }
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; display: flex; gap: 28px; }
   footer span { margin-right: auto; }
 
 
@@ -398,6 +398,7 @@
   /* ===== daylight + sunset (assets/day.js sets --text/--muted/--dim/--line/--card and html.is-day / html.is-dusk) ===== */
   :root { --card: rgba(12,12,15,.8); }
   nav { --text: #f4f4f5; --muted: #8b8b94; --dim: #55555d; --line: rgba(255,255,255,.08); } /* the navbar stays dark glass all day */
+  html:is(.is-day, .is-dusk) nav { --muted: #c4c4cc; background: rgba(16,16,20,.82); } /* over a bright sky the .6 glass turned grey and the links faded */
   main *, footer, footer * { transition: color .6s, border-color .6s, background-color .6s; }
   .bed { background: var(--card); }
   .talk-ex { background: color-mix(in srgb, var(--card) 40%, transparent); }
@@ -405,6 +406,9 @@
   html.is-dusk :is(.talk-ex, .bed, .founder, .pills span) { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   html.is-dusk .pills span { background: var(--card); }
   html.is-dusk .trust { background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  /* white text over the orange sunset / pink dawn sky: a soft dark halo keeps it readable while the sky is bright */
+  html.is-dusk main, html.is-dusk footer { text-shadow: 0 1px 2px rgba(24,10,32,.55), 0 0 16px rgba(24,10,32,.4); }
+  html.is-dusk main :is(.btn, .go, .ask.on, nav *, .dcw, .dcw *) { text-shadow: none; }
   /* daylight: white frosted glass, navy buttons, darker purple */
   html.is-day :is(.talk-ex, .bed, .founder, .pills span) { background: var(--card); border-color: rgba(14,20,34,.12); box-shadow: 0 10px 30px rgba(30,60,120,.10); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   html.is-day .trust { background: rgba(255,255,255,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -457,7 +461,8 @@
   .dcw .caret { display: inline-block; width: 1.5px; height: 15px; background: #fff; vertical-align: -2px; margin-left: 1px; animation: caretBlink .9s steps(1) infinite; }
   .dcw .typing { font-size: 13px; color: #949ba4; display: flex; gap: 6px; align-items: center; padding-left: 52px; }
   .dcw .typing i { width: 6px; height: 6px; border-radius: 50%; background: #949ba4; animation: typingDot 1s infinite; } .dcw .typing i:nth-child(2) { animation-delay: .15s; } .dcw .typing i:nth-child(3) { animation-delay: .3s; }
-  .dcw .emb { margin-top: 6px; background: #2b2d31; border-left: 4px solid #3ecf8e; border-radius: 4px; padding: 10px 14px; font-size: 14.5px; display: grid; gap: 4px; }
+  .dcw .emb { margin-top: 6px; background: #2b2d31; border-left: 4px solid #3ecf8e; border-radius: 4px; padding: 10px 14px; font-size: 14.5px; display: grid; gap: 4px; color: #dbdee1; }
+  .dcw .emb b, .dcw .emb h4 { color: #f2f3f5; } /* the Discord box is always dark: don't follow the daytime page colours */
   .dcw .emb.pre { border-left-color: #f5a524; }
   .dcw .emb .l { opacity: 0; animation: dcwLine .3s ease-out forwards; }
   @keyframes dcwLine { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -469,7 +474,7 @@
   .dcw .b.green { background: #248046; } .dcw .b[disabled] { opacity: .55; cursor: default; }
   .dcw .b.pulse { animation: applyPulse 1.6s ease-out infinite; }
   @keyframes applyPulse { 0% { box-shadow: 0 0 0 0 rgba(36,128,70,.7); } 70% { box-shadow: 0 0 0 10px rgba(36,128,70,0); } 100% { box-shadow: 0 0 0 0 rgba(36,128,70,0); } }
-  .dcw-input { margin: 8px 16px 16px; background: #383a40; border-radius: 8px; padding: 11px 14px; font-size: 15px; color: #6d6f78; } .dcw-input b { color: #dbdee1; font-weight: 400; }
+  .dcw-input { margin: 8px 16px 16px; background: #383a40; border-radius: 8px; padding: 11px 14px; font-size: 15px; color: #949ba4; } .dcw-input b { color: #dbdee1; font-weight: 400; }
 
   /* ===== Scam links, gone ===== */
   .scam-sec { padding-top: 140px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 60px; align-items: center; }
