@@ -7,7 +7,7 @@
 <meta name="description" content="Your verification bot checks who gets in. Sigh guards what happens next: hacked accounts, scam links, raids and risky settings, with AI that explains every action. Free on every server. No Administrator needed.">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Sigh — The AI security bot for Discord">
-<meta property="og:description" content="Sigh stops hacked accounts, scam links and raids, fixes risky settings, and explains everything it does. Free on every server. No admin needed.">
+<meta property="og:description" content="Sigh stops hacked accounts, scam links and raids. For everything else, just tell it what you want in plain English and it does it, with Undo. Free on every server.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sigh.rest/">
 <meta property="og:site_name" content="Sigh">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css?v=8">
+<link rel="stylesheet" href="assets/v2.css?v=9">
 <link rel="stylesheet" href="assets/night-film.css?v=2">
 <script type="module">
   import { mountNightFilm } from "./assets/night-film.js?v=2";
@@ -61,7 +61,7 @@
       <div class="in w">
         <h1>Keep your Discord<br>server <span>safe.</span></h1>
         <div class="row">
-          <p>Sigh stops hacked accounts, scam links and raids, and tells you why. In plain English, with Undo.</p>
+          <p>Sigh stops hacked accounts, scam links and raids. For everything else, no commands to learn: just tell it what you want, and it does it.</p>
           <div class="acts"><a class="btn glow" data-invite href="pricing/"><svg><use href="#dc"/></svg>Add to Discord</a></div>
         </div>
         <p class="nf-hint"><span class="nf-scroll-cue" aria-hidden="true"></span>Scroll to watch one night in a Discord server</p>
@@ -92,6 +92,27 @@
 <section class="srvs" id="used" aria-label="Servers protected by Sigh">
   <p class="srvs-k w">Protecting <b data-stat="members">255</b> members across <b data-stat="servers">15</b> communities</p>
   <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
+</section>
+
+<section class="talk w" id="talk" aria-label="Talk to Sigh">
+  <p class="k">The AI part</p>
+  <h2>Just tell Sigh what you want. <span>It does it.</span></h2>
+  <p class="talk-sub">Mention @Sigh and say it in your own words. No commands to learn. Sigh replies with exactly what it changed, and an Undo button.</p>
+  <div class="talk-grid">
+    <div class="talk-ex">
+      <p class="talk-you"><b>@Sigh</b> slow down #memes</p>
+      <div class="talk-sigh"><p class="talk-name">Sigh</p><p>Done. Here's what I changed:</p><p class="talk-ok">✓ Slow mode in #memes: <b>5s</b> between messages</p><span class="talk-undo">Undo</span></div>
+    </div>
+    <div class="talk-ex">
+      <p class="talk-you"><b>@Sigh</b> give people a Regular role after 200 messages</p>
+      <div class="talk-sigh"><p class="talk-name">Sigh</p><p>Done. Here's what I changed:</p><p class="talk-ok">✓ Created the <b>Regular</b> role</p><p class="talk-ok">✓ <b>Regular</b> role after <b>200</b> messages</p><span class="talk-undo">Undo</span></div>
+    </div>
+    <div class="talk-ex">
+      <p class="talk-you"><b>@Sigh</b> turn on raid protection</p>
+      <div class="talk-sigh"><p class="talk-name">Sigh</p><p>Done. Here's what I changed:</p><p class="talk-ok">✓ Raid protection <b>on</b>: if 10+ accounts join within 30 seconds, I lock the server and alert you</p><span class="talk-undo">Undo</span></div>
+    </div>
+  </div>
+  <p class="talk-note">Admins with Manage Server can change things this way. Members can chat with Sigh too. Deleting anything always waits for a confirm click.</p>
 </section>
 
 <section class="extras" aria-label="Everything else">
