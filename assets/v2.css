@@ -394,3 +394,33 @@
   .tourv-frame { margin-top: 48px; }
   .tourv-frame iframe { display: block; width: 100%; height: 760px; border: 0; background: transparent; color-scheme: dark; }
   @media (max-width: 560px) { .tourv { padding-top: 90px; } }
+
+  /* ===== daylight + sunset (assets/day.js sets --text/--muted/--dim/--line/--card and html.is-day / html.is-dusk) ===== */
+  :root { --card: rgba(12,12,15,.8); }
+  nav { --text: #f4f4f5; --muted: #8b8b94; --dim: #55555d; --line: rgba(255,255,255,.08); } /* the navbar stays dark glass all day */
+  main *, footer, footer * { transition: color .6s, border-color .6s, background-color .6s; }
+  .bed { background: var(--card); }
+  .talk-ex { background: color-mix(in srgb, var(--card) 40%, transparent); }
+  /* sunset/dawn: cards are glass tinted by the sky */
+  html.is-dusk :is(.talk-ex, .bed, .founder, .pills span) { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  html.is-dusk .pills span { background: var(--card); }
+  html.is-dusk .trust { background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  /* daylight: white frosted glass, navy buttons, darker purple */
+  html.is-day :is(.talk-ex, .bed, .founder, .pills span) { background: var(--card); border-color: rgba(14,20,34,.12); box-shadow: 0 10px 30px rgba(30,60,120,.10); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  html.is-day .trust { background: rgba(255,255,255,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  html.is-day .talk-you { background: rgba(14,20,34,.07); }
+  html.is-day .talk-you b { color: #5b3fd1; }
+  html.is-day .talk-you .caret { background: #0e1422; }
+  html.is-day .talk-undo { background: rgba(14,20,34,.07); }
+  html.is-day .talk-rail b { background: #0e1422; }
+  html.is-day main .btn, html.is-day .price .go.solid { background: #0e1422; color: #fff; }
+  html.is-day main .glow { box-shadow: 0 10px 30px rgba(14,20,34,.25); }
+  html.is-day .price .go.line:hover { border-color: rgba(14,20,34,.4); }
+  html.is-day .lights { border-color: rgba(14,20,34,.2); }
+  html.is-day .bed-li i { border-color: rgba(14,20,34,.25); }
+  html.is-day .buddy { background: rgba(255,255,255,.85); border-color: rgba(14,20,34,.14); box-shadow: 0 8px 24px rgba(30,60,120,.18); }
+  html.is-day .buddy svg { background: #1c2b4d; border-radius: 50%; }
+  html.is-day .b-meta b { color: #0e1422; } html.is-day .b-meta small { color: #4a5a78; }
+  html.is-day .srv { background: var(--card); border-color: rgba(14,20,34,.12); box-shadow: 0 6px 18px rgba(30,60,120,.12); }
+  html.is-dusk .srv { background: var(--card); }
+
