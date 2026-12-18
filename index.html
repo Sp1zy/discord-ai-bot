@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2.css?v=11">
+<link rel="stylesheet" href="assets/v2.css?v=13">
 <link rel="stylesheet" href="assets/night-film.css?v=6">
 <script type="module">
   import { mountNightFilm } from "./assets/night-film.js?v=4";
@@ -102,27 +102,65 @@
   <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
 </section>
 
-<section class="talk-scroll" id="talk" data-talk aria-label="Talk to Sigh"><div class="talk-stage"><div class="talk w">
+<!-- ===== Try it: tap a request, watch Sigh's real reply (assets/home.js). Bigger requests show the plan first, like the bot. -->
+<section class="try-sec w" id="talk" aria-label="Talk to Sigh">
   <p class="k">The AI part</p>
   <h2>Just tell Sigh what you want. <span>It does it.</span></h2>
-  <p class="talk-sub">Mention @Sigh and say it in your own words. No commands to learn. Sigh replies with exactly what it changed, and an Undo button.</p>
-  <div class="talk-grid">
-    <div class="talk-ex">
-      <p class="talk-you"><b>@Sigh</b> slow down #memes</p>
-      <div class="talk-sigh"><p class="talk-name">Sigh</p><p>Done. Here's what I changed:</p><p class="talk-ok">✓ Slow mode in #memes: <b>5s</b> between messages</p><span class="talk-undo">Undo</span></div>
+  <p class="talk-sub">Mention @Sigh and say it in your own words. No commands to learn. Try it: tap a request.</p>
+  <div class="try">
+    <div>
+      <p class="asks-k">Tap one:</p>
+      <div class="asks" data-asks></div>
+      <p class="try-note">In your server you can say <b>anything</b> like this, in your own language. Small changes happen right away with an Undo button. Bigger ones show you the plan first, and nothing changes until you press Apply.</p>
     </div>
-    <div class="talk-ex">
-      <p class="talk-you"><b>@Sigh</b> give people a Regular role after 200 messages</p>
-      <div class="talk-sigh"><p class="talk-name">Sigh</p><p>Done. Here's what I changed:</p><p class="talk-ok">✓ Created the <b>Regular</b> role</p><p class="talk-ok">✓ <b>Regular</b> role after <b>200</b> messages</p><span class="talk-undo">Undo</span></div>
-    </div>
-    <div class="talk-ex">
-      <p class="talk-you"><b>@Sigh</b> turn on raid protection</p>
-      <div class="talk-sigh"><p class="talk-name">Sigh</p><p>Done. Here's what I changed:</p><p class="talk-ok">✓ Raid protection <b>on</b>: if 10+ accounts join within 30 seconds, I lock the server and alert you</p><span class="talk-undo">Undo</span></div>
+    <div class="dcw" aria-live="polite">
+      <div class="dcw-top"><i>#</i> general</div>
+      <div class="dcw-body" data-chat></div>
+      <div class="dcw-input" data-input><span>Message #general</span></div>
     </div>
   </div>
-  <div class="talk-rail" aria-hidden="true"><b data-talk-rail></b></div>
   <p class="talk-note">Admins with Manage Server can change things this way. Members can chat with Sigh too. Deleting anything always waits for a confirm click.</p>
-</div></div></section>
+</section>
+
+<!-- ===== Scam links, gone + the two hacked-account guards (assets/home.js crosses the links out when it scrolls in) -->
+<section class="scam-sec w" aria-label="What Sigh stops">
+  <div class="scam-copy">
+    <p class="k">On by default</p>
+    <h2>Scam links, <span>gone.</span></h2>
+    <p class="sec-sub">Fake Nitro, fake Steam and phishing links are deleted the second they're posted, before anyone clicks. Free, on every server.</p>
+  </div>
+  <div class="scam-box" data-scam>
+    <div class="scam-li"><s>dlscord-nitro.gifts/claim</s><em>Deleted</em></div>
+    <div class="scam-li"><s>steamcommunlty.gift/free</s><em>Deleted</em></div>
+    <div class="scam-li"><s>discord-airdrop.click/verify</s><em>Deleted</em></div>
+    <div class="scam-li"><s>free-nitro-2027.ru/login</s><em>Deleted</em></div>
+    <div class="scam-li"><s>steam-trade-offer.live/item</s><em>Deleted</em></div>
+    <p class="scam-foot"><b data-scam-n>0</b> scam links removed · <b>0</b> clicked</p>
+  </div>
+  <div class="guards">
+    <div class="guard"><h3>A member gets hacked?</h3><p><b>Shield</b>: the same message in 3 channels within seconds gets deleted everywhere, the account is paused for an hour and your staff hears why.</p></div>
+    <div class="guard"><h3>A staff account gets hacked?</h3><p><b>Staff guard</b>: if it starts deleting channels or roles, Sigh takes its staff roles away after the third one and tells the owner. One tap gives them back.</p></div>
+  </div>
+</section>
+
+<!-- ===== Safety score: press Fix and watch it go from 54 to 92 (assets/home.js) -->
+<section class="score-sec w" aria-label="Safety score">
+  <div class="score-copy">
+    <p class="k">/checkup</p>
+    <h2>How safe is your server? <span>Find out in 10 seconds.</span></h2>
+    <p class="sec-sub">One command gives your server a score out of 100 and the things to fix, in plain English. Fix only changes what's marked, and Undo works for 30 minutes.</p>
+  </div>
+  <div class="score-card" data-score>
+    <div class="sring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" data-ring/></svg>
+      <div class="ring-n"><b data-score-n>54</b><small>/100</small><span data-score-word>Needs work</span></div></div>
+    <ul class="fixes">
+      <li data-fix><i class="dot red"></i><span data-bad>Everyone has staff permissions</span><span data-good hidden>Removed staff permissions from @everyone</span></li>
+      <li data-fix><i class="dot amber"></i><span data-bad>Lots of people have Administrator</span><span data-good hidden>Admin kept on 1 role, removed from 3</span></li>
+      <li data-fix><i class="dot yellow"></i><span data-bad>Scam link filter is off</span><span data-good hidden>Scam link filter on</span></li>
+    </ul>
+    <button type="button" class="fix-btn" data-fix-btn>🔧 Fix 3 things</button>
+  </div>
+</section>
 
 <section class="extras" aria-label="Everything else">
   <div class="w"><p class="k">And the rest</p><h2>Everything else your server needs. <span>Free.</span></h2></div>
@@ -145,6 +183,24 @@
   <div class="founder"><div><b>Founder price: Pro for one server, $4.99 once.</b><span id="founderCountdown">Until our public launch, end of January 2027.</span></div><a class="go solid" data-buy href="pricing/">Get Founder price</a></div>
   <p class="pay">Card · Apple Pay · Google Pay · Revolut Pay · No subscription, no auto-billing</p>
   <a class="more" href="pricing/">Full pricing, AI credits and FAQ →</a>
+</section>
+
+
+<!-- ===== FAQ (plain <details>, no JS) + who makes Sigh -->
+<section class="faq-sec w" id="faq" aria-label="Questions">
+  <p class="k">Questions</p>
+  <h2>Questions, <span>answered.</span></h2>
+  <div class="faq">
+    <details><summary>Is Sigh free?</summary><p>Yes. All protection and every feature on this page is free on every server, with no card and no trial. Pro ($19.99 a year, one payment, no auto-billing) adds 1,000 AI credits a year and your own bot name, avatar and personality.</p></details>
+    <details><summary>Does it need Administrator?</summary><p>No. Sigh asks for 29 exact permissions and you see every one on the invite screen. It never asks for Administrator.</p></details>
+    <details><summary>What if the AI gets something wrong?</summary><p>Every change comes with an Undo button. Bigger requests (three or more changes, or a new role) show you the plan first, and nothing happens until you press Apply. Deleting messages always waits for a confirm click, and bans and kicks wait for a moderator.</p></details>
+    <details><summary>Which AI does it use? Does it read my messages?</summary><p>Sigh uses Google's Gemini. It only looks at a message when you mention it, or when a filter needs a second look at something unclear. We store as little as possible and your messages are never used to train AI. Details are in the <a href="privacy/">privacy policy</a>.</p></details>
+    <details><summary>What happens if a staff account gets hacked?</summary><p>Staff guard: if one account deletes three channels or roles within a minute, Sigh takes its staff roles away and messages the server owner, with a button to give the roles back if it was on purpose. It's on by default and never touches the owner.</p></details>
+    <details><summary>Can I keep my verification bot?</summary><p>Yes. Verification bots like Double Counter check who gets in. Sigh watches what happens after. Run both.</p></details>
+    <details><summary>Can members use it too?</summary><p>Members can chat with Sigh by mentioning it. Only admins with Manage Server can change settings.</p></details>
+    <details><summary>Is it online right now?</summary><p>See the live <a href="status/">status page</a>: uptime for the last 90 days, updated every few minutes.</p></details>
+  </div>
+  <p class="makers">Sigh is made by two friends: one builds it, one talks to server owners about what they need. Questions or ideas? <a href="https://discord.gg/AewDEmvzEK" rel="noopener">Ask us in the support server →</a></p>
 </section>
 
 <!-- ===== Bedtime checklist: ticks itself when it scrolls in; "Lights out" dims the page and glides into the ending (assets/day.js) -->
@@ -207,7 +263,7 @@
     <button class="nf-arrow" type="button" data-next aria-label="Next room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
-<footer class="w"><span>© <span id="year">2026</span> Sigh</span><a href="pricing/">Pricing</a><a href="docs/">Docs</a><a href="blog/">Blog</a><a data-server href="https://discord.gg/AewDEmvzEK">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></footer>
+<footer class="w"><span>© <span id="year">2026</span> Sigh</span><a href="pricing/">Pricing</a><a href="docs/">Docs</a><a href="blog/">Blog</a><a href="status/">Status</a><a data-server href="https://discord.gg/AewDEmvzEK">Support</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></footer>
 <script>
   const SITE = {
     botName: "Sigh",
@@ -259,6 +315,7 @@
   }).catch(() => {});
 </script>
 <script src="assets/day.js?v=3" defer></script>
+<script src="assets/home.js?v=1" defer></script>
 <script src="assets/lenis.min.js"></script>
 <script>
   // ===== Loader + heavy smooth scroll =====

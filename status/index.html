@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status — Sigh</title>
+<meta name="description" content="Is the Sigh Discord bot online? Live status and uptime for the last 90 days.">
+<link rel="canonical" href="https://sigh.rest/status/">
+<meta property="og:title" content="Status — Sigh">
+<meta property="og:description" content="Live status and 90-day uptime of Sigh, the AI security bot for Discord.">
+<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #050506; --text: #f4f4f5; --muted: #8b8b94; --dim: #55555d; --line: rgba(255,255,255,.08); --ok: #3ecf8e; --warn: #f5a524; --bad: #ed4245; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.55 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .w { width: min(860px, 100% - 40px); margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; font-size: 18px; }
+  .logo i { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .logo svg { width: 22px; }
+  .add { text-decoration: none; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; background: #fff; color: #000; }
+  h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 600; letter-spacing: -.05em; line-height: 1.05; margin-top: 50px; }
+  .state { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding: 20px 22px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .pulse { width: 14px; height: 14px; border-radius: 50%; background: var(--dim); flex: none; }
+  .state.ok .pulse { background: var(--ok); box-shadow: 0 0 0 0 rgba(62,207,142,.6); animation: p 2s infinite; }
+  .state.down .pulse { background: var(--bad); }
+  @keyframes p { 70% { box-shadow: 0 0 0 12px rgba(62,207,142,0); } 100% { box-shadow: 0 0 0 0 rgba(62,207,142,0); } }
+  .state b { font-size: 19px; } .state span { color: var(--muted); font-size: 14px; display: block; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .num { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .num b { font-size: 28px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; display: block; }
+  .num span { color: var(--muted); font-size: 13.5px; }
+  h2 { font-size: 20px; font-weight: 600; margin-top: 46px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .bars { display: flex; gap: 3px; height: 44px; margin-top: 18px; align-items: stretch; }
+  .bars i { flex: 1; min-width: 3px; border-radius: 3px; background: rgba(255,255,255,.08); position: relative; }
+  .bars i.ok { background: var(--ok); } .bars i.warn { background: var(--warn); } .bars i.bad { background: var(--bad); }
+  .bars i:hover::after { content: attr(data-t); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+    background: #fff; color: #000; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 6px; z-index: 2; }
+  .axis { display: flex; justify-content: space-between; color: var(--dim); font-size: 12.5px; margin-top: 8px; }
+  .how { margin-top: 46px; color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--line); padding-top: 22px; display: grid; gap: 8px; }
+  .how b { color: var(--text); font-weight: 600; }
+  footer { padding: 50px 0; color: var(--dim); font-size: 14px; display: flex; gap: 22px; flex-wrap: wrap; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+  @media (max-width: 600px) { .nums { grid-template-columns: 1fr; } .bars { gap: 2px; } }
+</style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <a class="logo" href="../"><i><svg viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#09090b"/><path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></i>Sigh</a>
+    <a class="add" href="../pricing/">Add to Discord</a>
+  </header>
+
+  <h1>Is Sigh online?</h1>
+  <div class="state" data-state><i class="pulse"></i><div><b data-state-t>Checking…</b><span data-state-s>Asking the bot right now.</span></div></div>
+  <div class="nums">
+    <div class="num"><b data-uptime>–</b><span>uptime, last 90 days</span></div>
+    <div class="num"><b data-servers>–</b><span>servers protected right now</span></div>
+    <div class="num"><b data-since>–</b><span>running without a restart</span></div>
+  </div>
+
+  <h2>Uptime</h2>
+  <p class="sub" data-tracked>One bar per day.</p>
+  <div class="bars" data-bars></div>
+  <div class="axis"><span data-axis-start></span><span>Today</span></div>
+
+  <div class="how">
+    <p><b>How this works:</b> every 5 minutes, while Sigh is connected to Discord, it notes that it's up. A day's bar shows how many of those check-ins happened. A missing check-in means Sigh was down or restarting.</p>
+    <p>Nothing about your server or your members is used here. These are the bot's own numbers, not written by hand.</p>
+    <p>Something wrong? Tell us in the <a href="https://discord.gg/AewDEmvzEK" rel="noopener">support server</a>.</p>
+  </div>
+
+  <footer><span>© 2026 Sigh</span><a href="../">Home</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../privacy/">Privacy</a></footer>
+</div>
+<script>
+(async function () {
+  const $ = (s) => document.querySelector(s);
+  const fmtDay = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const ago = (iso) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 60 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} days`; };
+  try {
+    const r = await fetch("https://admin.sigh.rest/api/public/status", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const s = await r.json();
+    const st = $("[data-state]");
+    st.classList.add(s.online ? "ok" : "down");
+    $("[data-state-t]").textContent = s.online ? "Online. Everything is working." : "Reconnecting to Discord.";
+    $("[data-state-s]").textContent = `Checked ${new Date(s.updated).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}${s.pingMs ? ` · ${s.pingMs} ms to Discord` : ""}`;
+    $("[data-uptime]").textContent = `${s.uptime90}%`;
+    $("[data-servers]").textContent = s.servers;
+    $("[data-since]").textContent = ago(s.runningSince);
+    // 90 slots: days before tracking started stay grey
+    const byDay = new Map(s.days.map((d) => [d.day, d.pct]));
+    const bars = $("[data-bars]");
+    for (let k = 89; k >= 0; k--) {
+      const d = new Date(Date.now() - k * 86400000).toISOString().slice(0, 10);
+      const i = document.createElement("i");
+      if (byDay.has(d)) { const p = byDay.get(d); i.className = p >= 99 ? "ok" : p >= 95 ? "warn" : "bad"; i.dataset.t = `${fmtDay(d)}: ${p}%`; }
+      else i.dataset.t = `${fmtDay(d)}: not tracked yet`;
+      bars.append(i);
+    }
+    $("[data-axis-start]").textContent = "90 days ago";
+    $("[data-tracked]").textContent = `One bar per day. Tracking started ${fmtDay(s.trackedSince)}; grey days are from before that.`;
+  } catch (e) {
+    $("[data-state]").classList.add("down");
+    $("[data-state-t]").textContent = "Couldn't reach Sigh just now.";
+    $("[data-state-s]").textContent = "It may be restarting. Try again in a minute, or ask in the support server.";
+  }
+})();
+</script>
+</body>
+</html>

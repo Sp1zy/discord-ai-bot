@@ -6,7 +6,14 @@
     <atom:link href="https://sigh.rest/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain guides to keeping a Discord server safe from hacked accounts, scam links and raids, from the maker of Sigh.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Sigh vs Wick: which Discord security bot do you need?</title>
+      <link>https://sigh.rest/blog/sigh-vs-wick/</link>
+      <guid>https://sigh.rest/blog/sigh-vs-wick/</guid>
+      <pubDate>Fri, 18 Dec 2026 15:00:00 +0100</pubDate>
+      <description>Anti-nuke, raids, scam links, permissions and price side by side, including where Wick is stronger.</description>
+    </item>
     <item>
       <title>Discord server security checklist</title>
       <link>https://sigh.rest/blog/discord-server-security-checklist/</link>
