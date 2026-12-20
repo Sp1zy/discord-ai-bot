@@ -24,13 +24,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v2.css?v=15">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v2.css?v=17">
 <style>
   .dir { padding: 170px 0 140px; }
-  /* Glowing serif title, only here (the rest of sigh.rest stays Inter) */
-  .dir h1 { font: 400 clamp(56px, 8vw, 112px)/.95 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; color: #fff; text-shadow: 0 0 28px rgba(255,255,255,.35), 0 0 80px rgba(255,255,255,.12); }
-  .dir h1 span { color: var(--dim); text-shadow: none; }
+  /* Same headline style as the homepage and /pricing */
+  .dir h1 { font-size: clamp(48px, 7vw, 100px); font-weight: 600; letter-spacing: -.065em; line-height: .92; }
+  .dir h1 span { color: var(--dim); }
   .dir-lead { color: var(--muted); font-size: 19px; max-width: 540px; margin-top: 22px; }
   .dir-glass { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%); border-radius: 20px; }
   .dir-join { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding: 16px 18px 16px 22px; border-style: dashed; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.02); }
@@ -77,9 +77,9 @@
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--eye,#000)" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.2-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></symbol></svg>
-<nav aria-label="Main"><a class="logo" href="../" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="../tour/" data-loader-link>Tour</a><a class="l" href="../pricing/">Pricing</a><a class="l docs" href="../docs/">Docs</a><a class="add" data-invite href="../">Add to Discord</a></nav>
+<nav aria-label="Main"><a class="logo" href="../" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="../tour/" data-loader-link>Tour</a><a class="l" href="../pricing/">Pricing</a><a class="l" href="./">Directory</a><a class="l docs" href="../docs/">Docs</a><a class="add" data-invite href="../">Add to Discord</a></nav>
 <main class="dir"><div class="w">
-  <h1>The Sigh directory<span>.</span></h1>
+  <h1>Find a server.<br><span>Protected by Sigh.</span></h1>
   <p class="dir-lead">Discord servers that use Sigh, listed by their own owners.</p>
 
   <div class="dir-join dir-glass"><p>Run a server with Sigh? Type <code>/directory list</code> to appear here free.</p><a data-invite href="../"><svg><use href="#dc"/></svg>Add Sigh</a></div>
