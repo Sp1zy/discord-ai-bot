@@ -1092,6 +1092,48 @@
     "options": []
    },
    {
+    "name": "time",
+    "description": "Members' local times: save yours, see anyone's",
+    "permission": "Everyone",
+    "subcommands": [
+     {
+      "name": "set",
+      "description": "Save your city so others can see your local time",
+      "options": [
+       {
+        "name": "place",
+        "description": "A city (Stockholm, New York…) or an offset like UTC+2",
+        "required": true,
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "name": "for",
+      "description": "What time is it for someone?",
+      "options": [
+       {
+        "name": "user",
+        "description": "Who (default: you)",
+        "required": false,
+        "type": "member"
+       }
+      ]
+     },
+     {
+      "name": "list",
+      "description": "Everyone here who saved a time zone, by local time",
+      "options": []
+     },
+     {
+      "name": "remove",
+      "description": "Delete your saved time zone",
+      "options": []
+     }
+    ],
+    "options": []
+   },
+   {
     "name": "starboard",
     "description": "Repost the best messages (with enough ⭐ reactions) in a starboard channel",
     "permission": "Manage Server",
