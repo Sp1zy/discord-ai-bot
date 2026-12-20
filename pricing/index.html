@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing — Sigh, the AI security bot for Discord</title>
-<meta name="description" content="Sigh protection is free on every server. Sigh Pro is $19.99 per server per year, no auto-billing. AI credits from $1.99.">
+<meta name="description" content="Sigh protection is free on every server, with 10 AI requests a day and 1 free layout build. Sigh Pro is $6.99 a month or $59.99 a year per server, no auto-billing.">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Sigh — The AI security bot for Discord">
 <meta property="og:description" content="Sigh stops hacked accounts, scam links and raids, fixes risky settings, and explains everything it does. Free on every server. No admin needed.">
@@ -31,26 +31,28 @@
   .pg h1 { font-size: clamp(48px, 7vw, 100px); font-weight: 600; letter-spacing: -.065em; line-height: .92; }
   .pg h1 span { color: var(--dim); }
   .pg > .w > p { color: var(--muted); font-size: 19px; max-width: 520px; margin-top: 26px; }
-  .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 80px; }
-  .plan { padding: 32px; border-radius: 22px; border: 1px solid var(--line); display: flex; flex-direction: column; }
-  .plan.pro { border-color: rgba(255,255,255,.22); background: linear-gradient(180deg, rgba(255,255,255,.05), transparent 60%); }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 80px; align-items: stretch; }
+  /* Frosted monochrome cards: same look as the rest of sigh.rest, no colour */
+  .plan { position: relative; padding: 32px; border-radius: 22px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%); display: flex; flex-direction: column; }
+  .plan.pro { border-color: rgba(255,255,255,.3); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025) 65%); box-shadow: 0 0 60px rgba(255,255,255,.06), inset 0 1px 0 rgba(255,255,255,.12); }
+  .plan .badge { position: absolute; top: -12px; left: 32px; padding: 5px 12px; border-radius: 999px; background: #fff; color: #000; font-size: 12px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 0 24px rgba(255,255,255,.35); }
   .plan .nm { font-size: 15px; color: var(--muted); }
-  .plan .pr { font-size: 64px; font-weight: 600; letter-spacing: -.06em; line-height: 1; margin: 14px 0 6px; }
-  .plan .pr small { font-size: 18px; color: var(--muted); letter-spacing: 0; font-weight: 400; margin-left: 6px; }
-  .plan .sub { color: var(--muted); font-size: 15px; }
-  .plan ul { list-style: none; display: grid; gap: 10px; margin: 26px 0 30px; font-size: 15.5px; }
+  .plan .pr { font-size: 56px; font-weight: 600; letter-spacing: -.06em; line-height: 1; margin: 14px 0 6px; }
+  .plan .pr small { font-size: 17px; color: var(--muted); letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+  .plan .pr.word { font-size: 44px; }
+  .plan .sub { color: var(--muted); font-size: 14.5px; min-height: 44px; }
+  .plan .sub b { color: var(--text); font-weight: 500; }
+  .plan ul { list-style: none; display: grid; gap: 10px; margin: 24px 0 30px; font-size: 15px; }
   .plan li { padding-left: 22px; position: relative; } .plan li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 8px; height: 1.5px; background: var(--text); }
-  .plan li em { font-style: normal; color: var(--dim); font-size: 13px; margin-left: 6px; }
+  .plan li em { font-style: normal; color: var(--dim); font-size: 12.5px; margin-left: 6px; white-space: nowrap; }
   .plan .go { margin-top: auto; display: inline-flex; justify-content: center; align-items: center; gap: 8px; height: 50px; border-radius: 999px; font-weight: 600; }
   .plan .go.solid { background: #fff; color: #000; } .plan .go.line { border: 1px solid var(--line); } .plan .go svg { width: 18px; height: 18px; }
-  .founder { margin-top: 14px; }
-  .founder .go { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; background: #fff; color: #000; }
-  .cr { margin-top: 120px; padding-top: 50px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start; }
-  .cr h2, .fq h2 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; }
-  .cr p { color: var(--muted); margin-top: 12px; max-width: 380px; }
-  .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .pack { padding: 22px; border-radius: 18px; border: 1px solid var(--line); }
-  .pack b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -.04em; } .pack span { color: var(--muted); font-size: 14px; } .pack i { display: block; font-style: normal; margin-top: 14px; font-weight: 600; }
+  /* Slim Founder banner under the cards */
+  .founder { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 16px 18px 16px 24px; border-radius: 18px; border: 1px dashed rgba(255,255,255,.22); background: rgba(255,255,255,.02); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .founder b { font-weight: 600; } .founder span { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .founder .go { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; border: 1px solid var(--line); }
+  .paynote { grid-column: 1 / -1; color: var(--dim); font-size: 13.5px; text-align: center; margin-top: 6px; }
+  .fq h2 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; }
   .fq { margin: 120px 0 0; padding: 50px 0 140px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; }
   .fq details { border-bottom: 1px solid var(--line); }
   .fq summary { list-style: none; cursor: pointer; padding: 22px 30px 22px 0; font-size: 18px; font-weight: 500; letter-spacing: -.01em; position: relative; }
@@ -58,7 +60,8 @@
   .fq summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font-size: 24px; font-weight: 300; color: var(--muted); transition: transform .25s; }
   .fq details[open] summary::after { transform: rotate(45deg); }
   .fq details p { color: var(--muted); padding: 0 30px 24px 0; } .fq details p b { color: var(--text); font-weight: 500; } .fq a { text-decoration: underline; }
-  @media (max-width: 780px) { .pg { padding-top: 120px; } .plans, .cr, .fq { grid-template-columns: 1fr; } .packs { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .pack { padding: 14px; } .pack b { font-size: 22px; } }
+  @media (max-width: 980px) { .plans { grid-template-columns: 1fr; gap: 26px; } .plan .sub { min-height: 0; } }
+  @media (max-width: 780px) { .pg { padding-top: 120px; } .fq { grid-template-columns: 1fr; } .founder { padding: 16px; } .founder .go { width: 100%; justify-content: center; } }
 </style>
 </head>
 <body>
@@ -67,35 +70,39 @@
 <nav aria-label="Main"><a class="logo" href="../" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="../tour/" data-loader-link>Tour</a><a class="l" href="./">Pricing</a><a class="l docs" href="../docs/">Docs</a><a class="add" data-invite href="./">Add to Discord</a></nav>
 <main class="pg"><div class="w">
   <h1>Protection is free.<br><span>Always.</span></h1>
-  <p>Every server gets Sigh Shield, the checkup and raid protection for free, because safety shouldn't depend on budget. Pro is for more AI and your own brand.</p>
+  <p>Every server gets Sigh Shield, the checkup and raid protection for free, because safety shouldn't depend on budget. Pro is for more AI, unlimited layouts and your own brand.</p>
 
   <div class="plans">
     <div class="plan">
-      <span class="nm">Free</span><div class="pr">$0<small>forever</small></div><span class="sub">No card needed.</span>
-      <ul><li>Sigh Shield: hacked-account guard</li><li>Scam links, spam and AI moderation</li><li>Raid lockdown and honeypot traps</li><li>Safety checkup with one-click fixes</li><li>Every action explained, with Undo</li><li>30 free AI replies a day</li><li>Welcome, roles, tickets, giveaways, polls</li></ul>
+      <span class="nm">Free</span><div class="pr">$0<small>forever</small></div><span class="sub">No card needed. Every server.</span>
+      <ul><li>10 AI requests a day</li><li>1 free layout build</li><li>Sigh Shield: hacked-account guard</li><li>Scam links, spam and raid lockdown</li><li>Safety checkup with one-click fixes</li><li>Every action explained, with Undo</li><li><code>/time</code>, welcome, roles, tickets, giveaways, polls</li></ul>
       <a class="go line" data-invite href="#"><svg><use href="#dc"/></svg>Add for free</a>
     </div>
     <div class="plan pro">
-      <span class="nm">Sigh Pro · one server</span><div class="pr">$19.99<small>a year</small></div><span class="sub">One payment. No auto-billing. We remind you before it ends.</span>
-      <ul><li>Everything in Free</li><li>1,000 AI credits every year</li><li>Your own bot name, avatar, banner and personality</li><li>Weekly security report<em>coming soon</em></li><li>Incident history for 90 days<em>coming soon</em></li><li>Server backup and one-click restore<em>coming soon</em></li></ul>
+      <span class="badge">Most popular</span>
+      <span class="nm">Sigh Pro · one server</span><div class="pr">$6.99<small>a month</small></div><span class="sub">or <b>$59.99 a year</b> (save 28%). No auto-billing: we remind you before it ends.</span>
+      <ul><li>Everything in Free</li><li>10,000 AI requests a year</li><li>Unlimited layout builds</li><li>Your own bot name and avatar</li><li>Verified badge in the Sigh Directory<em>coming soon</em></li></ul>
       <a class="go solid" data-buy href="#">Get Pro</a>
     </div>
-    <div class="founder"><div><b>Founder price: Pro for one server, $4.99 once.</b><span id="founderCountdown">Until our public launch, end of January 2027.</span></div><a class="go glow" data-buy href="#">Get Founder price</a></div>
+    <div class="plan">
+      <span class="nm">Network · 5+ servers</span><div class="pr word">Custom</div><span class="sub">For communities that run several servers.</span>
+      <ul><li>Everything in Pro, on every server</li><li>One deal for all of them</li><li>Unified security alerts<em>coming soon</em></li><li>Bulk layout sync<em>coming soon</em></li></ul>
+      <a class="go line" data-server href="#">Talk to us</a>
+    </div>
+    <div class="founder"><div><b>Capped Founder Pass · $19.99 one-time</b><span id="founderCountdown">Pro limits for one server for good, plus an early-supporter badge. Only 100 passes, until end of January 2027.</span></div><a class="go" data-buy href="#">Get the Founder Pass</a></div>
+    <p class="paynote">Card · Apple Pay · Google Pay · Revolut Pay · Nothing is billed automatically</p>
   </div>
-
-  <section class="cr">
-    <div><h2>Need more AI?</h2><p>When the free daily replies run out, credits keep the AI going. They never expire. 1 credit = 1 AI reply.</p></div>
-    <div class="packs"><div class="pack"><b>500</b><span>credits</span><i>$1.99</i></div><div class="pack"><b>1,500</b><span>credits</span><i>$4.99</i></div><div class="pack"><b>5,000</b><span>credits</span><i>$12.99</i></div></div>
-  </section>
 
   <section class="fq" id="faq">
     <h2>Questions</h2>
     <div>
-    <details><summary>Is it really free?</summary><p>Yes. <b>All protection is free forever</b>: Sigh Shield, scam and raid protection, the checkup and every everyday tool. Every server also gets free AI replies every day. You only pay for Pro or extra AI credits.</p></details>
-    <details><summary>Is Pro a subscription?</summary><p>No. <b>Sigh Pro is $19.99 per server per year</b>, paid once. Nothing is billed automatically: a week before the year ends we remind you, and you renew by paying again. If you don't, the server goes back to the free version and everything free keeps working.</p></details>
-    <details><summary>What's the Founder price?</summary><p>Until our public launch (end of January 2027), you can get Pro for one server for <b>$4.99 once</b> and keep it forever. Everyone who already paid $4.99 keeps it.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. <b>All protection is free forever</b>: Sigh Shield, scam and raid protection, the checkup and every everyday tool. Every server also gets <b>10 AI requests a day</b> and <b>1 free layout build</b>. You only pay for more AI, unlimited layouts and your own brand.</p></details>
+    <details><summary>What happens when I hit the free limit?</summary><p>Sigh tells you how much you used and when it resets (the daily AI resets at 00:00 UTC). Protection, filters and every command that doesn't use AI keep working as normal.</p></details>
+    <details><summary>Is Pro a subscription?</summary><p>Not an automatic one. <b>Sigh Pro is $6.99 for a month or $59.99 for a year</b>, per server. Nothing is billed automatically: before it ends we remind you, and you renew by paying again. If you don't, the server goes back to the free plan and everything free keeps working.</p></details>
+    <details><summary>What's the Founder Pass?</summary><p>A <b>one-time $19.99</b> payment that gives one server Pro limits for as long as Sigh runs, plus an early-supporter badge. It's capped at <b>100 passes</b> and sold until the end of January 2027, or until they're gone.</p></details>
+    <details><summary>What's Network?</summary><p>For communities with 5 or more servers: Pro on all of them in one deal. Unified security alerts and bulk layout sync are coming soon. Press Talk to us and we'll work out a price.</p></details>
     <details><summary>How do I pay?</summary><p>Press Get Pro. It opens our Discord server, where a Buy ticket gives you a checkout link (card, Apple Pay, Google Pay or Revolut). Your server is upgraded as soon as the payment comes through.</p></details>
-    <details><summary>What are AI credits?</summary><p>AI replies cost us real money, so the free AI has a daily limit. <b>1 credit = 1 AI reply</b> past that limit. Pro includes 1,000 credits every year. Credits never expire, and classic tools work with or without them.</p></details>
+    <details><summary>I earned AI credits. Do they still work?</summary><p>Yes. Credits you earn with <code>/credits</code> (referrals and invites) keep working past the free daily limit. <b>1 credit = 1 AI request</b>, and they never expire.</p></details>
     <details><summary>I already use Double Counter. Do I need Sigh?</summary><p>They do different jobs. Double Counter checks people <b>when they join</b>. Sigh watches <b>what happens after</b>: a member's account getting hacked, scam links, a raid in progress, risky permissions. Run both.</p></details>
     <details><summary>Why doesn't Sigh need Administrator?</summary><p>A security bot shouldn't ask for more than it uses. Sigh asks for 29 specific permissions, and you can see every one on the invite screen.</p></details>
     <details><summary>Can the AI ban people by itself?</summary><p>No. For big actions like bans, kicks or deleting channels, Sigh <b>asks a moderator first</b>. Everything it does on its own comes with Undo.</p></details>
@@ -123,7 +130,8 @@
   // Founder countdown (keep FOUNDER_ENDS in sync with the bot)
   (() => { const el = document.getElementById("founderCountdown"); if (!el) return;
     const days = Math.ceil((Date.UTC(2027, 1, 1) - Date.now()) / 864e5);
-    if (days > 1) el.textContent = `${days} days left. Keep it forever.`; else if (days === 1) el.textContent = "Last day. Keep it forever."; else el.closest(".founder").remove(); })();
+    const left = days > 1 ? `${days} days left` : "Last day";
+    if (days >= 1) el.textContent = `Pro limits for one server for good, plus an early-supporter badge. Only 100 passes · ${left}.`; else el.closest(".founder").remove(); })();
 </script>
 <script src="../assets/lenis.min.js"></script>
 <script>if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches && !matchMedia("(pointer: coarse)").matches) { const l = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9 }); (function r(t) { l.raf(t); requestAnimationFrame(r); })(performance.now()); }</script>

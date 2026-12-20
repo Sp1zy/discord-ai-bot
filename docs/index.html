@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Docs — Sigh</title>
-<meta name="description" content="How to set up and use the Sigh Discord bot: getting started, talking to Sigh, moderation, community tools, Premium and every command.">
+<meta name="description" content="How to set up and use the Sigh Discord bot: getting started, talking to Sigh, moderation, community tools, plans and every command.">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -124,7 +124,7 @@
     <a href="#setup">Set up a server</a>
     <a href="#safety">Moderation &amp; safety</a>
     <a href="#community">Community</a>
-    <a href="#premium">Premium &amp; AI credits</a>
+    <a href="#premium">Plans &amp; AI credits</a>
     <a href="#faq">FAQ</a>
     <a href="#commands">Commands</a>
   </nav>
@@ -137,7 +137,7 @@
         <option value="#setup">Set up a server</option>
         <option value="#safety">Moderation &amp; safety</option>
         <option value="#community">Community</option>
-        <option value="#premium">Premium &amp; AI credits</option>
+        <option value="#premium">Plans &amp; AI credits</option>
         <option value="#faq">FAQ</option>
         <option value="#commands">Commands</option>
       </select>
@@ -210,19 +210,22 @@
     </section>
 
     <section id="premium">
-      <h2>Premium &amp; AI credits</h2>
-      <p>Sigh is free: moderation, filters, roles, tickets, giveaways and the rest. AI features have a free daily limit.</p>
-      <h3>Sigh Pro · $19.99 per server per year</h3>
-      <p>One payment for 365 days. Nothing is billed automatically: Sigh DMs the server owner a week before it ends, and you renew by paying again. If it ends, the custom look is removed and everything free keeps working.</p>
-      <p><strong>Founder price until public launch (end of January 2027):</strong> the same Premium for $4.99 once, kept for good. Everyone who already paid $4.99 keeps Premium.</p>
+      <h2>Plans &amp; AI credits</h2>
+      <p>Sigh is free: protection, moderation, filters, roles, tickets, giveaways and the rest. On the free plan every server gets <strong>10 AI requests a day</strong> (reset at 00:00 UTC) and <strong>1 free layout build</strong>. When you hit a limit, Sigh tells you what you used and when it resets; everything that doesn't use AI keeps working.</p>
+      <h3>Sigh Pro · $6.99 a month or $59.99 a year, per server</h3>
+      <p>30 or 365 days per payment. Nothing is billed automatically: Sigh DMs the server owner before it ends (3 days before for monthly, a week for yearly), and you renew by paying again. If it ends, the server goes back to the free plan and the custom look is removed.</p>
       <ul>
-        <li>1,000 AI credits included (every Pro year).</li>
+        <li>10,000 AI requests a year (834 a month on the monthly plan), instead of the free daily limit.</li>
+        <li>Unlimited layout builds.</li>
         <li><code>/customize</code>: Sigh's name, avatar, banner and personality in your server.</li>
-        <li>Answers from your docs <span class="soon">coming soon</span></li>
-        <li>Weekly summaries <span class="soon">coming soon</span></li>
+        <li>Verified badge in the Sigh Directory <span class="soon">coming soon</span></li>
       </ul>
+      <h3>Capped Founder Pass · $19.99 once</h3>
+      <p>Pro limits for one server for as long as Sigh runs, plus an early-supporter badge. Only 100 passes, sold until the end of January 2027.</p>
+      <h3>Network · custom</h3>
+      <p>Pro on 5 or more servers in one deal. Unified security alerts and bulk layout sync are <span class="soon">coming soon</span>. Open a Support ticket to talk about it.</p>
       <h3>AI credits</h3>
-      <p>1 credit = 1 AI request past the free daily limit. Credits belong to you and work in any server.</p>
+      <p>1 credit = 1 AI request past your limit. Credits belong to you and work in any server. You can earn them for free (below) or buy a pack in a Buy ticket.</p>
       <div class="price">
         <div><strong>500</strong>$1.99</div>
         <div><strong>1,500</strong>$4.99</div>
@@ -232,16 +235,16 @@
       <ol>
         <li>Join the <a href="https://discord.gg/AewDEmvzEK" target="_blank" rel="noopener">support server</a> and open a <strong>Buy</strong> ticket in #purchase.</li>
         <li>Pay with the buttons in the ticket: card, Apple Pay, Google Pay or Revolut.</li>
-        <li>Post the receipt and the server ID. Pro, the Founder price or credits are added by hand, usually soon after.</li>
+        <li>Post the receipt and the server ID. Pro, the Founder Pass or credits are added by hand, usually soon after.</li>
       </ol>
-      <p>Moving Premium to another server? Open a <strong>Transfer</strong> ticket. Transfers work once every 30 days.</p>
+      <p>Moving your plan to another server? Open a <strong>Transfer</strong> ticket. Transfers work once every 30 days.</p>
       <h3>Free credits</h3>
       <p><code>/credits</code> shows your balance, your referral code and your personal invite link. A new server that enters your code with <code>/referral</code> earns you credits once it grows, and friends who join the support server through your link earn you a few more.</p>
     </section>
 
     <section id="faq">
       <h2>FAQ</h2>
-      <details><summary>Is Sigh free?</summary><p>Yes. Everything that runs and protects a server is free. You only pay for extra AI use and Premium branding.</p></details>
+      <details><summary>Is Sigh free?</summary><p>Yes. Everything that protects a server is free, plus 10 AI requests a day and 1 layout build. You pay for more AI, unlimited layouts and your own bot name and avatar.</p></details>
       <details><summary>Why can't Sigh ban someone or give a role?</summary><p>Its role is too low. Drag Sigh's role above that member's or role's in Server Settings → Roles. <code>/checkup</code> tells you when this is the problem.</p></details>
       <details><summary>Does Sigh need Administrator?</summary><p>No. But it can't see channels hidden from its role, so filters, logs and lockdown don't work there. <code>/checkup</code> lists those channels.</p></details>
       <details><summary>Does Sigh save our messages?</summary><p>No. Message text isn't saved. The one exception: while Sigh restarts, the last few minutes of a conversation <em>with Sigh</em> wait in a private file that's deleted as soon as it's back. See the <a href="../privacy/">privacy policy</a> for what is stored.</p></details>
