@@ -1666,6 +1666,46 @@
       "type": "text"
      }
     ]
+   },
+   {
+    "name": "directory",
+    "description": "List this server on sigh.rest/directory (free, opt-in)",
+    "permission": "Manage Server",
+    "subcommands": [
+     {
+      "name": "list",
+      "description": "Add or edit this server's listing",
+      "options": [
+       {
+        "name": "category",
+        "description": "What kind of server is it?",
+        "required": true,
+        "type": "text",
+        "choices": [
+         "Gaming",
+         "Tech",
+         "Community",
+         "Creative",
+         "Anime",
+         "Music",
+         "Education",
+         "Other"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "unlist",
+      "description": "Remove this server from the directory now",
+      "options": []
+     },
+     {
+      "name": "bump",
+      "description": "Move your listing back to the top (free, once every 6 hours)",
+      "options": []
+     }
+    ],
+    "options": []
    }
   ]
  },

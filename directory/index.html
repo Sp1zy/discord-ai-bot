@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Directory — Discord servers protected by Sigh</title>
+<meta name="description" content="Find Discord servers that use Sigh, the AI security bot. Gaming, tech, community and creative servers, listed by their own owners.">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Sigh — The AI security bot for Discord">
+<meta property="og:description" content="Sigh stops hacked accounts, scam links and raids, fixes risky settings, and explains everything it does. Free on every server. No admin needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sigh.rest/directory/">
+<meta property="og:site_name" content="Sigh">
+<meta property="og:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sigh, the AI security bot for Discord">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sigh.rest/brand/assets/sigh-og-1200x630.png?v=2">
+<meta name="theme-color" content="#09090b">
+<link rel="canonical" href="https://sigh.rest/directory/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v2.css?v=15">
+<style>
+  .dir { padding: 170px 0 140px; }
+  /* Glowing serif title, only here (the rest of sigh.rest stays Inter) */
+  .dir h1 { font: 400 clamp(56px, 8vw, 112px)/.95 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; color: #fff; text-shadow: 0 0 28px rgba(255,255,255,.35), 0 0 80px rgba(255,255,255,.12); }
+  .dir h1 span { color: var(--dim); text-shadow: none; }
+  .dir-lead { color: var(--muted); font-size: 19px; max-width: 540px; margin-top: 22px; }
+  .dir-glass { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); -webkit-backdrop-filter: blur(14px) saturate(120%); backdrop-filter: blur(14px) saturate(120%); border-radius: 20px; }
+  .dir-join { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding: 16px 18px 16px 22px; border-style: dashed; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.02); }
+  .dir-join p { color: var(--muted); font-size: 15px; } .dir-join p b { color: var(--text); font-weight: 500; }
+  .dir-join code { font: 500 14px ui-monospace, SFMono-Regular, Menlo, monospace; color: #fff; padding: 3px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
+  .dir-join a { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; font-size: 14.5px; }
+  .dir-join a svg { width: 17px; height: 17px; }
+  .dir-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
+  .dir-search { flex: 1 1 260px; position: relative; }
+  .dir-search input { width: 100%; height: 46px; padding: 0 16px 0 42px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: var(--text); font: 400 15.5px Inter, sans-serif; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .dir-search input::placeholder { color: var(--dim); }
+  .dir-search input:focus { border-color: rgba(255,255,255,.35); box-shadow: 0 0 0 4px rgba(255,255,255,.05); }
+  .dir-search svg { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--dim); }
+  .dir-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .dir-pill { height: 36px; padding: 0 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: none; color: var(--muted); font: 500 14px Inter, sans-serif; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+  .dir-pill:hover { color: var(--text); border-color: rgba(255,255,255,.28); }
+  .dir-pill[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; box-shadow: 0 0 22px rgba(255,255,255,.25); }
+  .dir-count { color: var(--dim); font-size: 13.5px; margin: 26px 0 12px; }
+  .dir-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dir-card { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; transition: border-color .25s, transform .25s; }
+  .dir-card:hover { border-color: rgba(255,255,255,.24); transform: translateY(-2px); }
+  .dir-card.ver { border-color: rgba(255,255,255,.22); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02) 70%); }
+  .dir-top { display: flex; gap: 14px; align-items: center; min-width: 0; }
+  .dir-icon { flex: none; width: 52px; height: 52px; border-radius: 15px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); display: grid; place-items: center; font-weight: 600; color: var(--muted); overflow: hidden; }
+  .dir-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dir-name { min-width: 0; }
+  .dir-name b { display: flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .dir-name b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dir-ver { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px 0 6px; border-radius: 999px; background: #fff; color: #000; font-size: 11px; font-weight: 700; letter-spacing: .01em; box-shadow: 0 0 16px rgba(255,255,255,.3); }
+  .dir-ver svg { width: 11px; height: 11px; }
+  .dir-meta { color: var(--dim); font-size: 13.5px; margin-top: 3px; }
+  .dir-desc { color: var(--muted); font-size: 15px; line-height: 1.5; flex: 1; overflow-wrap: anywhere; }
+  .dir-go { align-self: flex-start; display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 999px; background: #fff; color: #000; font-weight: 600; font-size: 14.5px; }
+  .dir-card:not(.ver) .dir-go { background: none; color: var(--text); border: 1px solid var(--line); }
+  .dir-empty { grid-column: 1 / -1; padding: 46px 22px; text-align: center; color: var(--muted); }
+  .dir-sk { height: 190px; border-radius: 20px; background: linear-gradient(100deg, rgba(255,255,255,.03) 30%, rgba(255,255,255,.07) 50%, rgba(255,255,255,.03) 70%) 0 0 / 300% 100%; animation: dirSk 1.4s linear infinite; border: 1px solid rgba(255,255,255,.08); }
+  @keyframes dirSk { to { background-position: -100% 0; } }
+  .dir-note { color: var(--dim); font-size: 13.5px; margin-top: 34px; } .dir-note a { text-decoration: underline; }
+  @media (max-width: 980px) { .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .dir { padding-top: 120px; } .dir-grid { grid-template-columns: 1fr; } .dir-pills { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 2px 20px; scrollbar-width: none; } .dir-pill { flex: none; } .dir-join a { width: 100%; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .dir-sk { animation: none; } .dir-card:hover { transform: none; } }
+</style>
+</head></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="0 0 48 48"><path d="M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="currentColor"/><path d="M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0" fill="none" stroke="var(--eye,#000)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="dc" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.2-3.1-11.7zM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></symbol></svg>
+<nav aria-label="Main"><a class="logo" href="../" aria-label="Sigh home"><svg style="color:#000;--eye:#fff"><use href="#logo"/></svg></a><a class="l" href="../tour/" data-loader-link>Tour</a><a class="l" href="../pricing/">Pricing</a><a class="l docs" href="../docs/">Docs</a><a class="add" data-invite href="../">Add to Discord</a></nav>
+<main class="dir"><div class="w">
+  <h1>The Sigh directory<span>.</span></h1>
+  <p class="dir-lead">Discord servers that use Sigh, listed by their own owners.</p>
+
+  <div class="dir-join dir-glass"><p>Run a server with Sigh? Type <code>/directory list</code> to appear here free.</p><a data-invite href="../"><svg><use href="#dc"/></svg>Add Sigh</a></div>
+
+  <div class="dir-tools">
+    <label class="dir-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dirQ" type="search" placeholder="Search servers" aria-label="Search servers" autocomplete="off"></label>
+    <div class="dir-pills" id="dirPills" role="group" aria-label="Category"></div>
+  </div>
+  <p class="dir-count" id="dirCount" aria-live="polite"></p>
+  <div class="dir-grid" id="dirGrid"><div class="dir-sk"></div><div class="dir-sk"></div><div class="dir-sk"></div></div>
+  <p class="dir-note">Listings are written by server owners. Verified servers use Sigh Pro and are shown first. Something wrong with a listing? <a data-server href="https://discord.gg/AewDEmvzEK">Tell us in Support</a>.</p>
+</div></main>
+<footer class="w"><span>© <span id="year">2026</span> Sigh</span><a href="../pricing/">Pricing</a><a href="./">Directory</a><a href="../docs/">Docs</a><a href="../blog/">Blog</a><a data-server href="https://discord.gg/AewDEmvzEK">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></footer>
+<script>
+  const SITE = {
+    botName: "Sigh",
+    clientId: "1579165709441826836", // Discord application ID → turns on the "Add to Discord" buttons
+    permissions: "564378566258422", // 29 exact permissions, no Administrator (tested live: npm run try-narrow-perms in the bot repo)
+    serverUrl: "https://discord.gg/AewDEmvzEK", // main Discord server invite (Sigh HQ) = the sign-up list (launch is announced there)
+    supportUrl: "",        // support server invite link (falls back to serverUrl)
+    premiumUrl: "https://discord.gg/AewDEmvzEK", // buying = a Buy ticket in Sigh HQ (#purchase, Revolut payment buttons)
+  };
+
+  (document.getElementById("year")||{}).textContent = new Date().getFullYear();
+  const inviteUrl = `https://discord.com/oauth2/authorize?client_id=${SITE.clientId}&permissions=${SITE.permissions}&scope=bot+applications.commands`;
+  const ext = (a, url) => { a.href = url; a.target = "_blank"; a.rel = "noopener"; };
+  document.querySelectorAll("[data-invite]").forEach((a) => ext(a, inviteUrl));
+  document.querySelectorAll("[data-buy]").forEach((a) => ext(a, SITE.premiumUrl)); // buying = a Buy ticket in Sigh HQ
+  document.querySelectorAll("[data-server]").forEach((a) => ext(a, SITE.serverUrl));
+  // ── Directory: data from the bot (admin.sigh.rest, CORS for sigh.rest only; ?api= override only on localhost for testing)
+  (() => {
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const API = (local && new URLSearchParams(location.search).get("api")) || "https://admin.sigh.rest/api/public/directory";
+    const CATS = ["Gaming", "Tech", "Community", "Creative", "Anime", "Music", "Education", "Other"];
+    const grid = document.getElementById("dirGrid"), pills = document.getElementById("dirPills"), q = document.getElementById("dirQ"), count = document.getElementById("dirCount");
+    let all = [], cat = "All";
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const members = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "k" : String(n)) + (n === 1 ? " member" : " members");
+    const VER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    function pillsFor(cats) {
+      pills.replaceChildren(...["All", ...cats].map((c) => { const b = el("button", "dir-pill", c); b.type = "button"; b.setAttribute("aria-pressed", String(c === cat)); b.onclick = () => { cat = c; pillsFor(cats); render(); }; return b; }));
+    }
+    function cardFor(s) {
+      const a = el("article", "dir-card dir-glass" + (s.verified ? " ver" : ""));
+      const top = el("div", "dir-top"), icon = el("div", "dir-icon");
+      if (s.icon && /^https:\/\/cdn\.discordapp\.com\//.test(s.icon)) { const img = el("img"); img.src = s.icon; img.alt = ""; img.loading = "lazy"; img.width = 52; img.height = 52; img.onerror = () => icon.replaceChildren(document.createTextNode(s.name.trim().slice(0, 1).toUpperCase())); icon.append(img); }
+      else icon.textContent = s.name.trim().slice(0, 1).toUpperCase();
+      const nm = el("div", "dir-name"), b = el("b"); b.append(el("span", null, s.name));
+      if (s.verified) { const v = el("span", "dir-ver"); v.innerHTML = VER + "Verified"; v.title = "This server uses Sigh Pro"; b.append(v); }
+      nm.append(b, el("div", "dir-meta", `${members(s.members)} · ${s.category}`));
+      top.append(icon, nm);
+      const go = el("a", "dir-go", "Join");
+      if (/^https:\/\/discord\.gg\/[\w-]+$/.test(s.invite)) { go.href = s.invite; go.target = "_blank"; go.rel = "noopener nofollow"; go.setAttribute("aria-label", `Join ${s.name} on Discord`); }
+      a.append(top, el("p", "dir-desc", s.description), go);
+      return a;
+    }
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const list = all.filter((s) => (cat === "All" || s.category === cat) && (!term || (s.name + " " + s.description + " " + s.category).toLowerCase().includes(term)));
+      count.textContent = all.length ? `${list.length} of ${all.length} server${all.length === 1 ? "" : "s"}` : "";
+      if (list.length) return grid.replaceChildren(...list.map(cardFor));
+      const msg = all.length ? "No servers match that." : "No servers listed yet. Be the first: type /directory list in your server.";
+      grid.replaceChildren(el("div", "dir-empty dir-glass", msg));
+    }
+    pillsFor(CATS);
+    q.addEventListener("input", render);
+    fetch(API, { headers: { Accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => { all = Array.isArray(d.servers) ? d.servers : []; pillsFor(Array.isArray(d.categories) && d.categories.length ? d.categories : CATS); render(); })
+      .catch(() => { count.textContent = ""; grid.replaceChildren(el("div", "dir-empty dir-glass", "The directory couldn't load right now. Try again in a minute.")); });
+  })();
+</script>
+<script src="../assets/lenis.min.js"></script>
+<script>if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches && !matchMedia("(pointer: coarse)").matches) { const l = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9 }); (function r(t) { l.raf(t); requestAnimationFrame(r); })(performance.now()); }</script>
+</body>
+</html>
