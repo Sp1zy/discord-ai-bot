@@ -1666,13 +1666,6 @@
       "type": "text"
      }
     ]
-   },
-   {
-    "name": "explore",
-    "description": "Show this server on sigh.rest/explore (free): list, bump or remove it",
-    "permission": "Manage Server",
-    "subcommands": [],
-    "options": []
    }
   ]
  },
