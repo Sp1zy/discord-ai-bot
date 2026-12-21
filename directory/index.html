@@ -80,9 +80,20 @@
   .sc-own.big h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 600; letter-spacing: -.04em; }
   .sc-own.big p { margin: 12px auto 26px; max-width: 460px; font-size: 16.5px; }
   .sc-own.big .sc-acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  /* Bots that work alongside Sigh */
+  .sc-sub { color: var(--muted); font-size: 16px; margin: -6px 0 18px; }
+  .sc-bots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .sc-bot { padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .sc-bot .top { display: flex; gap: 14px; align-items: center; min-width: 0; }
+  .sc-bot .sc-ico { width: 48px; height: 48px; border-radius: 50%; font-size: 17px; }
+  .sc-bot .sc-nm b { font-size: 17px; }
+  .sc-bot p { color: var(--muted); font-size: 15px; line-height: 1.5; flex: 1; overflow-wrap: anywhere; }
+  .sc-bot .sc-btn { align-self: flex-start; }
   .sc-msg { padding: 34px 20px; text-align: center; color: var(--muted); }
   .sc-note { color: var(--dim); font-size: 13.5px; margin-top: 30px; } .sc-note a { text-decoration: underline; }
   [hidden] { display: none !important; }
+  @media (max-width: 980px) { .sc-bots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .sc-bots { grid-template-columns: 1fr; } }
   @media (max-width: 860px) { .sc-feat { grid-template-columns: 1fr; } .sc-row p { display: none; } .sc-row .sc-nm { flex: 1; } }
   @media (max-width: 640px) { .sc { padding-top: 120px; } .sc-fc { padding: 22px; } .sc-own.big { padding: 40px 22px; } .sc-row { padding: 13px 16px; }
     .sc-pills { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 2px 20px; scrollbar-width: none; } .sc-pill { flex: none; } .sc-own .sc-btn { width: 100%; justify-content: center; } }
@@ -111,7 +122,8 @@
     <p>Run a server with Sigh? Type <code>/directory list</code> to appear here free.</p>
     <div class="sc-acts"><a class="sc-btn solid" data-invite href="../"><svg><use href="#dc"/></svg>Add Sigh to Discord</a><a class="sc-btn" href="../docs/">How it works</a></div>
   </div>
-  <p class="sc-note">Server owners write their own listings. Verified servers use Sigh Pro. Something wrong with a listing? <a data-server href="https://discord.gg/AewDEmvzEK">Tell us in Support</a>.</p>
+  <section id="scBotsWrap" hidden><h2 class="sc-h">Bots that work alongside Sigh</h2><p class="sc-sub">Sigh guards your server. These bots take care of the rest.</p><div class="sc-bots" id="scBots"></div></section>
+  <p class="sc-note">Server owners write their own listings. Verified servers use Sigh Pro. Built a bot? <a data-server href="https://discord.gg/AewDEmvzEK">Ask in Sigh HQ</a> to be listed, free. Something wrong with a listing? <a data-server href="https://discord.gg/AewDEmvzEK">Tell us in Support</a>.</p>
 </div></main>
 <footer class="w"><span>© <span id="year">2026</span> Sigh</span><a href="../pricing/">Pricing</a><a href="./">Directory</a><a href="../docs/">Docs</a><a href="../blog/">Blog</a><a data-server href="https://discord.gg/AewDEmvzEK">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></footer>
 <script>
@@ -167,6 +179,11 @@
       return a;
     };
     const featured = (s) => { const c = el("article", "sc-fc glass"), top = el("div", "top"); top.append(icon(s), name(s)); c.append(top, el("p", null, s.description), join(s, true)); return c; };
+    const botCard = (s) => { const c = el("article", "sc-bot glass"), top = el("div", "top"), nm = el("div", "sc-nm"), b = el("b"); b.append(el("span", null, s.name)); nm.append(b, el("div", "sc-meta", s.category)); top.append(icon(s), nm);
+      const add = el("a", "sc-btn", "Add to Discord");
+      if (/^https:\/\/discord\.com\/(api\/)?oauth2\/authorize\?/.test(s.invite)) { add.href = s.invite; add.target = "_blank"; add.rel = "noopener nofollow"; add.setAttribute("aria-label", `Add ${s.name} to Discord`); }
+      c.append(top, el("p", null, s.description), add); return c; };
+    let bots = [];
     const row = (s) => { const r = el("div", "sc-row"); r.append(icon(s), name(s), el("p", null, s.description), join(s, false)); return r; };
 
     function pills(cats) {
@@ -182,7 +199,9 @@
       const shown = showAll ? rest : rest.slice(0, ROWS);
       $("scList").replaceChildren(...shown.map(row));
       $("scMore").hidden = rest.length <= shown.length; $("scMore").textContent = `Show all ${rest.length}`;
-      $("scMsg").hidden = !!list.length || !all.length; $("scMsg").textContent = "No servers match that.";
+      const botList = cat === "All" ? bots.filter((s) => !term || (s.name + " " + s.description + " " + s.category).toLowerCase().includes(term)) : [];
+      $("scBotsWrap").hidden = !botList.length; $("scBots").replaceChildren(...botList.map(botCard));
+      $("scMsg").hidden = !!list.length || !!botList.length || !all.length; $("scMsg").textContent = "No servers match that.";
       // Owner card: the main thing while the page is empty, a slim line at the bottom once servers are listed
       const own = $("scOwn");
       own.classList.toggle("big", !all.length);
@@ -195,8 +214,9 @@
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d) => {
         all = Array.isArray(d.servers) ? d.servers : [];
+        bots = Array.isArray(d.bots) ? d.bots : [];
         if (all.length >= FILTER_FROM) { $("scTools").classList.add("on"); pills([...new Set(all.map((s) => s.category))]); }
-        if (all.length) render();
+        if (all.length || bots.length) render();
       })
       .catch(() => {});
   })();
