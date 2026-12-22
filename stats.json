@@ -1,8 +1,8 @@
 {
-  "servers": 18,
-  "members": 328,
-  "commands": 51,
-  "updated": "2026-12-18",
+  "servers": 29,
+  "members": 611,
+  "commands": 54,
+  "updated": "2026-12-22",
   "showcase": [],
   "hero": [
     {
@@ -18,8 +18,16 @@
       "icon": "https://cdn.discordapp.com/icons/1555993560053190809/55e04eb0e26e0f88c417b96d78b8d695.png?size=128"
     },
     {
-      "name": "Sigh Support",
+      "name": "Los Angeles roleplay I Strict I New I",
+      "icon": "https://cdn.discordapp.com/icons/1535354439810945134/dec2df39712a1aa8225bb08eac1a9fda.png?size=128"
+    },
+    {
+      "name": "Sigh",
       "icon": "https://cdn.discordapp.com/icons/1579164931863875584/8abb11d16845eaab5376d1755c7711b9.png?size=128"
+    },
+    {
+      "name": "Band of Misfits",
+      "icon": "https://cdn.discordapp.com/icons/957397705733328978/daf827cd0a9b64d57fd186e71b2ed26b.png?size=128"
     },
     {
       "name": "KaiPlayz Group",
