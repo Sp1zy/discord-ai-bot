@@ -125,6 +125,8 @@ export function mountNightFilm(root, { main }) {
     const stage = $('[data-stage]');
     const hero = $('[data-hero]');
     const clock = $('[data-clock]');
+    const dawn = document.querySelector('[data-dawn]'); // homepage only
+    const clockLabel = $('.nf-clock-label');
     const statusEl = $('[data-status]');
     const caption = $('[data-caption]');
     const capKicker = $('[data-cap-kicker]');
@@ -217,6 +219,9 @@ export function mountNightFilm(root, { main }) {
             let from = mins(a.time), to = mins(b.time);
             clock.textContent = fmt(lerp(from, to, clamp((t - 0.35) / 0.65)));
         } else clock.textContent = a.time;
+        const now = mins(clock.textContent); // minutes since 21:00
+        if (dawn) dawn.style.opacity = (0.7 * clamp((now - mins('05:00')) / (mins('08:00') - mins('05:00'))) + 0.3 * clamp((p - T.scoreFix) / (1 - T.scoreFix))).toFixed(3);
+        if (clockLabel) clockLabel.textContent = now >= mins('05:00') ? 'Chill Corner · this morning' : 'Chill Corner · tonight';
         if (i !== lastBeat) {
             lastBeat = i;
             statusEl.dataset.state = a.status;

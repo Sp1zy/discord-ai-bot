@@ -1,4 +1,4 @@
-// The homepage after the scroll film is one day: the film is the night, the floor plan is 08:00,
+// The homepage after the scroll film is one day: the film is the night (it starts getting light at 05:00), the floor plan is 08:00 at dawn,
 // the page runs through the day while you scroll, and the ending is night again.
 //   - sky:    [data-sky] canvas behind main: sunrise, blue sky with clouds, sunset, stars; page colours follow it
 //   - buddy:  [data-buddy] Puff in the corner: time of day + a line, dozes off when you stop scrolling
@@ -17,8 +17,10 @@
   // ---------- sky: night (film) → sunrise → blue day with clouds → sunset → night with stars at #end
   // [progress, sky top, sky bottom, light (0 = night colours, 1 = daylight colours), stars]
   const NIGHT = "#050506";
-  // starts as night at the film's last frame (no hard line under the film), dawn fades in right after
-  const KEYS = [[-9, NIGHT, NIGHT, 0, 1], [0, NIGHT, NIGHT, 0, 1], [.06, "#141a36", "#3a2f52", 0, .55], [.13, "#7196d6", "#f6c09a", .65, 0], [.21, "#5ea6e8", "#d3e9f8", 1, 0],
+  // starts where the film's dawn ends (night-film.css .nf-dawn: bottom #2d2752), so there's no hard line under the film
+  // (one flat colour while the film slides away, because this sky is fixed to the screen; it warms up after that)
+  const DAWN = "#2f2a56";
+  const KEYS = [[-9, DAWN, DAWN, 0, .5], [0, DAWN, DAWN, 0, .5], [.07, "#4d63a8", "#c98b86", .3, .15], [.13, "#7196d6", "#f6c09a", .65, 0], [.21, "#5ea6e8", "#d3e9f8", 1, 0],
     [.62, "#5ea6e8", "#d3e9f8", 1, 0], [.72, "#6a73b8", "#e0956a", .6, 0], [.8, "#2c2d63", "#9a4f55", .2, .1], [.88, "#0c0e1e", "#1d1631", 0, .7], [1, NIGHT, NIGHT, 0, 1], [99, NIGHT, NIGHT, 0, 1]];
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));

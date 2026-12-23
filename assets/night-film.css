@@ -35,6 +35,11 @@ html.nf-room-open { overflow: hidden; }
         linear-gradient(180deg, rgba(9, 9, 11, 0) 70%, rgba(9, 9, 11, 0.7) 100%);
 }
 
+/* Dawn: the sky behind the film lightens from about 05:00 so the 08:00 floor plan flows into the day sky below (assets/day.js).
+   Screen blend: dark pixels take the sky colour, white lines and dots stay white. Opacity + colours set in night-film.js. */
+.nf-dawn { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+    background: linear-gradient(180deg, #151c3a 0%, #1f2147 55%, #2d2752 100%); }
+
 .nf-hero { position: absolute; left: clamp(20px, 6vw, 88px); top: 50%; translate: 0 -50%; max-width: 620px; will-change: transform, opacity; }
 .nf-hero h1 { font-size: clamp(48px, 8vw, 112px); }
 .nf-lede { margin: 20px 0 0; font-size: clamp(16px, 1.5vw, 19px); color: var(--nf-ink-soft); }
