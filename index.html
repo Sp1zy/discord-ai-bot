@@ -99,7 +99,7 @@
 </section>
 
 <section class="srvs" id="used" aria-label="Servers protected by Sigh">
-  <p class="srvs-k w">Protecting <b data-stat="members">328</b> members across <b data-stat="servers">18</b> communities<span data-threats hidden> · <b data-threat-n></b> <span data-threat-what></span> stopped this week</span></p>
+  <p class="srvs-k w">Protecting <b data-stat="members">328</b> members across <b data-stat="servers">18</b> communities<span data-threats hidden> · <b data-threat-n></b> <span data-threat-what></span> stopped this week</span><span data-network hidden> · <b data-network-n></b> scam domains blocked everywhere once one server catches them</span></p>
   <div class="srvs-row"><div class="srvs-track" id="usedIcons"></div></div>
 </section>
 
@@ -295,11 +295,19 @@
       if (n > 0) document.querySelectorAll(`[data-stat="${k}"]`).forEach((el) => { el.textContent = n.toLocaleString("en"); el.dataset.live = "1"; });
     }
     const s = Number(d?.week?.scams) || 0, h = Number(d?.week?.hacked) || 0;
-    if (s + h < 10) return;
-    const box = document.querySelector("[data-threats]");
-    box.querySelector("[data-threat-n]").textContent = (s + h).toLocaleString("en");
-    box.querySelector("[data-threat-what]").textContent = s && h ? "scam links and hacked accounts" : s ? "scam links" : "hacked accounts";
-    box.hidden = false;
+    if (s + h >= 10) {
+      const box = document.querySelector("[data-threats]");
+      box.querySelector("[data-threat-n]").textContent = (s + h).toLocaleString("en");
+      box.querySelector("[data-threat-what]").textContent = s && h ? "scam links and hacked accounts" : s ? "scam links" : "hacked accounts";
+      box.hidden = false;
+    }
+    // Shared scam network: domains currently blocked across every Sigh server (2+ servers caught the same look-alike domain).
+    const nd = Number(d?.network?.domains) || 0;
+    if (nd >= 1) {
+      const nbox = document.querySelector("[data-network]");
+      nbox.querySelector("[data-network-n]").textContent = nd.toLocaleString("en");
+      nbox.hidden = false;
+    }
   }).catch(() => {});
   // Real numbers + approved server icons (stats.json is written by the bot's npm run site-stats)
   fetch("stats.json?nc=" + Date.now()).then((r) => r.ok ? r.json() : null).then((d) => {
