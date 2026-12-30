@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking engine · sigh. HQ</title>
+<meta name="description" content="Try the sigh. booking engine: real available times, no double bookings, and an owner view that updates the moment someone books.">
+<link rel="canonical" href="https://sigh.rest/hq/booking/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230a0a0c'/%3E%3Cpath d='M12 12h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-9l-7 6v-6h-6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z' fill='white'/%3E%3Cpath d='M15.5 22.5q2.5 2.6 5 0M25.5 22.5q2.5 2.6 5 0' fill='none' stroke='%230a0a0c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hq.css?v=1">
+<style>
+  .demo { margin-top:48px; display:grid; grid-template-columns:1.05fr .95fr; gap:18px; align-items:stretch; }
+  .panel { position:relative; border:1px solid var(--line-2); border-radius:24px; background:var(--card); overflow:hidden; display:flex; flex-direction:column; min-height:600px; }
+  .ph { display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--line); }
+  .ph .who { font:500 11px var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+  .ph .biz { font-weight:600; font-size:15px; }
+  .ph .right { margin-left:auto; display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+  .live-dot { width:8px; height:8px; border-radius:50%; background:var(--live); box-shadow:0 0 10px var(--live); }
+  .steps { display:flex; gap:6px; padding:14px 20px 0; }
+  .steps span { flex:1; height:3px; border-radius:3px; background:var(--card-2); transition:background .3s; }
+  .steps span.on { background:#fff; box-shadow:0 0 8px rgba(255,255,255,.5); }
+  .pb { padding:20px; flex:1; display:flex; flex-direction:column; }
+  .pb h3 { font-family:var(--serif); font-style:italic; font-size:26px; line-height:1.1; }
+  .pb .hint { color:var(--muted); font-size:14px; margin-top:4px; }
+  .svc { display:grid; gap:8px; margin-top:16px; }
+  .opt { display:flex; align-items:center; gap:14px; text-align:left; width:100%; padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:var(--panel); cursor:pointer; transition:border-color .2s, background .2s; }
+  .opt:hover { border-color:var(--line-2); }
+  .opt[aria-pressed="true"] { border-color:#fff; background:#16161a; box-shadow:0 0 0 1px #fff inset; }
+  .opt b { font-size:15px; font-weight:600; display:block; }
+  .opt small { color:var(--muted); font-size:13px; }
+  .opt .pr { margin-left:auto; font-family:var(--mono); font-size:14px; }
+  .opt:focus-visible, .day:focus-visible, .slot:focus-visible, .btn:focus-visible, .linkbtn:focus-visible, .seg button:focus-visible { outline:2px solid var(--live); outline-offset:2px; }
+  .seg { display:inline-flex; gap:4px; padding:4px; border-radius:999px; background:var(--panel); border:1px solid var(--line); margin-top:16px; }
+  .seg button { border:0; background:transparent; padding:7px 14px; border-radius:999px; font-size:13px; color:var(--muted); cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:#fff; color:#0a0a0c; }
+  .days { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; margin-top:14px; }
+  .day { padding:10px 0; border-radius:12px; border:1px solid var(--line); background:var(--panel); cursor:pointer; text-align:center; }
+  .day small { display:block; font:500 10px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--dim); }
+  .day b { font-size:17px; font-weight:600; }
+  .day[aria-pressed="true"] { background:#fff; color:#0a0a0c; border-color:#fff; }
+  .day[aria-pressed="true"] small { color:#55555d; }
+  .day:disabled { opacity:.3; cursor:not-allowed; }
+  .slots { display:grid; grid-template-columns:repeat(auto-fill, minmax(78px, 1fr)); gap:6px; margin-top:14px; max-height:228px; overflow-y:auto; padding-right:4px; }
+  .slot { font:500 13px var(--mono); padding:9px 0; border-radius:10px; border:1px solid var(--line-2); background:transparent; color:var(--text); cursor:pointer; }
+  .slot:hover { border-color:#fff; }
+  .slot:disabled { opacity:.22; text-decoration:line-through; cursor:not-allowed; }
+  .slot[aria-pressed="true"] { background:#fff; color:#0a0a0c; box-shadow:var(--glow); }
+  .legend { display:flex; gap:16px; font-size:12px; color:var(--dim); margin-top:10px; }
+  .field { margin-top:14px; display:flex; flex-direction:column; gap:6px; }
+  .field label { font-size:13px; color:var(--muted); }
+  .field input { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line-2); border-radius:12px; padding:12px 14px; outline:none; }
+  .field input:focus { border-color:#fff; }
+  .summary { margin-top:16px; padding:14px 16px; border-radius:14px; background:var(--panel); border:1px solid var(--line); font-size:14px; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; }
+  .summary dt { color:var(--dim); font:500 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; padding-top:2px; }
+  .actions { margin-top:auto; padding-top:18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .actions .btn[disabled] { opacity:.35; box-shadow:none; cursor:not-allowed; }
+  .linkbtn { background:none; border:0; color:var(--muted); font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; padding:4px 0; }
+  .linkbtn:hover { color:var(--text); }
+  .alert { margin-top:14px; padding:12px 14px; border-radius:12px; font-size:14px; border:1px solid rgba(245,196,107,.4); background:rgba(245,196,107,.07); color:#f7dca6; display:none; }
+  .alert.show { display:block; animation:pop .3s ease; }
+  @keyframes pop { from { transform:scale(.98); opacity:0; } to { transform:none; opacity:1; } }
+  .done { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; }
+  .done .check { width:72px; height:72px; border-radius:50%; background:#fff; color:#0a0a0c; display:grid; place-items:center; box-shadow:var(--glow); animation:pop .4s ease; }
+  .done .ref { font:500 13px var(--mono); color:var(--muted); }
+  .done .actions { justify-content:center; margin-top:10px; }
+
+  /* owner view */
+  .ownerbar { display:flex; align-items:center; gap:10px; padding:14px 20px; border-bottom:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .ownerbar b { color:var(--text); font-family:var(--mono); font-weight:500; }
+  .ownerbar .sep { width:1px; height:14px; background:var(--line-2); }
+  .sched { position:relative; flex:1; display:grid; grid-template-columns:46px 1fr 1fr; padding:10px 16px 18px 8px; }
+  .sched .col-h { font:500 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding-bottom:8px; }
+  .hours { position:relative; }
+  .hours span { position:absolute; right:8px; transform:translateY(-50%); font:500 10px var(--mono); color:var(--dim); }
+  .lane { position:relative; border-left:1px solid var(--line); }
+  .lane .grid-line { position:absolute; left:0; right:0; border-top:1px dashed rgba(255,255,255,.05); }
+  .bk { position:absolute; left:6px; right:6px; border-radius:10px; padding:5px 9px; white-space:nowrap; text-overflow:ellipsis; font-size:12px; line-height:1.25; overflow:hidden; background:#1c1c21; border:1px solid var(--line-2); color:#d4d4d8; }
+  .bk b { font-weight:600; color:#fff; font-size:12px; }
+  .bk.tall b { display:block; }
+  .bk.short { padding:1px 9px; font-size:11px; line-height:1.4; } .bk.short b { font-size:11px; }
+  .bk span { color:inherit; opacity:.75; }
+  .bk.mine { background:#fff; color:#0a0a0c; border-color:#fff; box-shadow:var(--glow); }
+  .bk.mine b { color:#0a0a0c; }
+  .bk.new { animation:flash 1.6s ease; }
+  @keyframes flash { 0% { transform:scale(.9); opacity:0; } 30% { transform:scale(1.04); opacity:1; } 100% { transform:none; } }
+  .bk.ghost { background:rgba(245,196,107,.12); border-color:rgba(245,196,107,.5); color:#f7dca6; }
+  .bk.ghost b { color:#f7dca6; }
+  .now-line { position:absolute; left:0; right:0; height:2px; background:var(--live); box-shadow:0 0 8px var(--live); z-index:2; }
+  .now-line::before { content:""; position:absolute; left:-4px; top:-3px; width:8px; height:8px; border-radius:50%; background:var(--live); }
+  .toastx { position:absolute; right:16px; bottom:16px; z-index:3; background:#0b0b0d; border:1px solid var(--line-2); border-radius:12px; padding:10px 12px; font-size:13px; max-width:260px; box-shadow:0 14px 40px -10px rgba(0,0,0,.7); transform:translateY(10px); opacity:0; transition:all .3s; pointer-events:none; }
+  .toastx.show { transform:none; opacity:1; }
+  .toastx b { display:block; font-size:13px; }
+  .tabs-m { display:none; }
+  .reset { margin-top:14px; font-size:13px; color:var(--dim); }
+
+  @media (max-width: 960px) {
+    .demo { grid-template-columns:1fr; }
+    .tabs-m { display:inline-flex; margin-top:28px; }
+    .demo[data-show="customer"] .owner, .demo[data-show="owner"] .customer { display:none; }
+    .demo { margin-top:14px; }
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="../"><span class="wm">sigh<i>.</i></span><small>HQ</small></a>
+  <nav class="links"><a href="../#products">Products</a><a href="../#lab">Lab</a><a href="../#roadmap">Roadmap</a></nav>
+  <a class="btn" href="https://sigh.rest/">sigh.rest</a>
+</header>
+
+<main class="wrap">
+  <section class="pv-hero">
+    <div class="crumb"><a href="../">HQ</a><span>/</span><span>Booking engine</span></div>
+    <div style="margin-top:22px"><span class="badge" style="--c:var(--live)">Live demo · try it</span></div>
+    <h1>Booking that never <em>double-books.</em></h1>
+    <p class="lede">Book a time on the left and watch it land in the owner's schedule on the right. Then try to grab a time someone else just took.</p>
+    <div class="ctas"><a class="btn ext" href="https://getapexdesk.com/">Get it on your site</a><span class="note">Demo: your bookings stay in this browser only</span></div>
+
+    <div class="seg tabs-m" role="group" aria-label="Show view"><button aria-pressed="true" data-show="customer">Customer</button><button aria-pressed="false" data-show="owner">Owner view</button></div>
+
+    <div class="demo" id="demo" data-show="customer">
+      <!-- CUSTOMER -->
+      <div class="panel customer">
+        <div class="ph"><div><div class="who">Customer</div><div class="biz">Studio North · Malmö</div></div><div class="right"><span class="live-dot"></span>Real availability</div></div>
+        <div class="steps" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="pb" id="flow"></div>
+      </div>
+      <!-- OWNER -->
+      <div class="panel owner">
+        <div class="ph"><div><div class="who">Owner view</div><div class="biz" id="ownerDay">Today</div></div><div class="right"><span class="live-dot"></span>Updates live</div></div>
+        <div class="ownerbar"><span><b id="cnt">0</b> bookings</span><span class="sep"></span><span><b id="rev">0 kr</b> booked</span><span class="sep"></span><span><b id="free">0</b> free times left</span></div>
+        <div class="sched" id="sched"></div>
+        <div class="toastx" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="reset">Booked a lot? <button class="linkbtn" id="resetAll">Reset the demo</button></p>
+
+    <dl class="facts reveal">
+      <div><dt>What it is</dt><dd>Online booking for any small business</dd></div>
+      <div><dt>Who it's for</dt><dd>Salons, barbers, clinics, studios, trades</dd></div>
+      <div><dt>Where you get it</dt><dd>ApexDesk Apex plan · 999 kr / month</dd></div>
+    </dl>
+    <div class="feat reveal">
+      <div><b>Real available times</b><span>Only times that fit the service length and a free staff member are shown.</span></div>
+      <div><b>No double bookings</b><span>The time is checked again the moment you confirm, so two people can never get the same slot.</span></div>
+      <div><b>Owner view</b><span>Staff see the day per person, with new bookings appearing straight away.</span></div>
+      <div><b>Confirmation</b><span>Customers get a calendar file here. The full version also sends an email confirmation.</span></div>
+      <div><b>Fits any site</b><span>Built as a full app (React + .NET) and styled to match the business's own website.</span></div>
+      <div><b>Pairs with the assistant</b><span>The planned sigh. assistant will book into the same calendar from a chat.</span></div>
+    </div>
+    <div class="rel reveal"><div class="kicker">Connected to</div><div class="chips"><a href="../apexdesk/">ApexDesk</a><a href="../assistant/">sigh. assistant</a></div></div>
+    <nav class="pager"><a href="../apexdesk/"><small>← Previous</small>ApexDesk</a><a href="../assistant/"><small>Next →</small>sigh. assistant</a></nav>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wm">sigh<i>.</i></span>
+    <span>© 2027 sigh. · Malmö</span>
+    <nav><a href="../">HQ</a><a href="https://sigh.rest/">sigh.rest</a><a class="ext" href="https://getapexdesk.com/">ApexDesk</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></nav>
+  </div>
+</footer>
+
+<script src="../hq.js?v=1"></script>
+<script>
+(() => {
+  const SERVICES = [
+    { id:"cut",   name:"Haircut",       min:45, price:350 },
+    { id:"fade",  name:"Skin fade",     min:45, price:400 },
+    { id:"beard", name:"Beard trim",    min:20, price:200 },
+    { id:"combo", name:"Cut + beard",   min:60, price:500 },
+  ];
+  const STAFF = ["Omar", "Lina"];
+  const OPEN = 9 * 60, CLOSE = 18 * 60, STEP = 15;
+  const KEY = "sigh-hq-booking-v1";
+  const $ = (s, r = document) => r.querySelector(s);
+  const fmt = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  const dkey = d => d.toISOString().slice(0, 10);
+  const esc = s => s.replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+  /* storage: only the visitor's own demo bookings, in this browser */
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+  const save = list => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} };
+  let mine = load();
+
+  /* example bookings: deterministic per date so the schedule looks the same on reload */
+  function seeded(date) {
+    let h = 0; for (const c of date) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
+    const names = ["Ali K.", "Sara M.", "Jonas P.", "Emir H.", "Elsa L.", "Noah B.", "Maja S.", "Leo R.", "Ida T.", "Adam F."];
+    const out = [];
+    STAFF.forEach(staff => {
+      let t = OPEN + Math.floor(rnd() * 4) * STEP;
+      while (t < CLOSE - 30) {
+        const svc = SERVICES[Math.floor(rnd() * SERVICES.length)];
+        if (rnd() < 0.55 && t + svc.min <= CLOSE) { out.push({ date, staff, start:t, min:svc.min, svc:svc.name, name:names[Math.floor(rnd() * names.length)], price:svc.price }); t += svc.min; }
+        t += STEP * (1 + Math.floor(rnd() * 4));
+      }
+    });
+    return out;
+  }
+  const dayBookings = date => [...seeded(date), ...mine.filter(b => b.date === date)];
+  const overlaps = (a, b) => a.start < b.start + b.min && b.start < a.start + a.min;
+  function freeStaff(date, start, min, pref) {
+    const list = dayBookings(date), cand = pref === "Any" ? STAFF : [pref];
+    return cand.find(s => !list.some(b => b.staff === s && overlaps(b, { start, min })));
+  }
+  function slotsFor(date, min, pref) {
+    const now = new Date(), isToday = date === dkey(now), nowMin = now.getHours() * 60 + now.getMinutes();
+    const out = [];
+    for (let t = OPEN; t + min <= CLOSE; t += STEP) out.push({ t, ok: !(isToday && t <= nowMin + 10) && !!freeStaff(date, t, min, pref) });
+    return out;
+  }
+
+  /* days: next 7, Sunday closed */
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
+  const state = { step:0, svc:null, pref:"Any", day:dkey(days[0]), time:null, name:"", phone:"" };
+  const firstOpen = days.find(d => d.getDay() !== 0); state.day = dkey(firstOpen);
+
+  const flow = $("#flow");
+  function setSteps() { document.querySelectorAll(".steps span").forEach((s, i) => s.classList.toggle("on", i <= Math.min(state.step, 2))); }
+
+  function render() {
+    setSteps();
+    if (state.step === 0) {
+      flow.innerHTML = `<h3>What would you like?</h3><p class="hint">Pick a service. Times adapt to how long it takes.</p>
+        <div class="svc">${SERVICES.map(s => `<button class="opt" data-svc="${s.id}" aria-pressed="${state.svc?.id === s.id}"><span><b>${s.name}</b><small>${s.min} min</small></span><span class="pr">${s.price} kr</span></button>`).join("")}</div>
+        <div class="field" style="margin-top:18px"><label>With</label></div>
+        <div class="seg" role="group" aria-label="Staff" style="margin-top:6px">${["Any", ...STAFF].map(p => `<button data-pref="${p}" aria-pressed="${state.pref === p}">${p === "Any" ? "Anyone free" : p}</button>`).join("")}</div>
+        <div class="actions"><button class="btn" id="next" ${state.svc ? "" : "disabled"}>Choose a time</button></div>`;
+      flow.querySelectorAll("[data-svc]").forEach(b => b.onclick = () => { state.svc = SERVICES.find(s => s.id === b.dataset.svc); state.time = null; render(); });
+      flow.querySelectorAll("[data-pref]").forEach(b => b.onclick = () => { state.pref = b.dataset.pref; state.time = null; render(); });
+      $("#next").onclick = () => { state.step = 1; render(); };
+    } else if (state.step === 1) {
+      const slots = slotsFor(state.day, state.svc.min, state.pref);
+      const anyFree = slots.some(s => s.ok);
+      flow.innerHTML = `<h3>Pick a day and time</h3><p class="hint">${state.svc.name} · ${state.svc.min} min · ${state.pref === "Anyone free" || state.pref === "Any" ? "anyone free" : "with " + state.pref}</p>
+        <div class="days">${days.map(d => { const k = dkey(d), closed = d.getDay() === 0; return `<button class="day" data-day="${k}" aria-pressed="${state.day === k}" ${closed ? "disabled title='Closed Sundays'" : ""}><small>${d.toLocaleDateString("en-GB", { weekday:"short" })}</small><b>${d.getDate()}</b></button>`; }).join("")}</div>
+        <div class="slots">${anyFree ? slots.map(s => `<button class="slot" data-t="${s.t}" aria-pressed="${state.time === s.t}" ${s.ok ? "" : "disabled"}>${fmt(s.t)}</button>`).join("") : `<p class="hint">Fully booked this day. Try another one.</p>`}</div>
+        <div class="legend"><span>${slots.filter(s => s.ok).length} free times</span><span><s>09:00</s> = taken</span></div>
+        <div class="actions"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" ${state.time != null ? "" : "disabled"}>Continue</button></div>`;
+      flow.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { state.day = b.dataset.day; state.time = null; render(); drawOwner(); });
+      flow.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { state.time = +b.dataset.t; render(); drawOwner(); });
+      $("#back").onclick = () => { state.step = 0; render(); };
+      $("#next").onclick = () => { state.step = 2; render(); };
+    } else if (state.step === 2) {
+      const d = new Date(state.day + "T12:00:00");
+      flow.innerHTML = `<h3>Your details</h3><p class="hint">Last step. We hold nothing: this demo keeps it in your browser.</p>
+        <dl class="summary"><dt>Service</dt><dd>${state.svc.name} · ${state.svc.price} kr</dd><dt>When</dt><dd>${d.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" })}, ${fmt(state.time)}–${fmt(state.time + state.svc.min)}</dd><dt>With</dt><dd>${state.pref === "Any" ? "Anyone free" : state.pref}</dd></dl>
+        <div class="field"><label for="nm">Name</label><input id="nm" autocomplete="name" placeholder="Your name" value="${esc(state.name)}"></div>
+        <div class="field"><label for="ph">Phone</label><input id="ph" autocomplete="tel" inputmode="tel" placeholder="07x xxx xx xx" value="${esc(state.phone)}"></div>
+        <div class="alert" id="alert"></div>
+        <div class="actions"><button class="btn ghost" id="back">Back</button><button class="btn" id="confirm">Confirm booking</button>
+          <button class="linkbtn" id="steal" title="Shows what happens when two people want the same time">Simulate: someone else books this time first</button></div>`;
+      const nm = $("#nm"), ph = $("#ph");
+      nm.oninput = () => state.name = nm.value; ph.oninput = () => state.phone = ph.value;
+      $("#back").onclick = () => { state.step = 1; render(); };
+      $("#steal").onclick = () => {
+        const staff = freeStaff(state.day, state.time, state.svc.min, state.pref);
+        if (!staff) return;
+        mine.push({ date:state.day, staff, start:state.time, min:state.svc.min, svc:state.svc.name, name:"Another customer", price:state.svc.price, ghost:true });
+        save(mine); drawOwner(true);
+        toast("New booking", `Another customer just booked ${fmt(state.time)} with ${staff}.`);
+      };
+      $("#confirm").onclick = () => {
+        const alert = $("#alert");
+        if (!state.name.trim() || state.phone.replace(/\D/g, "").length < 6) { alert.textContent = "Add your name and a phone number so the shop can reach you."; alert.classList.add("show"); return; }
+        // checked again at confirm: this is what stops double bookings
+        const staff = freeStaff(state.day, state.time, state.svc.min, state.pref);
+        if (!staff) {
+          const near = slotsFor(state.day, state.svc.min, state.pref).filter(s => s.ok).sort((a, b) => Math.abs(a.t - state.time) - Math.abs(b.t - state.time)).slice(0, 3);
+          alert.innerHTML = `<b>That time was just taken.</b> Nobody gets double-booked. Nearest free times: ${near.map(s => `<button class="slot" style="padding:4px 10px;margin:4px 4px 0 0" data-alt="${s.t}">${fmt(s.t)}</button>`).join("") || "none today, pick another day."}`;
+          alert.classList.add("show");
+          alert.querySelectorAll("[data-alt]").forEach(b => b.onclick = () => { state.time = +b.dataset.alt; render(); drawOwner(); });
+          return;
+        }
+        const ref = "SN-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        const b = { date:state.day, staff, start:state.time, min:state.svc.min, svc:state.svc.name, name:state.name.trim(), price:state.svc.price, mine:true, ref };
+        mine.push(b); save(mine);
+        state.last = b; state.step = 3; render(); drawOwner(true, b);
+        toast("New booking", `${esc(b.name)} · ${b.svc}, ${fmt(b.start)} with ${staff}`);
+      };
+    } else {
+      const b = state.last, d = new Date(b.date + "T12:00:00");
+      flow.innerHTML = `<div class="done"><div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>You're booked, ${esc(b.name.split(" ")[0])}.</h3>
+        <p class="hint">${b.svc} with ${b.staff}<br>${d.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" })} at ${fmt(b.start)}</p>
+        <span class="ref">Booking ref ${b.ref}</span>
+        <div class="actions"><button class="btn" id="ics">Add to calendar</button><button class="btn ghost" id="again">Book another</button></div></div>`;
+      $("#ics").onclick = () => {
+        const p = n => String(n).padStart(2, "0"), ymd = b.date.replace(/-/g, "");
+        const t1 = p(Math.floor(b.start / 60)) + p(b.start % 60) + "00", e = b.start + b.min, t2 = p(Math.floor(e / 60)) + p(e % 60) + "00";
+        const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//sigh.//booking demo//EN","BEGIN:VEVENT",`UID:${b.ref}@sigh.rest`,`DTSTART:${ymd}T${t1}`,`DTEND:${ymd}T${t2}`,`SUMMARY:${b.svc} at Studio North (demo)`,`DESCRIPTION:With ${b.staff}. Booking ref ${b.ref}.`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type:"text/calendar" })); a.download = `booking-${b.ref}.ics`; a.click(); URL.revokeObjectURL(a.href);
+      };
+      $("#again").onclick = () => { Object.assign(state, { step:0, time:null }); render(); };
+    }
+  }
+
+  /* owner schedule */
+  const sched = $("#sched"), PX = 1.05; // px per minute
+  function drawOwner(animate, highlight) {
+    const date = state.day, list = dayBookings(date), d = new Date(date + "T12:00:00");
+    $("#ownerDay").textContent = d.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"short" }) + (date === dkey(new Date()) ? " · today" : "");
+    $("#cnt").textContent = list.length;
+    $("#rev").textContent = list.reduce((s, b) => s + b.price, 0).toLocaleString("sv-SE").replace(/\u00a0/g, " ") + " kr";
+    $("#free").textContent = state.svc ? slotsFor(date, state.svc.min, state.pref).filter(s => s.ok).length : slotsFor(date, 45, "Any").filter(s => s.ok).length;
+    const H = (CLOSE - OPEN) * PX;
+    let hours = "", lines = "";
+    for (let m = OPEN; m <= CLOSE; m += 60) { const y = (m - OPEN) * PX; hours += `<span style="top:${y}px">${fmt(m)}</span>`; lines += `<div class="grid-line" style="top:${y}px"></div>`; }
+    const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+    const nowLine = date === dkey(now) && nowMin > OPEN && nowMin < CLOSE ? `<div class="now-line" style="top:${(nowMin - OPEN) * PX}px"></div>` : "";
+    const lane = staff => {
+      const items = list.filter(b => b.staff === staff).map(b => {
+        const isNew = highlight && b === highlight, cls = b.mine ? "mine" : b.ghost ? "ghost" : "";
+        const tall = b.min >= 60, short = b.min < 30;
+        return `<div class="bk ${cls} ${tall ? "tall" : ""} ${short ? "short" : ""} ${animate && (isNew || (b.ghost && b === mine[mine.length - 1])) ? "new" : ""}" style="top:${(b.start - OPEN) * PX + 1}px;height:${b.min * PX - 3}px" title="${esc(b.name)} · ${b.svc} · ${fmt(b.start)}"><b>${esc(b.name)}</b> <span>${tall ? b.svc + " · " + fmt(b.start) : (b.min >= 30 ? "· " + fmt(b.start) : "")}</span></div>`;
+      }).join("");
+      const sel = state.time != null && state.svc && state.step < 3 ? (() => { const s = freeStaff(date, state.time, state.svc.min, state.pref); return s === staff ? `<div class="bk" style="top:${(state.time - OPEN) * PX + 1}px;height:${state.svc.min * PX - 3}px;border-style:dashed;background:transparent;color:var(--muted)"><b style="color:var(--muted)">Being booked…</b></div>` : ""; })() : "";
+      return `<div class="lane" style="height:${H}px">${lines}${items}${sel}${nowLine}</div>`;
+    };
+    sched.innerHTML = `<div></div><div class="col-h">${STAFF[0]}</div><div class="col-h">${STAFF[1]}</div><div class="hours" style="height:${H}px">${hours}</div>${lane(STAFF[0])}${lane(STAFF[1])}`;
+  }
+  let tt;
+  function toast(title, text) { const t = $("#toast"); t.innerHTML = `<b>${title}</b>${text}`; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 3600); }
+
+  $("#resetAll").onclick = () => { mine = []; save(mine); Object.assign(state, { step:0, svc:null, time:null }); render(); drawOwner(); };
+  document.querySelectorAll(".tabs-m button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tabs-m button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("#demo").dataset.show = b.dataset.show;
+  });
+  render(); drawOwner();
+})();
+</script>
+</body>
+</html>
